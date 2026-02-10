@@ -36,10 +36,10 @@ class MeshModel(nn.Module):
         self.texture_img = torch.randn(1, 3, self.texture_resolution, self.texture_resolution).to(self.device)
         self.background_img = torch.randn(1, 3, self.texture_resolution, self.texture_resolution).to(self.device)
         self.neural_style_field = self.init_neural_style_field()
-        if self.cfg.network.background_mlp:
-            self.bg_nsf = self.init_neural_style_field()
+        #if self.cfg.network.background_mlp:
+        #    self.bg_nsf = self.init_neural_style_field()
         self.texture_prob = torch.zeros(self.texture_resolution, self.texture_resolution).to(self.device)
-        self.neural_highlighter = self.init_neural_highlighter()
+        #self.neural_highlighter = self.init_neural_highlighter()
 
         # Initialize texture map
         self.surface_points, self.texel_indices = self.init_texture_map()
@@ -49,6 +49,23 @@ class MeshModel(nn.Module):
 
         self.backgrounds = torch.FloatTensor([[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [1, 1, 1]]).to(self.device)
 
+    def bake_texture(self):
+    # No @torch.no_grad() here!
+        preds = self.forward(self.surface_points)
+        rgb = preds["pred_rgb"] 
+
+        # Create a fresh canvas that is part of the current graph
+        # Using zeros_like ensures it's on the same device/dtype
+        flat_texture = torch.ones((1, 3, self.texture_resolution**2), device=self.device)
+        
+        # Scatter the RGB values into the flat texture
+        # This maintains the gradient connection
+        flat_texture[:, :, self.texel_indices] = rgb.t()
+
+        # Update the attribute
+        self.texture_img = flat_texture.view(1, 3, self.texture_resolution, self.texture_resolution)
+        
+            
     def init_mesh(self):
         mesh = Mesh(self.cfg.mesh.path, self.device)
         mesh.normalize_mesh(inplace=True, target_scale=self.mesh_scale, dy=self.dy)
@@ -78,6 +95,7 @@ class MeshModel(nn.Module):
         )
         return nsf
     
+    # map building between 3d surface points and 2d points on the texture map
     def init_texture_map(self):
         logger.info("Using xatlas texture map")
         self.vt, self.ft = self.init_xatlas_texture_map()
@@ -145,20 +163,25 @@ class MeshModel(nn.Module):
             torch.save(ft.cpu(), ft_cache)
         return vt, ft
 
+    # this is running the main MLP, give a 3d point and get the color
     def forward(self, x):
+        # return_dict = {
+        #     "pred_rgb": self.neural_style_field(x),
+        #     "pred_prob": self.neural_highlighter(x)[:, 0]
+        # }
         return_dict = {
-            "pred_rgb": self.neural_style_field(x),
-            "pred_prob": self.neural_highlighter(x)[:, 0]
-        }
-        if self.cfg.network.background_mlp:
-            return_dict["pred_rgb_bg"] = self.bg_nsf(x)
+        "pred_rgb": self.neural_style_field(x),
+        "pred_prob": torch.ones(x.shape[0]).to(self.device) # Set to 1.0 (apply texture everywhere)
+    }
+        #if self.cfg.network.background_mlp:
+        #    return_dict["pred_rgb_bg"] = self.bg_nsf(x)
         return return_dict
 
     def get_params(self):
         params = [*self.neural_style_field.parameters()]
-        if self.cfg.network.background_mlp:
-            params += [*self.bg_nsf.parameters()]
-        params += [*self.neural_highlighter.parameters()]
+        # if self.cfg.network.background_mlp:
+        #     params += [*self.bg_nsf.parameters()]
+        # params += [*self.neural_highlighter.parameters()]
         return params
 
     # adapted from https://github.com/eladrich/latent-nerf
@@ -206,15 +229,23 @@ class MeshModel(nn.Module):
             fp.write(f'Ns 0.000000 \n')
             fp.write(f'map_Kd {file_name}_albedo.png \n')
 
+    # original render function
+    # def render(self, elev, azim, radius, lights=None, test=False, dims=None, texture_lighting=False):
+    #     rtn = []
+    #     rtn.append(self.render_texture(elev, azim, radius, self.binary_texture_img, lighting=self.cfg.render.lighting, lights=lights))
+    #     if texture_lighting:
+    #         rtn.append(self.render_texture(elev, azim, radius, self.masked_texture_img, lighting=self.cfg.render.lighting, lights=lights))
+    #     else:
+    #         rtn.append(self.render_texture(elev, azim, radius, self.masked_texture_img))
+    #     rtn.append(self.render_texture(elev, azim, radius, self.masked_background_texture_img))
+    #     return rtn
     def render(self, elev, azim, radius, lights=None, test=False, dims=None, texture_lighting=False):
         rtn = []
-        rtn.append(self.render_texture(elev, azim, radius, self.binary_texture_img, lighting=self.cfg.render.lighting, lights=lights))
-        if texture_lighting:
-            rtn.append(self.render_texture(elev, azim, radius, self.masked_texture_img, lighting=self.cfg.render.lighting, lights=lights))
-        else:
-            rtn.append(self.render_texture(elev, azim, radius, self.masked_texture_img))
-        rtn.append(self.render_texture(elev, azim, radius, self.masked_background_texture_img))
+        # We only care about the main texture now
+        rtn.append(self.render_texture(elev, azim, radius, self.texture_img, lighting=self.cfg.render.lighting, lights=lights))
         return rtn
+
+    # instead of rendering with texture, render with colors dirwectly, so apply the color to each vertex directly
 
     def render_vertices(self, elev, azim, radius, colors):
         pred_features, mask = self.renderer.render_mesh(self.mesh, colors, elev, azim, radius)
@@ -223,6 +254,28 @@ class MeshModel(nn.Module):
         rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
         return rtn
 
+    # def render_texture(self, elev, azim, radius, texture, background_aug=False, lighting=False, lights=None):
+    #     pred_features, mask = self.renderer.render_texture(
+    #                                     self.mesh.vertices,
+    #                                     self.mesh.faces,
+    #                                     self.face_attributes,
+    #                                     texture,
+    #                                     elev=elev,
+    #                                     azim=azim,
+    #                                     radius=radius,
+    #                                     look_at_height=self.dy,
+    #                                     lighting=lighting,
+    #                                     lights=lights,
+    #                                 )
+    #     mask = mask.detach()
+    #     if self.cfg.render.white_background:
+    #         pred_map = (pred_features * mask) + (1 * (1 - mask))
+    #         rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+    #     else:
+    #         background = self.backgrounds[torch.randint(len(self.backgrounds), (1,))]
+    #         pred_map = (pred_features * mask) + (background[:, :, None, None].repeat(1, 1, 256, 256) * (1 - mask))
+    #         rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+    #     return rtn
     def render_texture(self, elev, azim, radius, texture, background_aug=False, lighting=False, lights=None):
         pred_features, mask = self.renderer.render_texture(
                                         self.mesh.vertices,
@@ -237,11 +290,17 @@ class MeshModel(nn.Module):
                                         lights=lights,
                                     )
         mask = mask.detach()
+        # Get actual height and width from the rendered features
+        h, w = pred_features.shape[2], pred_features.shape[3]
+
         if self.cfg.render.white_background:
             pred_map = (pred_features * mask) + (1 * (1 - mask))
-            rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
         else:
-            background = self.backgrounds[torch.randint(len(self.backgrounds), (1,))]
-            pred_map = (pred_features * mask) + (background[:, :, None, None].repeat(1, 1, 256, 256) * (1 - mask))
-            rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+            # Pick a random background color from your list
+            bg_color = self.backgrounds[torch.randint(len(self.backgrounds), (1,))]
+            # Reshape bg_color to [1, 3, 1, 1] then expand to match image size
+            bg_img = bg_color.view(1, 3, 1, 1).expand(-1, -1, h, w)
+            pred_map = (pred_features * mask) + (bg_img * (1 - mask))
+            
+        rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
         return rtn

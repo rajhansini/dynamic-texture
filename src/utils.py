@@ -101,7 +101,7 @@ def inverse_map_batched(
             valid_barycentric_coords = batch_barycentric_coords[pt_idx, tri_idx]
 
             # Select corresponding triangle vertices for each valid point
-            vt_idx = mesh.faces[tri_idx].long()
+            vt_idx = mesh.faces[tri_idx].long()-1
 
             # Compute 3D coordinates for valid points
             surface_points = torch.einsum("ij,ijk->ik", valid_barycentric_coords, mesh.vertices[vt_idx])

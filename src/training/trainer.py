@@ -168,147 +168,191 @@ class Trainer:
 
                 # Get MLP predictions
                 preds = self.mesh_model(network_input)
-
-                # Localization branch
-                pred_probs = preds['pred_prob']
-                self.mesh_model.texture_prob = bake_surface_features(
-                    pred_probs,
-                    texel_indices,
-                    self.mesh_model.texture_prob.clone().detach(),
-                    anti_aliasing=self.cfg.texture.bake_anti_aliasing,
-                )
-                probs = self.mesh_model.texture_prob.transpose(0, 1).flip(0).repeat(1, 3, 1, 1)
-
-                # Texture branch
+                # NEW CLEAN LOGIC:
                 pred_rgbs = preds['pred_rgb']
-                all_channels = []
-                for rgb_idx in range(3):
-                    single_channel = bake_surface_features(
-                        pred_rgbs[:, rgb_idx],
-                        texel_indices,
-                        self.mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
-                        anti_aliasing=self.cfg.texture.bake_anti_aliasing,
-                    )
-                    all_channels.append(single_channel)
-                self.mesh_model.texture_img = torch.stack(all_channels, dim=0).unsqueeze(0)
-                texture_img = self.mesh_model.texture_img.transpose(2, 3).flip(2)
+                self.mesh_model.bake_texture()
 
-                # Background texture branch
-                if self.cfg.network.background_mlp:
-                    pred_rgbs_bg = preds['pred_rgb_bg']
-                    all_channels = []
-                    for rgb_idx in range(3):
-                        single_channel = bake_surface_features(
-                            pred_rgbs_bg[:, rgb_idx],
-                            texel_indices,
-                            self.mesh_model.background_img[0, rgb_idx, :, :].clone().detach(),
-                            anti_aliasing=self.cfg.texture.bake_anti_aliasing,
-                        )
-                        all_channels.append(single_channel)
-                    self.mesh_model.background_img = torch.stack(all_channels, dim=0).unsqueeze(0)
-                    background_img = self.mesh_model.background_img.transpose(2, 3).flip(2)
-                else:
-                    background_img = texture_img.clone()
+                # # Localization branch
+                # pred_probs = preds['pred_prob']
+                # self.mesh_model.texture_prob = bake_surface_features(
+                #     pred_probs,
+                #     texel_indices,
+                #     self.mesh_model.texture_prob.clone().detach(),
+                #     anti_aliasing=self.cfg.texture.bake_anti_aliasing,
+                # )
+                # probs = self.mesh_model.texture_prob.transpose(0, 1).flip(0).repeat(1, 3, 1, 1)
 
-                # Perform masks with the predicted localization
-                self.mesh_model.binary_texture_img = probs * self.c1 + (1 - probs) * self.c2
-                self.mesh_model.masked_texture_img = probs * texture_img + (1 - probs) * self.c2
-                self.mesh_model.masked_background_texture_img = probs * self.c1 + (1 - probs) * background_img
+                # # Texture branch
+                # pred_rgbs = preds['pred_rgb']
+                # all_channels = []
+                # for rgb_idx in range(3):
+                #     single_channel = bake_surface_features(
+                #         pred_rgbs[:, rgb_idx],
+                #         texel_indices,
+                #         self.mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
+                #         anti_aliasing=self.cfg.texture.bake_anti_aliasing,
+                #     )
+                #     all_channels.append(single_channel)
+                # self.mesh_model.texture_img = torch.stack(all_channels, dim=0).unsqueeze(0)
+                # texture_img = self.mesh_model.texture_img.transpose(2, 3).flip(2)
+
+                # # Background texture branch
+                # if self.cfg.network.background_mlp:
+                #     pred_rgbs_bg = preds['pred_rgb_bg']
+                #     all_channels = []
+                #     for rgb_idx in range(3):
+                #         single_channel = bake_surface_features(
+                #             pred_rgbs_bg[:, rgb_idx],
+                #             texel_indices,
+                #             self.mesh_model.background_img[0, rgb_idx, :, :].clone().detach(),
+                #             anti_aliasing=self.cfg.texture.bake_anti_aliasing,
+                #         )
+                #         all_channels.append(single_channel)
+                #     self.mesh_model.background_img = torch.stack(all_channels, dim=0).unsqueeze(0)
+                #     background_img = self.mesh_model.background_img.transpose(2, 3).flip(2)
+                # else:
+                #     background_img = texture_img.clone()
+
+                # # Perform masks with the predicted localization
+                # self.mesh_model.binary_texture_img = probs * self.c1 + (1 - probs) * self.c2
+                # self.mesh_model.masked_texture_img = probs * texture_img + (1 - probs) * self.c2
+                # self.mesh_model.masked_background_texture_img = probs * self.c1 + (1 - probs) * background_img
 
                 # View info
-                elev = data['elev']
-                azim = data['azim']
-                radius = data['radius']
-                B = elev.shape[0]
+                # elev = data['elev']
+                # azim = data['azim']
+                # radius = data['radius']
+                # B = elev.shape[0]
+                elev = torch.FloatTensor([0.0]).to(self.device)   # Face-on
+                azim = torch.FloatTensor([0.0]).to(self.device)   # Face-on
+                radius_val = self.cfg.render.viz_radius
+                if isinstance(radius_val, (list, tuple, torch.Tensor)):
+                    radius_val = radius_val[0]
+    
+                radius = torch.tensor([float(radius_val)], device=self.device)
+                B = 1 # Batch size of 1 frame
 
                 # Render mesh
                 outputs = self.mesh_model.render(elev=elev, azim=azim, radius=radius)
-                pred_prob_rgb = outputs[0]['image']
-                pred_style_rgb = outputs[1]['image']
-                pred_background_rgb = outputs[2]['image']
+                pred_style_rgb = outputs[0]['image']
+                #pred_style_rgb = outputs[1]['image']
+                #pred_background_rgb = outputs[2]['image']
 
                 # Adjust text embeddings for batch size
-                text_z = self.text_z.repeat(B, 1, 1) # [B, 77, 4096]
-                text_z_neg = self.text_z_neg.repeat(B, 1, 1) # [B, 77, 4096]
+                # text_z = self.text_z.repeat(B, 1, 1) # [B, 77, 4096]
+                # text_z_neg = self.text_z_neg.repeat(B, 1, 1) # [B, 77, 4096]
                 style_text_z = self.style_text_z.repeat(B, 1, 1) # [B, 77, 4096]
                 style_text_z_neg = self.style_text_z_neg.repeat(B, 1, 1) # [B, 77, 4096]
-                background_text_z = self.background_text_z.repeat(B, 1, 1) # [B, 77, 4096]
-                background_text_z_neg = self.background_text_z_neg.repeat(B, 1, 1) # [B, 77, 4096]
+                # background_text_z = self.background_text_z.repeat(B, 1, 1) # [B, 77, 4096]
+                # background_text_z_neg = self.background_text_z_neg.repeat(B, 1, 1) # [B, 77, 4096]
 
-                # Compute the score distillation loss
-                if self.cfg.guidance.batched_sd:
-                    rgb_inputs = torch.cat([pred_prob_rgb, pred_style_rgb, pred_background_rgb])
-                    text_z_inputs = torch.cat([text_z, style_text_z, background_text_z])
-                    text_z_neg_inputs = torch.cat([text_z_neg, style_text_z_neg, background_text_z_neg])
-                    sds = self.diffusion(rgb_inputs, text_z_inputs, text_z_neg_inputs)
-                    loss = sds['loss']
-                    if self.cfg.guidance.cascaded:
-                        stage_I_loss = loss.clone()
-                        sds_II = self.diffusion_II(rgb_inputs, text_z_inputs, text_z_neg_inputs)
-                        stage_II_loss = sds_II['loss']
-                        loss = stage_I_loss * self.cfg.guidance.stage_I_weight + stage_II_loss * self.cfg.guidance.stage_II_weight
-                    # Rescale loss to match unbatched score distillation scale
-                    loss = loss * 3
-                else:
-                    prob_sds = self.diffusion(pred_prob_rgb, text_z, text_z_neg)
-                    style_sds = self.diffusion(pred_style_rgb, style_text_z, style_text_z_neg)
-                    loss = prob_sds['loss'] + style_sds['loss']
-                    if self.cfg.guidance.third_loss:
-                        background_sds = self.diffusion(pred_background_rgb, background_text_z, background_text_z_neg)
-                        loss += background_sds['loss']
+                # # Compute the score distillation loss
+                # if self.cfg.guidance.batched_sd:
+                #     rgb_inputs = torch.cat([pred_prob_rgb, pred_style_rgb, pred_background_rgb])
+                #     text_z_inputs = torch.cat([text_z, style_text_z, background_text_z])
+                #     text_z_neg_inputs = torch.cat([text_z_neg, style_text_z_neg, background_text_z_neg])
+                #     sds = self.diffusion(rgb_inputs, text_z_inputs, text_z_neg_inputs)
+                #     loss = sds['loss']
+                #     if self.cfg.guidance.cascaded:
+                #         stage_I_loss = loss.clone()
+                #         sds_II = self.diffusion_II(rgb_inputs, text_z_inputs, text_z_neg_inputs)
+                #         stage_II_loss = sds_II['loss']
+                #         loss = stage_I_loss * self.cfg.guidance.stage_I_weight + stage_II_loss * self.cfg.guidance.stage_II_weight
+                #     # Rescale loss to match unbatched score distillation scale
+                #     loss = loss * 3
+                # else:
+                #     prob_sds = self.diffusion(pred_prob_rgb, text_z, text_z_neg)
+                #     style_sds = self.diffusion(pred_style_rgb, style_text_z, style_text_z_neg)
+                #     loss = prob_sds['loss'] + style_sds['loss']
+                #     if self.cfg.guidance.third_loss:
+                #         background_sds = self.diffusion(pred_background_rgb, background_text_z, background_text_z_neg)
+                #         loss += background_sds['loss']
 
-                    if self.cfg.guidance.cascaded:
-                        stage_I_loss = loss.clone()
-                        prob_sds_II = self.diffusion_II(pred_prob_rgb, text_z, text_z_neg)
-                        style_sds_II = self.diffusion_II(pred_style_rgb, style_text_z, style_text_z_neg)
-                        stage_II_loss = prob_sds_II['loss'] + style_sds_II['loss']
-                        if self.cfg.guidance.third_loss:
-                            background_sds_II = self.diffusion_II(pred_background_rgb, background_text_z, background_text_z_neg)
-                            stage_II_loss += background_sds_II['loss']
-                        loss = stage_I_loss * self.cfg.guidance.stage_I_weight + stage_II_loss * self.cfg.guidance.stage_II_weight
+                #     if self.cfg.guidance.cascaded:
+                #         stage_I_loss = loss.clone()
+                #         prob_sds_II = self.diffusion_II(pred_prob_rgb, text_z, text_z_neg)
+                #         style_sds_II = self.diffusion_II(pred_style_rgb, style_text_z, style_text_z_neg)
+                #         stage_II_loss = prob_sds_II['loss'] + style_sds_II['loss']
+                #         if self.cfg.guidance.third_loss:
+                #             background_sds_II = self.diffusion_II(pred_background_rgb, background_text_z, background_text_z_neg)
+                #             stage_II_loss += background_sds_II['loss']
+                #         loss = stage_I_loss * self.cfg.guidance.stage_I_weight + stage_II_loss * self.cfg.guidance.stage_II_weight
+                # 1. Zero out gradients
+                self.optim.zero_grad()
 
-                # Backpropagate and update weights
+                # 3. Pass it to the file you just showed me
+                sds_results = self.diffusion(pred_style_rgb, style_text_z, style_text_z_neg)
+                loss = sds_results['loss']
+
+                # 4. Handle Stage II if you are using it
+                if self.cfg.guidance.cascaded:
+                    sds_II_results = self.diffusion_II(pred_style_rgb, style_text_z, style_text_z_neg)
+                    loss = (loss * self.cfg.guidance.stage_I_weight) + (sds_II_results['loss'] * self.cfg.guidance.stage_II_weight)
+
+                # 5. This will now work perfectly
                 loss.backward()
                 self.optim.step()
 
                 # Log results
+                # if self.epoch % self.cfg.log.log_interval == 0:
+                #     logger.info(f"Epoch: {self.epoch}")
+                #     logger.info(f"Loss: {loss.item()}")
+                #     if self.cfg.guidance.cascaded:
+                #         logger.info(f"Stage I loss: {stage_I_loss.item()}, Stage II loss: {stage_II_loss.item()}")
+                #         logger.info(f"Stage I weight: {self.cfg.guidance.stage_I_weight}")
+                #         logger.info(f"Stage II weight: {self.cfg.guidance.stage_II_weight}")
+                # if self.epoch % self.cfg.log.log_interval_viz == 0:
+                #     # Visualize mesh and textures
+                #     self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"iter_{self.epoch}")
+                #     self.save_renders(self.exp_path, self.mesh_model.masked_texture_img, name=f"textures/local_edit_texture_{self.epoch}.png")
+                #     self.save_renders(self.exp_path, self.mesh_model.binary_texture_img, name=f"textures/localization_texture_{self.epoch}.png")
+
+                #     # Save model
+                #     save_model(self.mesh_model, os.path.join(self.exp_path, "model.pth"))
+                # if self.cfg.log.log_all_intermediate_results and self.epoch % self.cfg.log.log_interval_real_renders == 0:
+                #     self.save_renders(self.exp_path, pred_prob_rgb, name=f"renders/localization_{self.epoch}.png")
+                #     self.save_renders(self.exp_path, pred_style_rgb, name=f"renders/local_edit_{self.epoch}.png")
+                #     self.save_renders(self.exp_path, pred_background_rgb, name=f"renders/background_{self.epoch}.png")
+
+                #     self.save_renders(self.exp_path, self.mesh_model.texture_prob, name=f"textures/localization_probabilities_{self.epoch}.png")
+                #     self.save_renders(self.exp_path, self.mesh_model.texture_img, name=f"textures/local_edit_unmasked_texture_{self.epoch}.png")
+                #     self.save_renders(self.exp_path, self.mesh_model.background_img, name=f"textures/background_unmasked_texture_{self.epoch}.png")
+                #     self.save_renders(self.exp_path, self.mesh_model.masked_background_texture_img, name=f"textures/background_masked_texture{self.epoch}.png")
+                # self.epoch += 1
                 if self.epoch % self.cfg.log.log_interval == 0:
-                    logger.info(f"Epoch: {self.epoch}")
-                    logger.info(f"Loss: {loss.item()}")
-                    if self.cfg.guidance.cascaded:
-                        logger.info(f"Stage I loss: {stage_I_loss.item()}, Stage II loss: {stage_II_loss.item()}")
-                        logger.info(f"Stage I weight: {self.cfg.guidance.stage_I_weight}")
-                        logger.info(f"Stage II weight: {self.cfg.guidance.stage_II_weight}")
+                    logger.info(f"Epoch: {self.epoch} | Loss: {loss.item():.4f}")
+
+                # 2. Visual Logging (The Progress Photos)
                 if self.epoch % self.cfg.log.log_interval_viz == 0:
-                    # Visualize mesh and textures
+                    # This runs the multi-angle visualization
                     self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"iter_{self.epoch}")
-                    self.save_renders(self.exp_path, self.mesh_model.masked_texture_img, name=f"textures/local_edit_texture_{self.epoch}.png")
-                    self.save_renders(self.exp_path, self.mesh_model.binary_texture_img, name=f"textures/localization_texture_{self.epoch}.png")
+                    
+                    # Save the raw 2D texture map we are baking
+                    self.save_renders(self.exp_path, self.mesh_model.texture_img, name=f"textures/style_texture_{self.epoch}.png")
 
-                    # Save model
+                    # Save the actual weights of your MLP
                     save_model(self.mesh_model, os.path.join(self.exp_path, "model.pth"))
-                if self.cfg.log.log_all_intermediate_results and self.epoch % self.cfg.log.log_interval_real_renders == 0:
-                    self.save_renders(self.exp_path, pred_prob_rgb, name=f"renders/localization_{self.epoch}.png")
-                    self.save_renders(self.exp_path, pred_style_rgb, name=f"renders/local_edit_{self.epoch}.png")
-                    self.save_renders(self.exp_path, pred_background_rgb, name=f"renders/background_{self.epoch}.png")
 
-                    self.save_renders(self.exp_path, self.mesh_model.texture_prob, name=f"textures/localization_probabilities_{self.epoch}.png")
-                    self.save_renders(self.exp_path, self.mesh_model.texture_img, name=f"textures/local_edit_unmasked_texture_{self.epoch}.png")
-                    self.save_renders(self.exp_path, self.mesh_model.background_img, name=f"textures/background_unmasked_texture_{self.epoch}.png")
-                    self.save_renders(self.exp_path, self.mesh_model.masked_background_texture_img, name=f"textures/background_masked_texture{self.epoch}.png")
+                # 3. Intermediate Renders (The "One Frame" view)
+                if self.cfg.log.log_all_intermediate_results and self.epoch % self.cfg.log.log_interval_real_renders == 0:
+                    # This saves the exact "One Frame" from your fixed tripod camera
+                    self.save_renders(self.exp_path, pred_style_rgb, name=f"renders/style_frame_{self.epoch}.png")
+
                 self.epoch += 1
 
         logger.info('Finished training')
 
         # Export mesh
-        # Visualize mesh and textures
-        self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"final_renders")
-        self.save_renders(self.exp_path, self.mesh_model.masked_texture_img, name=f"textures/final_local_edit_texture.png")
-        self.save_renders(self.exp_path, self.mesh_model.binary_texture_img, name=f"textures/final_localization_texture.png")
-        self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.binary_texture_img, file_name="meshes/localization")
-        self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_texture_img, file_name="meshes/local_edit")
-        if self.cfg.log.log_all_intermediate_results:
-            self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_background_texture_img, file_name="meshes/background_edit")
+        # # Visualize mesh and textures
+        # self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"final_renders")
+        # self.save_renders(self.exp_path, self.mesh_model.masked_texture_img, name=f"textures/final_local_edit_texture.png")
+        # self.save_renders(self.exp_path, self.mesh_model.binary_texture_img, name=f"textures/final_localization_texture.png")
+        # self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.binary_texture_img, file_name="meshes/localization")
+        # self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_texture_img, file_name="meshes/local_edit")
+        # 
+        self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.texture_img, file_name="meshes/final_style")
+        # if self.cfg.log.log_all_intermediate_results:
+        #     self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_background_texture_img, file_name="meshes/background_edit")
 
         logger.info('\tDone!')
 
@@ -318,15 +362,22 @@ class Trainer:
 
     @staticmethod
     def visualize_mesh(cfg, mesh_model, output_path, name, texture_lighting=False):
+        # Only get the first render because there is only one now
         render = mesh_model.render(cfg.render.viz_elev, cfg.render.viz_azim, cfg.render.viz_radius, lights=cfg.render.viz_lights, texture_lighting=texture_lighting)
-        localization_render = render[0]['image']
-        style_render = render[1]['image']
-        background_render = render[2]['image']
-        renders = [localization_render]
-        if cfg.render.viz_style:
-            renders.append(style_render)
-        renders = torch.cat(renders, dim=0)
-        Trainer.save_renders(output_path, renders, name=f"renders/{name}.png")
+        style_render = render[0]['image']
+        Trainer.save_renders(output_path, style_render, name=f"renders/{name}.png")
+
+    # @staticmethod
+    # def visualize_mesh(cfg, mesh_model, output_path, name, texture_lighting=False):
+    #     render = mesh_model.render(cfg.render.viz_elev, cfg.render.viz_azim, cfg.render.viz_radius, lights=cfg.render.viz_lights, texture_lighting=texture_lighting)
+    #     localization_render = render[0]['image']
+    #     style_render = render[1]['image']
+    #     background_render = render[2]['image']
+    #     renders = [localization_render]
+    #     if cfg.render.viz_style:
+    #         renders.append(style_render)
+    #     renders = torch.cat(renders, dim=0)
+    #     Trainer.save_renders(output_path, renders, name=f"renders/{name}.png")
 
     def load_model(self, model_path, strict=True):
         logger.info(f"Loading model from {model_path}")
@@ -379,57 +430,63 @@ class Trainer:
             preds = mesh_model(mesh_model.surface_points)
             texel_indices = mesh_model.texel_indices
 
-            # Localization branch
-            pred_probs = preds['pred_prob']
-            mesh_model.texture_prob = bake_surface_features(
-                pred_probs,
-                texel_indices,
-                mesh_model.texture_prob.clone().detach(),
-                anti_aliasing=cfg.texture.bake_anti_aliasing,
-            )
-            probs = mesh_model.texture_prob.transpose(0, 1).flip(0).repeat(1, 3, 1, 1)
+            # # Localization branch
+            # pred_probs = preds['pred_prob']
+            # mesh_model.texture_prob = bake_surface_features(
+            #     pred_probs,
+            #     texel_indices,
+            #     mesh_model.texture_prob.clone().detach(),
+            #     anti_aliasing=cfg.texture.bake_anti_aliasing,
+            # )
+            # probs = mesh_model.texture_prob.transpose(0, 1).flip(0).repeat(1, 3, 1, 1)
 
-            # Texture branch
+            # # Texture branch
+            # pred_rgbs = preds['pred_rgb']
+            # all_channels = []
+            # for rgb_idx in range(3):
+            #     single_channel = bake_surface_features(
+            #         pred_rgbs[:, rgb_idx],
+            #         texel_indices,
+            #         mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
+            #         anti_aliasing=cfg.texture.bake_anti_aliasing,
+            #     )
+            #     all_channels.append(single_channel)
+            # mesh_model.texture_img = torch.stack(all_channels, dim=0).unsqueeze(0)
+            # texture_img = mesh_model.texture_img.transpose(2, 3).flip(2)
+
+            # # Background texture branch
+            # pred_rgbs_bg = preds['pred_rgb_bg']
+            # all_channels = []
+            # for rgb_idx in range(3):
+            #     single_channel = bake_surface_features(
+            #         pred_rgbs_bg[:, rgb_idx],
+            #         texel_indices,
+            #         mesh_model.background_img[0, rgb_idx, :, :].clone().detach(),
+            #         anti_aliasing=cfg.texture.bake_anti_aliasing,
+            #     )
+            #     all_channels.append(single_channel)
+            # mesh_model.background_img = torch.stack(all_channels, dim=0).unsqueeze(0)
+            # background_img = mesh_model.background_img.transpose(2, 3).flip(2)
+
+            # # Perform masks with the predicted localization
+            # thresholded_probs = torch.where(probs > threshold, probs, torch.zeros_like(probs))
+            # mesh_model.binary_texture_img = thresholded_probs * c1 + (1 - thresholded_probs) * c2
+            # mesh_model.masked_texture_img = thresholded_probs * texture_img + (1 - thresholded_probs) * c2
+            # mesh_model.masked_background_texture_img = thresholded_probs * c1 + (1 - thresholded_probs) * background_img
+            # get the colors for the 3d points
             pred_rgbs = preds['pred_rgb']
-            all_channels = []
-            for rgb_idx in range(3):
-                single_channel = bake_surface_features(
-                    pred_rgbs[:, rgb_idx],
-                    texel_indices,
-                    mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
-                    anti_aliasing=cfg.texture.bake_anti_aliasing,
-                )
-                all_channels.append(single_channel)
-            mesh_model.texture_img = torch.stack(all_channels, dim=0).unsqueeze(0)
-            texture_img = mesh_model.texture_img.transpose(2, 3).flip(2)
 
-            # Background texture branch
-            pred_rgbs_bg = preds['pred_rgb_bg']
-            all_channels = []
-            for rgb_idx in range(3):
-                single_channel = bake_surface_features(
-                    pred_rgbs_bg[:, rgb_idx],
-                    texel_indices,
-                    mesh_model.background_img[0, rgb_idx, :, :].clone().detach(),
-                    anti_aliasing=cfg.texture.bake_anti_aliasing,
-                )
-                all_channels.append(single_channel)
-            mesh_model.background_img = torch.stack(all_channels, dim=0).unsqueeze(0)
-            background_img = mesh_model.background_img.transpose(2, 3).flip(2)
-
-            # Perform masks with the predicted localization
-            thresholded_probs = torch.where(probs > threshold, probs, torch.zeros_like(probs))
-            mesh_model.binary_texture_img = thresholded_probs * c1 + (1 - thresholded_probs) * c2
-            mesh_model.masked_texture_img = thresholded_probs * texture_img + (1 - thresholded_probs) * c2
-            mesh_model.masked_background_texture_img = thresholded_probs * c1 + (1 - thresholded_probs) * background_img
-
+            # Use our new helper to fill the 2D texture map with those colors
+            mesh_model.bake_texture()
             # Save renders
             Trainer.visualize_mesh(cfg, mesh_model, output_path=output_path, name="inference", texture_lighting=cfg.render.inference_texture_lighting)
 
             # Export mesh
-            mesh_model.export_mesh(output_path, texture=mesh_model.binary_texture_img, file_name="meshes/localization")
-            mesh_model.export_mesh(output_path, texture=mesh_model.masked_texture_img, file_name="meshes/local_edit")
-            if cfg.log.log_all_intermediate_results:
-                mesh_model.export_mesh(output_path, texture=mesh_model.masked_background_texture_img, file_name="meshes/background_edit")
+            mesh_model.export_mesh(output_path, texture=mesh_model.texture_img, file_name="meshes/inference_style")
+            
+            # mesh_model.export_mesh(output_path, texture=mesh_model.binary_texture_img, file_name="meshes/localization")
+            # mesh_model.export_mesh(output_path, texture=mesh_model.masked_texture_img, file_name="meshes/local_edit")
+            # if cfg.log.log_all_intermediate_results:
+            #     mesh_model.export_mesh(output_path, texture=mesh_model.masked_background_texture_img, file_name="meshes/background_edit")
 
         logger.info('Finished inference!')

@@ -1,0 +1,71 @@
+2026-01-20 16:58:53 Using xatlas texture map
+2026-01-20 16:58:53 Running xatlas to unwrap UVs for mesh: v=(6607, 3) f=(13210, 3)
+2026-01-20 16:59:08 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-01-20 16:59:08 Computing map from texels to surface points... Caching for future runs.
+2026-01-20 17:02:38 Finished computing and caching inverse map
+2026-01-20 17:02:38 Initialized texture map
+2026-01-20 17:03:21 Loaded DeepFloyd IF
+2026-01-20 17:03:53 Loaded DeepFloyd IF
+2026-01-20 17:03:53 Localization prompt: a 3d render of a gray hand with yellow watch
+2026-01-20 17:03:53 Style prompt: a 3d render of a mechanical steampunk hand, polished brass and copper plates, rivets and gears, oily metal texture
+2026-01-20 17:03:53 Background prompt: a 3d render of a hand with yellow watch
+2026-01-20 17:03:54 Starting optimization
+2026-01-20 17:03:57 Epoch: 0 | Loss: 33.6798
+2026-01-20 17:04:51 Epoch: 100 | Loss: 91.9677
+2026-01-20 17:05:45 Epoch: 200 | Loss: 286.3213
+2026-01-20 17:06:38 Epoch: 300 | Loss: 1293.1088
+2026-01-20 17:07:32 Epoch: 400 | Loss: 459.6184
+2026-01-20 17:08:27 Epoch: 500 | Loss: 84.1558
+2026-01-20 17:09:20 Epoch: 600 | Loss: 184.1416
+2026-01-20 17:10:14 Epoch: 700 | Loss: 21.4167
+2026-01-20 17:11:09 Epoch: 800 | Loss: 129.9729
+2026-01-20 17:12:02 Epoch: 900 | Loss: 399.0985
+2026-01-20 17:12:57 Epoch: 1000 | Loss: 378.3791
+2026-01-20 17:13:51 Epoch: 1100 | Loss: 73.1632
+2026-01-20 17:14:44 Epoch: 1200 | Loss: 67.8898
+2026-01-20 17:15:39 Epoch: 1300 | Loss: 920.5759
+2026-01-20 17:16:33 Epoch: 1400 | Loss: 478.0151
+2026-01-20 17:17:26 Epoch: 1500 | Loss: 819.3763
+2026-01-20 17:18:21 Epoch: 1600 | Loss: 151.0785
+2026-01-20 17:19:15 Epoch: 1700 | Loss: 114.0741
+2026-01-20 17:20:08 Epoch: 1800 | Loss: 989.8882
+2026-01-20 17:21:03 Epoch: 1900 | Loss: 234.8864
+2026-01-20 17:21:57 Epoch: 2000 | Loss: 1658.6189
+2026-01-20 17:22:50 Epoch: 2100 | Loss: 46.5455
+2026-01-20 17:23:45 Epoch: 2200 | Loss: 295.0772
+2026-01-20 17:24:39 Epoch: 2300 | Loss: 0.5726
+2026-01-20 17:25:32 Epoch: 2400 | Loss: 175.3803
+2026-01-20 17:26:27 Epoch: 2500 | Loss: 180.1535
+2026-01-20 17:27:21 Epoch: 2600 | Loss: 421.0278
+2026-01-20 17:28:15 Epoch: 2700 | Loss: 6.5438
+2026-01-20 17:29:09 Epoch: 2800 | Loss: 554.6603
+2026-01-20 17:30:03 Epoch: 2900 | Loss: 1140.3806
+2026-01-20 17:30:57 Epoch: 3000 | Loss: 536.2526
+2026-01-20 17:31:51 Epoch: 3100 | Loss: 185.2307
+2026-01-20 17:32:45 Epoch: 3200 | Loss: 703.5332
+2026-01-20 17:33:39 Epoch: 3300 | Loss: 40.7713
+2026-01-20 17:34:33 Epoch: 3400 | Loss: 405.1112
+2026-01-20 17:35:27 Epoch: 3500 | Loss: 735.7033
+2026-01-20 17:36:21 Epoch: 3600 | Loss: 537.0344
+2026-01-20 17:37:15 Epoch: 3700 | Loss: 3539.1265
+2026-01-20 17:38:09 Epoch: 3800 | Loss: 977.5328
+2026-01-20 17:39:03 Epoch: 3900 | Loss: 921.1653
+2026-01-20 17:39:57 Epoch: 4000 | Loss: 5761.3057
+2026-01-20 17:40:51 Epoch: 4100 | Loss: 378.7003
+2026-01-20 17:41:45 Epoch: 4200 | Loss: 542.9548
+2026-01-20 17:42:39 Epoch: 4300 | Loss: 133.5076
+2026-01-20 17:43:33 Epoch: 4400 | Loss: 1.1413
+2026-01-20 17:44:27 Epoch: 4500 | Loss: 443.9576
+2026-01-20 17:45:21 Epoch: 4600 | Loss: 363.1119
+2026-01-20 17:46:15 Epoch: 4700 | Loss: 1113.2034
+2026-01-20 17:47:09 Epoch: 4800 | Loss: 178.4468
+2026-01-20 17:48:03 Epoch: 4900 | Loss: 382.6926
+2026-01-20 17:48:57 Finished training
+2026-01-20 17:48:57 writing obj mesh to ../outputs/hand_steampunk/meshes/final_style_mesh.obj
+2026-01-20 17:48:57 	Done!
+2026-01-20 17:48:57 Using xatlas texture map
+2026-01-20 17:48:57 Loading xatlas texture map from cache
+2026-01-20 17:48:57 Loading inverse map from cache
+2026-01-20 17:48:57 Initialized texture map
+2026-01-20 17:48:58 writing obj mesh to ../outputs/hand_steampunk/meshes/inference_style_mesh.obj
+2026-01-20 17:48:59 Finished inference!

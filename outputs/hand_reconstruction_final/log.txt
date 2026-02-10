@@ -1,0 +1,31 @@
+2026-01-20 23:21:32 Using xatlas texture map
+2026-01-20 23:21:32 Running xatlas to unwrap UVs for mesh: v=(6607, 3) f=(13210, 3)
+2026-01-20 23:21:42 Loading inverse map from cache
+2026-01-20 23:21:42 Initialized texture map
+2026-01-20 23:21:42 Epoch: 0 | Loss: 0.059758
+2026-01-20 23:22:02 Epoch: 100 | Loss: 0.053576
+2026-01-20 23:22:22 Epoch: 200 | Loss: 0.053446
+2026-01-20 23:22:42 Epoch: 300 | Loss: 0.053418
+2026-01-20 23:23:02 Epoch: 400 | Loss: 0.053407
+2026-01-20 23:23:22 Epoch: 500 | Loss: 0.053401
+2026-01-20 23:23:42 Epoch: 600 | Loss: 0.053397
+2026-01-20 23:24:02 Epoch: 700 | Loss: 0.053394
+2026-01-20 23:24:22 Epoch: 800 | Loss: 0.053393
+2026-01-20 23:24:42 Epoch: 900 | Loss: 0.053391
+2026-01-20 23:25:02 Epoch: 1000 | Loss: 0.053390
+2026-01-20 23:25:22 Epoch: 1100 | Loss: 0.053392
+2026-01-20 23:25:41 Epoch: 1200 | Loss: 0.053389
+2026-01-20 23:26:02 Epoch: 1300 | Loss: 0.053388
+2026-01-20 23:26:22 Epoch: 1400 | Loss: 0.053388
+2026-01-20 23:26:41 Epoch: 1500 | Loss: 0.053387
+2026-01-20 23:27:02 Epoch: 1600 | Loss: 0.053387
+2026-01-20 23:27:22 Epoch: 1700 | Loss: 0.053387
+2026-01-20 23:27:41 Epoch: 1800 | Loss: 0.053387
+2026-01-20 23:28:01 Epoch: 1900 | Loss: 0.053386
+2026-01-20 23:28:22 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/hand_reconstruction_final/meshes/reconstruction_final_mesh.obj
+2026-01-20 23:28:22 Using xatlas texture map
+2026-01-20 23:28:22 Loading xatlas texture map from cache
+2026-01-20 23:28:22 Loading inverse map from cache
+2026-01-20 23:28:22 Initialized texture map
+2026-01-20 23:28:23 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/hand_reconstruction_final/meshes/inference_style_mesh.obj
+2026-01-20 23:28:23 Finished inference!

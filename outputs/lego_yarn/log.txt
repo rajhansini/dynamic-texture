@@ -1,0 +1,61 @@
+2026-01-20 17:39:49 Using xatlas texture map
+2026-01-20 17:39:49 Running xatlas to unwrap UVs for mesh: v=(27395, 3) f=(53905, 3)
+2026-01-20 17:39:51 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-01-20 17:39:52 Computing map from texels to surface points... Caching for future runs.
+2026-01-20 17:55:22 Finished computing and caching inverse map
+2026-01-20 17:55:22 Initialized texture map
+2026-01-20 17:55:34 Loaded DeepFloyd IF
+2026-01-20 17:55:36 Loaded DeepFloyd IF
+2026-01-20 17:55:36 Localization prompt: a 3d render of a gray hand with yellow watch
+2026-01-20 17:55:36 Style prompt: a 3d render of a lego man made of knitted colorful yarn, crochet wool texture, soft fabric threads, handcrafted
+2026-01-20 17:55:36 Background prompt: a 3d render of a hand with yellow watch
+2026-01-20 17:55:37 Starting optimization
+2026-01-20 17:55:38 Epoch: 0 | Loss: 9.4360
+2026-01-20 17:56:46 Epoch: 100 | Loss: 60.8063
+2026-01-20 17:57:55 Epoch: 200 | Loss: 253.9572
+2026-01-20 17:59:03 Epoch: 300 | Loss: 260.0519
+2026-01-20 18:00:12 Epoch: 400 | Loss: 172.6625
+2026-01-20 18:01:21 Epoch: 500 | Loss: 179.4111
+2026-01-20 18:02:29 Epoch: 600 | Loss: 965.7932
+2026-01-20 18:03:38 Epoch: 700 | Loss: 21.5316
+2026-01-20 18:04:47 Epoch: 800 | Loss: 269.8686
+2026-01-20 18:05:55 Epoch: 900 | Loss: 266.0436
+2026-01-20 18:07:04 Epoch: 1000 | Loss: 150.9724
+2026-01-20 18:08:13 Epoch: 1100 | Loss: 144.2599
+2026-01-20 18:09:21 Epoch: 1200 | Loss: 26.2923
+2026-01-20 18:10:31 Epoch: 1300 | Loss: 412.2915
+2026-01-20 18:11:40 Epoch: 1400 | Loss: 542.2984
+2026-01-20 18:12:48 Epoch: 1500 | Loss: 1369.9523
+2026-01-20 18:13:57 Epoch: 1600 | Loss: 57.9967
+2026-01-20 18:15:06 Epoch: 1700 | Loss: 152.8307
+2026-01-20 18:16:14 Epoch: 1800 | Loss: 1859.4200
+2026-01-20 18:17:24 Epoch: 1900 | Loss: 174.1753
+2026-01-20 18:18:33 Epoch: 2000 | Loss: 923.7911
+2026-01-20 18:19:41 Epoch: 2100 | Loss: 14.7340
+2026-01-20 18:20:50 Epoch: 2200 | Loss: 508.0629
+2026-01-20 18:21:59 Epoch: 2300 | Loss: 0.8455
+2026-01-20 18:23:07 Epoch: 2400 | Loss: 84.0508
+2026-01-20 18:24:16 Epoch: 2500 | Loss: 275.0816
+2026-01-20 18:25:25 Epoch: 2600 | Loss: 274.1303
+2026-01-20 18:26:33 Epoch: 2700 | Loss: 5.4289
+2026-01-20 18:27:43 Epoch: 2800 | Loss: 3355.4487
+2026-01-20 18:28:52 Epoch: 2900 | Loss: 2871.0732
+2026-01-20 18:30:00 Epoch: 3000 | Loss: 382.1421
+2026-01-20 18:31:09 Epoch: 3100 | Loss: 345.4557
+2026-01-20 18:32:19 Epoch: 3200 | Loss: 2099.0720
+2026-01-20 18:33:27 Epoch: 3300 | Loss: 171.6334
+2026-01-20 18:34:36 Epoch: 3400 | Loss: 189.5709
+2026-01-20 18:35:45 Epoch: 3500 | Loss: 1447.4786
+2026-01-20 18:36:53 Epoch: 3600 | Loss: 1049.2346
+2026-01-20 18:38:02 Epoch: 3700 | Loss: 7889.8540
+2026-01-20 18:39:12 Epoch: 3800 | Loss: 1140.6832
+2026-01-20 18:40:20 Epoch: 3900 | Loss: 2726.1289
+2026-01-20 18:41:29 Epoch: 4000 | Loss: 8474.8887
+2026-01-20 18:42:38 Epoch: 4100 | Loss: 1415.7563
+2026-01-20 18:43:46 Epoch: 4200 | Loss: 724.2328
+2026-01-20 18:44:55 Epoch: 4300 | Loss: 293.6757
+2026-01-20 18:46:04 Epoch: 4400 | Loss: 0.4749
+2026-01-20 18:47:12 Epoch: 4500 | Loss: 508.7724
+2026-01-20 18:48:22 Epoch: 4600 | Loss: 961.6379
+2026-01-20 18:49:31 Epoch: 4700 | Loss: 2181.5054
+2026-01-20 18:50:39 Epoch: 4800 | Loss: 135.0763

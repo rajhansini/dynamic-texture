@@ -26,32 +26,33 @@ class Renderer:
 
     @staticmethod
     def get_camera_from_view(elev, azim, r=3.0, look_at_height=0.0, device=torch.device('cuda')):
-        """
-        Convert tensor elevation/azimuth values into camera projections 
+        # 1. Ensure inputs are tensors and CONVERT TO RADIANS
+        # If azim is 90 (degrees), this makes it pi/2 (radians)
+        elev = torch.as_tensor(elev, device=device).float() * (np.pi / 180.0)
+        azim = torch.as_tensor(azim, device=device).float() * (np.pi / 180.0)
 
-        Args:
-            elev (torch.Tensor): elevation
-            azim (torch.Tensor): azimuth
-            r (float, optional): radius. Defaults to 3.0.
-
-        Returns:
-            Camera projection matrix (B x 4 x 3)
-        """
+        # 2. Cartesian Coordinates
         x = r * torch.cos(elev) * torch.cos(azim)
         y = r * torch.sin(elev)
         z = r * torch.cos(elev) * torch.sin(azim)
-        B = elev.shape[0]
-
-        if len(x.shape) == 0:
-            pos = torch.tensor([x,y,z]).unsqueeze(0).to(device)
+        
+        # 3. Handle Batch Size
+        if elev.dim() == 0:
+            B = 1
+            pos = torch.tensor([x, y, z], device=device).unsqueeze(0)
         else:
-            pos = torch.stack([x, y, z], dim=1)
+            B = elev.shape[0]
+            pos = torch.stack([x, y, z], dim=1).to(device)
+
+        # 4. Define Look-At and Up vector
         look_at = torch.zeros_like(pos)
         look_at[:, 1] = look_at_height
+        up = torch.tensor([0.0, 1.0, 0.0], device=device).unsqueeze(0).repeat(B, 1)
 
-        up = torch.tensor([0.0, 1.0, 0.0]).unsqueeze(0).repeat(B, 1).to(device)
+        # 5. Generate transformation
         camera_proj = kal.render.camera.generate_transformation_matrix(pos, look_at, up).to(device)
         return camera_proj
+        
 
     def render_texture(
         self, verts, faces, uv_face_attr, texture_map, elev=0, azim=0, radius=2,

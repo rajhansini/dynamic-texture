@@ -1,0 +1,69 @@
+2026-01-20 03:53:55 Using xatlas texture map
+2026-01-20 03:53:55 Running xatlas to unwrap UVs for mesh: v=(11533, 3) f=(23062, 3)
+2026-01-20 03:54:12 Loading inverse map from cache
+2026-01-20 03:54:12 Initialized texture map
+2026-01-20 03:55:09 Loaded DeepFloyd IF
+2026-01-20 03:55:46 Loaded DeepFloyd IF
+2026-01-20 03:55:46 Localization prompt: a 3d render of a gray hand with yellow watch
+2026-01-20 03:55:46 Style prompt: a 3d render of a spot cow with a blue porcelain style
+2026-01-20 03:55:46 Background prompt: a 3d render of a hand with yellow watch
+2026-01-20 03:55:47 Starting optimization
+2026-01-20 03:55:48 Epoch: 0 | Loss: 9.5653
+2026-01-20 03:56:44 Epoch: 100 | Loss: 71.5270
+2026-01-20 03:57:41 Epoch: 200 | Loss: 218.1263
+2026-01-20 03:58:37 Epoch: 300 | Loss: 940.6457
+2026-01-20 03:59:35 Epoch: 400 | Loss: 55.4050
+2026-01-20 04:00:32 Epoch: 500 | Loss: 58.1345
+2026-01-20 04:01:29 Epoch: 600 | Loss: 324.2296
+2026-01-20 04:02:26 Epoch: 700 | Loss: 23.4876
+2026-01-20 04:03:24 Epoch: 800 | Loss: 131.0637
+2026-01-20 04:04:20 Epoch: 900 | Loss: 164.1629
+2026-01-20 04:05:18 Epoch: 1000 | Loss: 319.1597
+2026-01-20 04:06:15 Epoch: 1100 | Loss: 101.7076
+2026-01-20 04:07:12 Epoch: 1200 | Loss: 62.4835
+2026-01-20 04:08:10 Epoch: 1300 | Loss: 428.0199
+2026-01-20 04:09:07 Epoch: 1400 | Loss: 198.9493
+2026-01-20 04:10:04 Epoch: 1500 | Loss: 397.7131
+2026-01-20 04:11:01 Epoch: 1600 | Loss: 28.1730
+2026-01-20 04:11:59 Epoch: 1700 | Loss: 51.3363
+2026-01-20 04:12:55 Epoch: 1800 | Loss: 621.1171
+2026-01-20 04:13:53 Epoch: 1900 | Loss: 190.9699
+2026-01-20 04:14:51 Epoch: 2000 | Loss: 399.4844
+2026-01-20 04:15:47 Epoch: 2100 | Loss: 56.8459
+2026-01-20 04:16:45 Epoch: 2200 | Loss: 420.5875
+2026-01-20 04:17:43 Epoch: 2300 | Loss: 0.5467
+2026-01-20 04:18:39 Epoch: 2400 | Loss: 104.1408
+2026-01-20 04:19:37 Epoch: 2500 | Loss: 175.8166
+2026-01-20 04:20:34 Epoch: 2600 | Loss: 131.4253
+2026-01-20 04:21:31 Epoch: 2700 | Loss: 6.7556
+2026-01-20 04:22:28 Epoch: 2800 | Loss: 6021.6455
+2026-01-20 04:23:26 Epoch: 2900 | Loss: 1422.9092
+2026-01-20 04:24:22 Epoch: 3000 | Loss: 345.0813
+2026-01-20 04:25:20 Epoch: 3100 | Loss: 335.4987
+2026-01-20 04:26:17 Epoch: 3200 | Loss: 581.3171
+2026-01-20 04:27:14 Epoch: 3300 | Loss: 48.7885
+2026-01-20 04:28:11 Epoch: 3400 | Loss: 94.0420
+2026-01-20 04:29:09 Epoch: 3500 | Loss: 278.3625
+2026-01-20 04:30:06 Epoch: 3600 | Loss: 594.8994
+2026-01-20 04:31:03 Epoch: 3700 | Loss: 9266.4102
+2026-01-20 04:32:01 Epoch: 3800 | Loss: 237.7106
+2026-01-20 04:32:57 Epoch: 3900 | Loss: 748.4896
+2026-01-20 04:33:55 Epoch: 4000 | Loss: 15992.8096
+2026-01-20 04:34:52 Epoch: 4100 | Loss: 346.4315
+2026-01-20 04:35:49 Epoch: 4200 | Loss: 1793.8088
+2026-01-20 04:36:46 Epoch: 4300 | Loss: 58.6324
+2026-01-20 04:37:44 Epoch: 4400 | Loss: 0.8856
+2026-01-20 04:38:40 Epoch: 4500 | Loss: 276.2029
+2026-01-20 04:39:38 Epoch: 4600 | Loss: 359.9796
+2026-01-20 04:40:35 Epoch: 4700 | Loss: 955.0342
+2026-01-20 04:41:32 Epoch: 4800 | Loss: 89.2514
+2026-01-20 04:42:29 Epoch: 4900 | Loss: 471.7193
+2026-01-20 04:43:26 Finished training
+2026-01-20 04:43:26 writing obj mesh to ../outputs/spot_porcelain/meshes/final_style_mesh.obj
+2026-01-20 04:43:27 	Done!
+2026-01-20 04:43:27 Using xatlas texture map
+2026-01-20 04:43:27 Loading xatlas texture map from cache
+2026-01-20 04:43:27 Loading inverse map from cache
+2026-01-20 04:43:27 Initialized texture map
+2026-01-20 04:43:28 writing obj mesh to ../outputs/spot_porcelain/meshes/inference_style_mesh.obj
+2026-01-20 04:43:28 Finished inference!

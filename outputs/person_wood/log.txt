@@ -1,0 +1,71 @@
+2026-01-20 17:41:43 Using xatlas texture map
+2026-01-20 17:41:43 Running xatlas to unwrap UVs for mesh: v=(24461, 3) f=(48918, 3)
+2026-01-20 17:43:02 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-01-20 17:43:02 Computing map from texels to surface points... Caching for future runs.
+2026-01-20 17:56:02 Finished computing and caching inverse map
+2026-01-20 17:56:02 Initialized texture map
+2026-01-20 17:56:45 Loaded DeepFloyd IF
+2026-01-20 17:57:15 Loaded DeepFloyd IF
+2026-01-20 17:57:15 Localization prompt: a 3d render of a gray hand with yellow watch
+2026-01-20 17:57:15 Style prompt: a 3d render of a person statue carved from dark ancient wood, deep bark grain, moss growing in crevices, matte finish
+2026-01-20 17:57:15 Background prompt: a 3d render of a hand with yellow watch
+2026-01-20 17:57:16 Starting optimization
+2026-01-20 17:57:18 Epoch: 0 | Loss: 7.6297
+2026-01-20 17:58:14 Epoch: 100 | Loss: 169.1435
+2026-01-20 17:59:11 Epoch: 200 | Loss: 176.3973
+2026-01-20 18:00:07 Epoch: 300 | Loss: 744.0573
+2026-01-20 18:01:03 Epoch: 400 | Loss: 77.2781
+2026-01-20 18:02:00 Epoch: 500 | Loss: 294.3895
+2026-01-20 18:02:55 Epoch: 600 | Loss: 431.6737
+2026-01-20 18:03:52 Epoch: 700 | Loss: 15.8780
+2026-01-20 18:04:49 Epoch: 800 | Loss: 461.2850
+2026-01-20 18:05:44 Epoch: 900 | Loss: 75.3600
+2026-01-20 18:06:41 Epoch: 1000 | Loss: 90.0412
+2026-01-20 18:07:38 Epoch: 1100 | Loss: 81.7831
+2026-01-20 18:08:33 Epoch: 1200 | Loss: 13.3827
+2026-01-20 18:09:30 Epoch: 1300 | Loss: 427.7165
+2026-01-20 18:10:27 Epoch: 1400 | Loss: 208.7422
+2026-01-20 18:11:22 Epoch: 1500 | Loss: 229.5076
+2026-01-20 18:12:19 Epoch: 1600 | Loss: 43.2200
+2026-01-20 18:13:16 Epoch: 1700 | Loss: 220.5742
+2026-01-20 18:14:11 Epoch: 1800 | Loss: 200.4781
+2026-01-20 18:15:08 Epoch: 1900 | Loss: 155.3814
+2026-01-20 18:16:05 Epoch: 2000 | Loss: 245.8771
+2026-01-20 18:17:00 Epoch: 2100 | Loss: 14.5079
+2026-01-20 18:17:57 Epoch: 2200 | Loss: 295.3826
+2026-01-20 18:18:54 Epoch: 2300 | Loss: 1.1902
+2026-01-20 18:19:49 Epoch: 2400 | Loss: 54.2467
+2026-01-20 18:20:46 Epoch: 2500 | Loss: 211.1061
+2026-01-20 18:21:43 Epoch: 2600 | Loss: 133.4134
+2026-01-20 18:22:38 Epoch: 2700 | Loss: 5.0050
+2026-01-20 18:23:35 Epoch: 2800 | Loss: 4168.3159
+2026-01-20 18:24:32 Epoch: 2900 | Loss: 798.5212
+2026-01-20 18:25:27 Epoch: 3000 | Loss: 261.2018
+2026-01-20 18:26:24 Epoch: 3100 | Loss: 208.3307
+2026-01-20 18:27:21 Epoch: 3200 | Loss: 293.2393
+2026-01-20 18:28:16 Epoch: 3300 | Loss: 127.3937
+2026-01-20 18:29:13 Epoch: 3400 | Loss: 95.8860
+2026-01-20 18:30:10 Epoch: 3500 | Loss: 565.9257
+2026-01-20 18:31:05 Epoch: 3600 | Loss: 361.2762
+2026-01-20 18:32:02 Epoch: 3700 | Loss: 463.6415
+2026-01-20 18:32:59 Epoch: 3800 | Loss: 254.5500
+2026-01-20 18:33:54 Epoch: 3900 | Loss: 639.0186
+2026-01-20 18:34:51 Epoch: 4000 | Loss: 3611.5308
+2026-01-20 18:35:48 Epoch: 4100 | Loss: 1796.5958
+2026-01-20 18:36:44 Epoch: 4200 | Loss: 719.3856
+2026-01-20 18:37:40 Epoch: 4300 | Loss: 509.6913
+2026-01-20 18:38:37 Epoch: 4400 | Loss: 0.5690
+2026-01-20 18:39:33 Epoch: 4500 | Loss: 255.7006
+2026-01-20 18:40:29 Epoch: 4600 | Loss: 354.6456
+2026-01-20 18:41:26 Epoch: 4700 | Loss: 438.3369
+2026-01-20 18:42:22 Epoch: 4800 | Loss: 76.7495
+2026-01-20 18:43:18 Epoch: 4900 | Loss: 213.1516
+2026-01-20 18:44:14 Finished training
+2026-01-20 18:44:15 writing obj mesh to ../outputs/person_wood/meshes/final_style_mesh.obj
+2026-01-20 18:44:16 	Done!
+2026-01-20 18:44:16 Using xatlas texture map
+2026-01-20 18:44:16 Loading xatlas texture map from cache
+2026-01-20 18:44:16 Loading inverse map from cache
+2026-01-20 18:44:16 Initialized texture map
+2026-01-20 18:44:18 writing obj mesh to ../outputs/person_wood/meshes/inference_style_mesh.obj
+2026-01-20 18:44:18 Finished inference!
