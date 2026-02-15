@@ -22,6 +22,7 @@ class MeshModel(nn.Module):
         render_grid_size: int = 64,
         texture_resolution: int = 1024,
         device=torch.device("cuda"),
+        skip_texture_init: bool = False,
     ):
         super().__init__()
         self.device = device
@@ -32,40 +33,52 @@ class MeshModel(nn.Module):
         self.renderer = Renderer(device=self.device, dim=(render_grid_size, render_grid_size))
         self.mesh = self.init_mesh()
 
-        # Initialize neural textures
-        self.texture_img = torch.randn(1, 3, self.texture_resolution, self.texture_resolution).to(self.device)
-        self.background_img = torch.randn(1, 3, self.texture_resolution, self.texture_resolution).to(self.device)
-        self.neural_style_field = self.init_neural_style_field()
-        #if self.cfg.network.background_mlp:
-        #    self.bg_nsf = self.init_neural_style_field()
-        self.texture_prob = torch.zeros(self.texture_resolution, self.texture_resolution).to(self.device)
-        #self.neural_highlighter = self.init_neural_highlighter()
+        if not skip_texture_init: # Guan - added to skip texture initialization
+            # Initialize neural textures
+            self.texture_img = torch.randn(1, 3, self.texture_resolution, self.texture_resolution).to(self.device)
+            self.background_img = torch.randn(1, 3, self.texture_resolution, self.texture_resolution).to(self.device)
+            self.neural_style_field = self.init_neural_style_field()
+            #if self.cfg.network.background_mlp:
+            #    self.bg_nsf = self.init_neural_style_field()
+            self.texture_prob = torch.zeros(self.texture_resolution, self.texture_resolution).to(self.device)
+            #self.neural_highlighter = self.init_neural_highlighter()
 
-        # Initialize texture map
-        self.surface_points, self.texel_indices = self.init_texture_map()
-        self.face_attributes = kal.ops.mesh.index_vertices_by_faces(
-            self.vt.unsqueeze(0),
-            self.ft.long()).detach()
+            # Initialize texture map
+            self.surface_points, self.texel_indices = self.init_texture_map()
+            self.face_attributes = kal.ops.mesh.index_vertices_by_faces(
+                self.vt.unsqueeze(0),
+                self.ft.long()).detach()
+        else:
+            # Minimal initialization for rendering only
+            self.texture_img = torch.ones(1, 3, self.texture_resolution, self.texture_resolution).to(self.device) * 0.7
+            # Still need UV map and face_attributes for render_texture() to work (this is cheap)
 
-        self.backgrounds = torch.FloatTensor([[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [1, 1, 1]]).to(self.device)
+            self.vt, self.ft = self.init_xatlas_texture_map()
+            self.face_attributes = kal.ops.mesh.index_vertices_by_faces(
+                self.vt.unsqueeze(0),
+                self.ft.long()).detach()
+
+            logger.info("Skipped expensive inverse mapping (reference render mode)")
+
+        # self.backgrounds = torch.FloatTensor([[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [1, 1, 1]]).to(self.device)
 
     def bake_texture(self):
     # No @torch.no_grad() here!
         preds = self.forward(self.surface_points)
-        rgb = preds["pred_rgb"] 
+        rgb = preds["pred_rgb"]
 
         # Create a fresh canvas that is part of the current graph
         # Using zeros_like ensures it's on the same device/dtype
         flat_texture = torch.ones((1, 3, self.texture_resolution**2), device=self.device)
-        
+
         # Scatter the RGB values into the flat texture
         # This maintains the gradient connection
         flat_texture[:, :, self.texel_indices] = rgb.t()
 
         # Update the attribute
         self.texture_img = flat_texture.view(1, 3, self.texture_resolution, self.texture_resolution)
-        
-            
+
+
     def init_mesh(self):
         mesh = Mesh(self.cfg.mesh.path, self.device)
         mesh.normalize_mesh(inplace=True, target_scale=self.mesh_scale, dy=self.dy)
@@ -82,7 +95,7 @@ class MeshModel(nn.Module):
                 sigma=self.cfg.network.localization_sigma,
         )
         return nh
-    
+
     def init_neural_style_field(self):
         nsf = NeuralStyleField(
                 self.cfg.network.texture_depth,
@@ -94,12 +107,12 @@ class MeshModel(nn.Module):
                 clamp=self.cfg.network.clamp,
         )
         return nsf
-    
+
     # map building between 3d surface points and 2d points on the texture map
     def init_texture_map(self):
         logger.info("Using xatlas texture map")
         self.vt, self.ft = self.init_xatlas_texture_map()
-        
+
         if self.cfg.texture.global_map_cache:
             mesh_path = Path(self.cfg.mesh.path)
             cache_path = Path('data/inverse_map_cache') / mesh_path.stem / Path(f"{self.cfg.texture.aa_scale}@{self.cfg.texture.texture_resolution}")
@@ -301,6 +314,6 @@ class MeshModel(nn.Module):
             # Reshape bg_color to [1, 3, 1, 1] then expand to match image size
             bg_img = bg_color.view(1, 3, 1, 1).expand(-1, -1, h, w)
             pred_map = (pred_features * mask) + (bg_img * (1 - mask))
-            
+
         rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
         return rtn
