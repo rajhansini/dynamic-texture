@@ -88,7 +88,7 @@ def inverse_map_batched(
         tri_idx_full = []
         logger.info(f"Computing map from texels to surface points... Caching for future runs.")
         for i in tqdm(range(0, p.shape[0], batch_size)):
-            batch_p = p[i:i+batch_size]
+            batch_p = p[i:i+batch_size].to(device)
             batch_barycentric_coords = compute_barycentric_coords(scaled_triangles, batch_p)
 
             # Determinte which points are inside a triangle
@@ -181,36 +181,72 @@ def bake_surface_features(
     pooling_operation=anti_alias_avgpool,
     relative_init=None,
 ):
+    # features: [N, C] where C is 3 for RGB
+    # texture_image: [H, W, C] or [H, W]
+    
+    # 1. Detect Channels
+    num_channels = features.shape[-1] if features.dim() > 1 else 1
+    
     if anti_aliasing:
-        texture_image = F.interpolate(
-            texture_image.unsqueeze(0).unsqueeze(0),
-            scale_factor=aa_scale,
-            mode="nearest",
-        ).squeeze(0).squeeze(0)
-    flat_texture = texture_image.flatten()
+        # F.interpolate requires [B, C, H, W]
+        if texture_image.dim() == 2:
+            t_img = texture_image.unsqueeze(0).unsqueeze(0)
+        else:
+            t_img = texture_image.permute(2, 0, 1).unsqueeze(0)
+            
+        t_img = F.interpolate(t_img, scale_factor=aa_scale, mode="nearest")
+        
+        texture_image = t_img.squeeze(0)
+        if num_channels > 1:
+            texture_image = texture_image.permute(1, 2, 0)
+        else:
+            texture_image = texture_image.squeeze(0)
+
+    # 2. Reshape to handle multi-channel indexing
+    res_h, res_w = texture_image.shape[0], texture_image.shape[1]
+    flat_texture = texture_image.reshape(-1, num_channels)
+    
+    # 3. Assign features
     flat_texture[texel_indices] = features
+    
     if relative_init is not None:
-        flat_relative_init = relative_init.flatten()
-        flat_texture[texel_indices] += flat_relative_init[texel_indices]
-    texture = flat_texture.reshape(texture_image.shape[0], texture_image.shape[1])
-    if anti_aliasing:
-        texture = texture.unsqueeze(0).unsqueeze(0)
-        texture = pooling_operation(texture)
-        texture = texture.squeeze(0).squeeze(0)
-    return texture
+        flat_rel = relative_init.reshape(-1, num_channels)
+        flat_texture[texel_indices] += flat_rel[texel_indices] # Fixed missing index here too
+
+    # --- START OF MISSING CODE FROM YOUR SNIPPET ---
+    # 4. Final Reshape and Anti-Aliasing Pooling
+    if num_channels > 1:
+        texture = flat_texture.reshape(res_h, res_w, num_channels)
+        if anti_aliasing:
+            texture = texture.permute(2, 0, 1).unsqueeze(0) # [1, C, H, W]
+            texture = pooling_operation(texture)
+            if isinstance(texture, tuple): texture = texture[0] 
+            texture = texture.squeeze(0).permute(1, 2, 0) # Back to [H, W, C]
+    else:
+        texture = flat_texture.reshape(res_h, res_w)
+        if anti_aliasing:
+            texture = texture.unsqueeze(0).unsqueeze(0) # [1, 1, H, W]
+            texture = pooling_operation(texture)
+            if isinstance(texture, tuple): texture = texture[0]
+            texture = texture.squeeze(0).squeeze(0) # Back to [H, W]
+
+    return texture # CRITICAL: You were missing the return
 
 def get_texels(n, device=torch.device("cpu")):
     # Create a grid of pixel coordinates
-    x = torch.linspace(0, n-1, steps=n).to(device)
-    y = torch.linspace(0, n-1, steps=n).to(device)
-    px, py = torch.meshgrid(x, y)
-
+    x = torch.linspace(0, n-1, steps=n, device=device)
+    y = torch.linspace(0, n-1, steps=n, device=device)
+    # x = torch.linspace(0, n-1, steps=n).to(device)
+    # y = torch.linspace(0, n-1, steps=n).to(device)
+    px, py = torch.meshgrid(x, y, indexing='ij')
+    # old px, py = torch.meshgrid(x, y)
     # Create pixel point tensor
     p = torch.stack((px.flatten(), py.flatten()), dim=1)
 
     return p
 
 def compute_barycentric_coords(triangles, points):
+
     a, b, c = triangles[:, 0, :], triangles[:, 1, :], triangles[:, 2, :]
     v0, v1 = b - a, c - a
 

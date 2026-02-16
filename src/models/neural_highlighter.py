@@ -30,12 +30,10 @@ class NeuralHighlighter(nn.Module):
             layers.append(nn.ReLU())
             layers.append(nn.LayerNorm([width]))
         layers.append(nn.Linear(width, out_dim))
-        layers.append(nn.Softmax(dim=1))
+        layers.append(nn.Sigmoid())
 
-        self.mlp = nn.ModuleList(layers)
+        self.mlp = nn.Sequential(*layers) # Use Sequential for cleaner forward pass
         print(self.mlp)
 
     def forward(self, x):
-        for layer in self.mlp:
-            x = layer(x)
-        return x
+        return self.mlp(x)

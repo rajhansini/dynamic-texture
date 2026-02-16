@@ -18,8 +18,9 @@ class Mesh:
 
         self.vertices = mesh.vertices.to(device)
         self.faces = mesh.faces.to(device)
-        self.ft = mesh.face_uvs_idx
-        self.vt = mesh.uvs
+        # Ensure UV data is on the correct device immediately
+        self.ft = mesh.face_uvs_idx.to(device) if mesh.face_uvs_idx is not None else None
+        self.vt = mesh.uvs.to(device) if mesh.uvs is not None else None
 
     def standardize_mesh(self,inplace=False):
         mesh = self if inplace else copy.deepcopy(self)

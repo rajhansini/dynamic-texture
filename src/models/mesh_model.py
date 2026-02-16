@@ -80,7 +80,10 @@ class MeshModel(nn.Module):
     
     def init_texture_map(self):
         logger.info("Using xatlas texture map")
-        self.vt, self.ft = self.init_xatlas_texture_map()
+        # we do not want xatlas to create a new uv map 
+        #self.vt, self.ft = self.init_xatlas_texture_map()
+        self.vt = self.mesh.vt
+        self.ft = self.mesh.ft
         
         if self.cfg.texture.global_map_cache:
             mesh_path = Path(self.cfg.mesh.path)
