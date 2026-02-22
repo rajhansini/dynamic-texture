@@ -192,7 +192,8 @@ def bake_surface_features(
     if relative_init is not None:
         flat_relative_init = relative_init.flatten()
         flat_texture[texel_indices] += flat_relative_init[texel_indices]
-    texture = flat_texture.reshape(texture_image.shape[0], texture_image.shape[1])
+    res = int(flat_texture.shape[0]**0.5)
+    texture = flat_texture.reshape(res, res)
     if anti_aliasing:
         texture = texture.unsqueeze(0).unsqueeze(0)
         texture = pooling_operation(texture)

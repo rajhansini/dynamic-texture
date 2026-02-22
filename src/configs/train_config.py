@@ -6,6 +6,7 @@ from typing import Optional, Tuple
 class MeshConfig:
     """ Parameters for the mesh """
     path: str = "./data/hand.obj"
+    texture_path: str = "./data/final_texture.png" # This allows the CLI to work!
     dy: float = 0.25
     shape_scale: float = 0.6
 
@@ -37,7 +38,7 @@ class TextureConfig:
     texture_resolution: int = 1024
     inference_texture_resolution: int = 1024
     mlp_batch_size: int = 400000
-    sample_points: bool = False
+    sample_points: bool = True
     anti_aliasing: bool = True
     bake_anti_aliasing: bool = False
     aa_scale: int = 5
@@ -93,10 +94,10 @@ class RenderConfig:
 
 @dataclass
 class OptimizationConfig:
-    lr: float = 1.e-4
-    epochs: int = 5000
+    lr: float = 5.e-4           # Increased for faster MSE convergence
+    epochs: int = 2000          # Reduced because MSE converges much faster
     optimizer: str = "adam"
-    batch_size: int = 4
+    batch_size: int = 1         # This is 'image' batch size; less relevant for point-matching
     seed: int = 0
 
 @dataclass
@@ -118,7 +119,7 @@ class LogConfig:
     exp_dir: str = "./results/demo"
     inference: bool = False
     inference_threshold: float = 0.5
-    dataloader_size: int = 100
+    dataloader_size: int = 10
     num_workers: int = 0
     model_path: str = None
     log_all_intermediate_results: bool = False

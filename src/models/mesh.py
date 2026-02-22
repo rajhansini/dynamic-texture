@@ -18,8 +18,11 @@ class Mesh:
 
         self.vertices = mesh.vertices.to(device)
         self.faces = mesh.faces.to(device)
-        self.ft = mesh.face_uvs_idx
-        self.vt = mesh.uvs
+        self.ft = mesh.face_uvs_idx.to(device) if mesh.face_uvs_idx is not None else None
+        self.vt = mesh.uvs.to(device) if mesh.uvs is not None else None
+        # self.ft = mesh.face_uvs_idx
+        # self.vt = mesh.uvs
+        self.normals = mesh.normals.to(device) if mesh.normals is not None else None
 
     def standardize_mesh(self,inplace=False):
         mesh = self if inplace else copy.deepcopy(self)

@@ -14,6 +14,8 @@ from pathlib import Path
 from models.neural_highlighter import NeuralHighlighter
 from models.neural_style_field import NeuralStyleField
 from utils import inverse_map_batched
+from PIL import Image
+from torchvision import transforms
 
 class MeshModel(nn.Module):
     def __init__(
@@ -24,30 +26,67 @@ class MeshModel(nn.Module):
         device=torch.device("cuda"),
     ):
         super().__init__()
+        from PIL import Image
+        from torchvision import transforms
+
         self.device = device
         self.cfg = cfg
         self.dy = self.cfg.mesh.dy
         self.mesh_scale = self.cfg.mesh.shape_scale
         self.texture_resolution = texture_resolution
+        
+        # 1. Initialize Renderer
         self.renderer = Renderer(device=self.device, dim=(render_grid_size, render_grid_size))
+        
+        # 2. Initialize Mesh (This uses your fixed Mesh class from mesh.py)
         self.mesh = self.init_mesh()
 
-        # Initialize neural textures
-        self.texture_img = torch.randn(1, 3, self.texture_resolution, self.texture_resolution).to(self.device)
-        self.background_img = torch.randn(1, 3, self.texture_resolution, self.texture_resolution).to(self.device)
+        # 3. Load GROUND TRUTH Texture (No random noise)
+        # We assume final_texture.png is in the same directory as your mesh or use specific path
+        gt_path = self.cfg.mesh.texture_path # Pulls directly from your CLI/Config
+        if not os.path.exists(gt_path):
+            raise FileNotFoundError(f"Could not find texture at {gt_path}")
+            
+        gt_image = Image.open(gt_path).convert('RGB')
+        transform = transforms.Compose([
+            transforms.Resize((self.texture_resolution, self.texture_resolution)),
+            transforms.ToTensor()
+        ])
+        # This is your static optimization target [1, 3, H, W]
+        self.gt_texture = transform(gt_image).unsqueeze(0).to(self.device)
+
+        # 4. Initialize Neural Networks
         self.neural_style_field = self.init_neural_style_field()
         if self.cfg.network.background_mlp:
             self.bg_nsf = self.init_neural_style_field()
-        self.texture_prob = torch.zeros(self.texture_resolution, self.texture_resolution).to(self.device)
         self.neural_highlighter = self.init_neural_highlighter()
 
-        # Initialize texture map
+        # 5. Initialize Texture Map (Forcing use of OBJ UVs, skipping Xatlas)
+        # Pull UVs directly from the mesh we just loaded
+        self.vt = self.mesh.vt
+        self.ft = self.mesh.ft
+        
+        # Now compute the inverse map (surface_points and texel_indices) 
+        # using the OBJ's original UVs
         self.surface_points, self.texel_indices = self.init_texture_map()
+
+        # 6. Setup rendering attributes
         self.face_attributes = kal.ops.mesh.index_vertices_by_faces(
             self.vt.unsqueeze(0),
             self.ft.long()).detach()
 
-        self.backgrounds = torch.FloatTensor([[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [1, 1, 1]]).to(self.device)
+        self.backgrounds = torch.FloatTensor([
+            [1, 0, 0], [0, 1, 0], [0, 0, 1], 
+            [1, 0, 1], [1, 1, 1], [1, 1, 1]
+        ]).to(self.device)
+        self.texture_img = torch.ones(1, 3, self.texture_resolution, self.texture_resolution).to(self.device) * 0.5
+        self.masked_texture_img = self.texture_img.clone()
+        self.binary_texture_img = self.texture_img.clone()
+        self.masked_background_texture_img = self.texture_img.clone()
+        self.texture_prob = torch.ones(1, 1, self.texture_resolution, self.texture_resolution).to(self.device)
+        self.background_img = torch.ones(1, 3, self.texture_resolution, self.texture_resolution).to(self.device) * 0.5
+        # -------------------------------
+
 
     def init_mesh(self):
         mesh = Mesh(self.cfg.mesh.path, self.device)
@@ -79,8 +118,9 @@ class MeshModel(nn.Module):
         return nsf
     
     def init_texture_map(self):
-        logger.info("Using xatlas texture map")
-        self.vt, self.ft = self.init_xatlas_texture_map()
+        logger.info("Using mesh texture map")
+        self.vt = self.mesh.vt
+        self.ft = self.mesh.ft
         
         if self.cfg.texture.global_map_cache:
             mesh_path = Path(self.cfg.mesh.path)
@@ -117,6 +157,18 @@ class MeshModel(nn.Module):
 
         logger.info("Initialized texture map")
         return surface_points.detach(), texel_indices.detach()
+
+    
+    def get_ground_truth_colors(self):
+        """
+        Grabs the RGB targets from your PNG for the MLP to learn.
+        """
+        # Flatten the loaded PNG: [1, 3, H, W] -> [H*W, 3]
+        # .permute(0, 2, 3, 1) puts RGB at the end before reshaping
+        flat_gt = self.gt_texture.squeeze(0).permute(1, 2, 0).reshape(-1, 3)
+
+        # Use the indices found in init_texture_map to pick the right pixels
+        return flat_gt[self.texel_indices] # Returns [N, 3]
 
     def init_xatlas_texture_map(self):
         cache_path = Path(self.cfg.log.exp_dir) / 'uv_map'
@@ -241,7 +293,13 @@ class MeshModel(nn.Module):
             pred_map = (pred_features * mask) + (1 * (1 - mask))
             rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
         else:
+            # Pick a random background color from your list
             background = self.backgrounds[torch.randint(len(self.backgrounds), (1,))]
-            pred_map = (pred_features * mask) + (background[:, :, None, None].repeat(1, 1, 256, 256) * (1 - mask))
+            
+            # Use the actual height/width of the mask to ensure shapes match perfectly
+            B, C, H, W = mask.shape
+            # View the background as [1, 3, 1, 1] so it broadcasts over [B, 3, H, W]
+            pred_map = (pred_features * mask) + (background.view(1, 3, 1, 1) * (1 - mask))
+            
             rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
         return rtn
