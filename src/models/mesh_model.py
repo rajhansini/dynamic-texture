@@ -26,9 +26,6 @@ class MeshModel(nn.Module):
         device=torch.device("cuda"),
     ):
         super().__init__()
-        from PIL import Image
-        from torchvision import transforms
-
         self.device = device
         self.cfg = cfg
         self.dy = self.cfg.mesh.dy
@@ -38,22 +35,12 @@ class MeshModel(nn.Module):
         # 1. Initialize Renderer
         self.renderer = Renderer(device=self.device, dim=(render_grid_size, render_grid_size))
         
-        # 2. Initialize Mesh (This uses your fixed Mesh class from mesh.py)
+        # 2. Initialize Mesh (Pulls internal_vertex_colors from GLB)
         self.mesh = self.init_mesh()
 
-        # 3. Load GROUND TRUTH Texture (No random noise)
-        # We assume final_texture.png is in the same directory as your mesh or use specific path
-        gt_path = self.cfg.mesh.texture_path # Pulls directly from your CLI/Config
-        if not os.path.exists(gt_path):
-            raise FileNotFoundError(f"Could not find texture at {gt_path}")
-            
-        gt_image = Image.open(gt_path).convert('RGB')
-        transform = transforms.Compose([
-            transforms.Resize((self.texture_resolution, self.texture_resolution)),
-            transforms.ToTensor()
-        ])
-        # This is your static optimization target [1, 3, H, W]
-        self.gt_texture = transform(gt_image).unsqueeze(0).to(self.device)
+        # 3. 3D-to-3D Mode: We don't need to load external PNGs anymore.
+        # We will use self.mesh.vertex_colors directly in get_ground_truth_colors()
+        logger.info("3D-to-3D Mode active: Using vertex colors from GLB.")
 
         # 4. Initialize Neural Networks
         self.neural_style_field = self.init_neural_style_field()
@@ -61,20 +48,19 @@ class MeshModel(nn.Module):
             self.bg_nsf = self.init_neural_style_field()
         self.neural_highlighter = self.init_neural_highlighter()
 
-        # 5. Initialize Texture Map (Forcing use of OBJ UVs, skipping Xatlas)
-        # Pull UVs directly from the mesh we just loaded
-        self.vt = self.mesh.vt
-        self.ft = self.mesh.ft
-        
-        # Now compute the inverse map (surface_points and texel_indices) 
-        # using the OBJ's original UVs
+        # 5. Initialize 3D Surface Points (Vertices)
         self.surface_points, self.texel_indices = self.init_texture_map()
 
-        # 6. Setup rendering attributes
+        # 6. Setup rendering placeholders 
+        # (Needed to keep the renderer from crashing even if we aren't using UVs for training)
+        self.vt = self.mesh.vt if self.mesh.vt is not None else torch.zeros((1, 2)).to(self.device)
+        self.ft = self.mesh.ft if self.mesh.ft is not None else self.mesh.faces
+        
         self.face_attributes = kal.ops.mesh.index_vertices_by_faces(
             self.vt.unsqueeze(0),
             self.ft.long()).detach()
 
+        # 7. Standard output buffers
         self.backgrounds = torch.FloatTensor([
             [1, 0, 0], [0, 1, 0], [0, 0, 1], 
             [1, 0, 1], [1, 1, 1], [1, 1, 1]
@@ -84,8 +70,6 @@ class MeshModel(nn.Module):
         self.binary_texture_img = self.texture_img.clone()
         self.masked_background_texture_img = self.texture_img.clone()
         self.texture_prob = torch.ones(1, 1, self.texture_resolution, self.texture_resolution).to(self.device)
-        self.background_img = torch.ones(1, 3, self.texture_resolution, self.texture_resolution).to(self.device) * 0.5
-        # -------------------------------
 
 
     def init_mesh(self):
@@ -93,6 +77,7 @@ class MeshModel(nn.Module):
         mesh.normalize_mesh(inplace=True, target_scale=self.mesh_scale, dy=self.dy)
 
         return mesh
+
 
     def init_neural_highlighter(self):
         nh = NeuralHighlighter(
@@ -117,58 +102,59 @@ class MeshModel(nn.Module):
         )
         return nsf
     
-    def init_texture_map(self):
-        logger.info("Using mesh texture map")
-        self.vt = self.mesh.vt
-        self.ft = self.mesh.ft
+    # def init_texture_map(self):
+    #     logger.info("Using mesh texture map")
+    #     self.vt = self.mesh.vt
+    #     self.ft = self.mesh.ft
         
-        if self.cfg.texture.global_map_cache:
-            mesh_path = Path(self.cfg.mesh.path)
-            cache_path = Path('data/inverse_map_cache') / mesh_path.stem / Path(f"{self.cfg.texture.aa_scale}@{self.cfg.texture.texture_resolution}")
-            if self.cfg.texture.bake_anti_aliasing:
-                cache_path = cache_path + '_bake_aa'
-        else:
-            cache_path = Path(self.cfg.log.exp_dir)
-        sp_cache, ti_cache = cache_path / 'surface_points.pth', cache_path / 'texel_indices.pth'
-        if (not self.cfg.texture.overwrite_inverse_map) and sp_cache.exists() and ti_cache.exists():
-            logger.info("Loading inverse map from cache")
-            surface_points = torch.load(sp_cache).to(self.device)
-            texel_indices = torch.load(ti_cache).to(self.device)
-        else:
-            logger.info("Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.")
-            triangles = self.vt[self.ft.long()]
-            tolerance = 1e-6 # Hard coded for now
-            pooling_op = torch.nn.MaxPool2d(kernel_size=self.cfg.texture.aa_scale, stride=self.cfg.texture.aa_scale, return_indices=True)
-            surface_points, texel_indices = inverse_map_batched(
-                triangles,
-                self.texture_resolution,
-                self.mesh,
-                tolerance=tolerance,
-                anti_aliasing=self.cfg.texture.anti_aliasing,
-                aa_scale=self.cfg.texture.aa_scale,
-                bake_aa_scale=self.cfg.texture.bake_aa_scale,
-                pooling_operation=pooling_op,
-                device=self.device,
-            )
-            os.makedirs(cache_path, exist_ok=True)
-            torch.save(surface_points.cpu(), sp_cache)
-            torch.save(texel_indices.cpu(), ti_cache)
-            logger.info("Finished computing and caching inverse map")
+    #     if self.cfg.texture.global_map_cache:
+    #         mesh_path = Path(self.cfg.mesh.path)
+    #         cache_path = Path('data/inverse_map_cache') / mesh_path.stem / Path(f"{self.cfg.texture.aa_scale}@{self.cfg.texture.texture_resolution}")
+    #         if self.cfg.texture.bake_anti_aliasing:
+    #             cache_path = cache_path + '_bake_aa'
+    #     else:
+    #         cache_path = Path(self.cfg.log.exp_dir)
+    #     sp_cache, ti_cache = cache_path / 'surface_points.pth', cache_path / 'texel_indices.pth'
+    #     if (not self.cfg.texture.overwrite_inverse_map) and sp_cache.exists() and ti_cache.exists():
+    #         logger.info("Loading inverse map from cache")
+    #         surface_points = torch.load(sp_cache).to(self.device)
+    #         texel_indices = torch.load(ti_cache).to(self.device)
+    #     else:
+    #         logger.info("Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.")
+    #         triangles = self.vt[self.ft.long()]
+    #         tolerance = 1e-6 # Hard coded for now
+    #         pooling_op = torch.nn.MaxPool2d(kernel_size=self.cfg.texture.aa_scale, stride=self.cfg.texture.aa_scale, return_indices=True)
+    #         surface_points, texel_indices = inverse_map_batched(
+    #             triangles,
+    #             self.texture_resolution,
+    #             self.mesh,
+    #             tolerance=tolerance,
+    #             anti_aliasing=self.cfg.texture.anti_aliasing,
+    #             aa_scale=self.cfg.texture.aa_scale,
+    #             bake_aa_scale=self.cfg.texture.bake_aa_scale,
+    #             pooling_operation=pooling_op,
+    #             device=self.device,
+    #         )
+    #         os.makedirs(cache_path, exist_ok=True)
+    #         torch.save(surface_points.cpu(), sp_cache)
+    #         torch.save(texel_indices.cpu(), ti_cache)
+    #         logger.info("Finished computing and caching inverse map")
 
-        logger.info("Initialized texture map")
-        return surface_points.detach(), texel_indices.detach()
+    #     logger.info("Initialized texture map")
+    #     return surface_points.detach(), texel_indices.detach()
+    def init_texture_map(self):
+        # In 3D-to-3D mode, our "surface points" are just the vertices of the car
+        logger.info("3D-to-3D Comparison Mode: Using mesh vertices as MLP input.")
+        surface_points = self.mesh.vertices.detach()
+        texel_indices = None # We aren't using a 2D texture map anymore
+        return surface_points, texel_indices
 
     
     def get_ground_truth_colors(self):
-        """
-        Grabs the RGB targets from your PNG for the MLP to learn.
-        """
-        # Flatten the loaded PNG: [1, 3, H, W] -> [H*W, 3]
-        # .permute(0, 2, 3, 1) puts RGB at the end before reshaping
-        flat_gt = self.gt_texture.squeeze(0).permute(1, 2, 0).reshape(-1, 3)
-
-        # Use the indices found in init_texture_map to pick the right pixels
-        return flat_gt[self.texel_indices] # Returns [N, 3]
+        # No more sampling from a PNG. 
+        # We return the exact color assigned to each 3D vertex in the GLB.
+        logger.info("Providing 3D vertex colors as training targets.")
+        return self.mesh.vertex_colors.to(self.device)
 
     def init_xatlas_texture_map(self):
         cache_path = Path(self.cfg.log.exp_dir) / 'uv_map'
@@ -214,6 +200,32 @@ class MeshModel(nn.Module):
         return params
 
     # adapted from https://github.com/eladrich/latent-nerf
+    @torch.no_grad()
+    def export_ply(self, path, file_name='pred_mesh'):
+        """Saves the mesh with MLP-predicted colors at each vertex."""
+        from torch_geometric.io import save_ply # or use a simple open() write
+        
+        v = self.mesh.vertices.cpu()
+        f = self.mesh.faces.cpu()
+        # Get the MLP colors for every vertex
+        colors = (self.neural_style_field(self.surface_points).clamp(0, 1) * 255).cpu().byte()
+        
+        out_file = os.path.join(path, f'{file_name}.ply')
+        logger.info(f"Exporting 3D vertex-colored mesh to {out_file}")
+        
+        with open(out_file, 'w') as f_out:
+            f_out.write("ply\nformat ascii 1.0\n")
+            f_out.write(f"element vertex {v.shape[0]}\n")
+            f_out.write("property float x\nproperty float y\nproperty float z\n")
+            f_out.write("property uchar red\nproperty uchar green\nproperty uchar blue\n")
+            f_out.write(f"element face {f.shape[0]}\n")
+            f_out.write("property list uchar int vertex_indices\nend_header\n")
+            
+            for i in range(v.shape[0]):
+                f_out.write(f"{v[i,0]} {v[i,1]} {v[i,2]} {colors[i,0]} {colors[i,1]} {colors[i,2]}\n")
+            for i in range(f.shape[0]):
+                f_out.write(f"3 {f[i,0]} {f[i,1]} {f[i,2]}\n")
+                
     @torch.no_grad()
     def export_mesh(self, path, texture, file_name=''):
         v, f = self.mesh.vertices, self.mesh.faces.int()

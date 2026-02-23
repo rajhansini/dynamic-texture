@@ -66,9 +66,9 @@ class Trainer:
         # Highlighter colors
         full_colors = [self.cfg.texture.primary_col, self.cfg.texture.secondary_col]
         self.colors = torch.tensor(full_colors).to(self.device)
-        c1, c2 = self.colors[0], self.colors[1]
-        self.c1 = c1.unsqueeze(0).repeat(1, self.mesh_model.texture_resolution, self.mesh_model.texture_resolution, 1).permute(0, 3, 1, 2)
-        self.c2 = c2.unsqueeze(0).repeat(1, self.mesh_model.texture_resolution, self.mesh_model.texture_resolution, 1).permute(0, 3, 1, 2)
+        # c1, c2 = self.colors[0], self.colors[1]
+        # self.c1 = c1.unsqueeze(0).repeat(1, self.mesh_model.texture_resolution, self.mesh_model.texture_resolution, 1).permute(0, 3, 1, 2)
+        # self.c2 = c2.unsqueeze(0).repeat(1, self.mesh_model.texture_resolution, self.mesh_model.texture_resolution, 1).permute(0, 3, 1, 2)
 
         # Initialize visualization
         self.cfg.render.viz_elev = torch.deg2rad(torch.Tensor(self.cfg.render.viz_elev).to(self.device) + self.cfg.render.init_elev)
@@ -137,41 +137,42 @@ class Trainer:
     
     def update_visualization_textures(self):
         """Bakes the current MLP state into the texture image for rendering previews."""
-        with torch.no_grad():
-            # 1. Get current MLP predictions for the whole mesh
-            preds = self.mesh_model(self.mesh_model.surface_points)
-            pred_rgbs = preds['pred_rgb']
-            texel_indices = self.mesh_model.texel_indices
+        # with torch.no_grad():
+        #     # 1. Get current MLP predictions for the whole mesh
+        #     preds = self.mesh_model(self.mesh_model.surface_points)
+        #     pred_rgbs = preds['pred_rgb']
+        #     texel_indices = self.mesh_model.texel_indices
             
-            # 2. Bake the predicted RGB values into a 2D texture map
-            all_channels = []
-            for rgb_idx in range(3):
-                channel = bake_surface_features(
-                    pred_rgbs[:, rgb_idx],
-                    texel_indices,
-                    self.mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
-                )
-                all_channels.append(channel)
+        #     # 2. Bake the predicted RGB values into a 2D texture map
+        #     all_channels = []
+        #     for rgb_idx in range(3):
+        #         channel = bake_surface_features(
+        #             pred_rgbs[:, rgb_idx],
+        #             texel_indices,
+        #             self.mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
+        #         )
+        #         all_channels.append(channel)
             
-            # 3. Update the main texture image
-            self.mesh_model.texture_img = torch.stack(all_channels, dim=0).unsqueeze(0)
+        #     # 3. Update the main texture image
+        #     self.mesh_model.texture_img = torch.stack(all_channels, dim=0).unsqueeze(0)
             
-            # 4. Prepare tensors for the renderer (Transposing/Flipping to match UV space)
-            # This is what the 'Style' render pass uses
-            self.mesh_model.masked_texture_img = self.mesh_model.texture_img.transpose(2, 3).flip(2)
+        #     # 4. Prepare tensors for the renderer (Transposing/Flipping to match UV space)
+        #     # This is what the 'Style' render pass uses
+        #     self.mesh_model.masked_texture_img = self.mesh_model.texture_img.transpose(2, 3).flip(2)
 
-            # 5. Dummy initialization for other render passes to prevent crashes
-            # Since we aren't doing 'Localization' anymore, we just fill these with defaults
-            # This makes the 'Localization' render pass show a solid color (using your c1/c2)
-            # 5. Dummy initialization for other render passes
-            probs = torch.ones_like(self.mesh_model.texture_img) 
-            curr_device = probs.device
-            curr_dtype = probs.dtype
+        #     # 5. Dummy initialization for other render passes to prevent crashes
+        #     # Since we aren't doing 'Localization' anymore, we just fill these with defaults
+        #     # This makes the 'Localization' render pass show a solid color (using your c1/c2)
+        #     # 5. Dummy initialization for other render passes
+        #     probs = torch.ones_like(self.mesh_model.texture_img) 
+        #     curr_device = probs.device
+        #     curr_dtype = probs.dtype
             
-            # Corrected step 5
-            self.mesh_model.binary_texture_img = (probs * self.c1.to(device=curr_device, dtype=curr_dtype) + 
-                                                (1 - probs) * self.c2.to(device=curr_device, dtype=curr_dtype))
-            self.mesh_model.masked_background_texture_img = self.mesh_model.masked_texture_img
+        #     # Corrected step 5
+        #     self.mesh_model.binary_texture_img = (probs * self.c1.to(device=curr_device, dtype=curr_dtype) + 
+        #                                         (1 - probs) * self.c2.to(device=curr_device, dtype=curr_dtype))
+        #     self.mesh_model.masked_background_texture_img = self.mesh_model.masked_texture_img
+        pass 
 
     def train(self):
         self.mesh_model.train()
@@ -208,8 +209,7 @@ class Trainer:
                     logger.info(f"Epoch: {self.epoch} | Loss: {loss.item():.6f}")
 
                 if self.epoch % self.cfg.log.log_interval_viz == 0:
-                    # Update the mesh_model.texture_img for visualization purposes
-                    self.update_visualization_textures() 
+                    # self.update_visualization_textures() 
                     self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"iter_{self.epoch}")
                     save_model(self.mesh_model, os.path.join(self.exp_path, "model.pth"))
 
@@ -217,15 +217,20 @@ class Trainer:
 
         logger.info('Finished training')
 
-        # Export mesh
-        # Visualize mesh and textures
+        # # Export mesh
+        # # Visualize mesh and textures
+        # self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"final_renders")
+        # self.save_renders(self.exp_path, self.mesh_model.masked_texture_img, name=f"textures/final_local_edit_texture.png")
+        # self.save_renders(self.exp_path, self.mesh_model.binary_texture_img, name=f"textures/final_localization_texture.png")
+        # self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.binary_texture_img, file_name="meshes/localization")
+        # self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_texture_img, file_name="meshes/local_edit")
+        # if self.cfg.log.log_all_intermediate_results:
+        #     self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_background_texture_img, file_name="meshes/background_edit")
         self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"final_renders")
-        self.save_renders(self.exp_path, self.mesh_model.masked_texture_img, name=f"textures/final_local_edit_texture.png")
-        self.save_renders(self.exp_path, self.mesh_model.binary_texture_img, name=f"textures/final_localization_texture.png")
-        self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.binary_texture_img, file_name="meshes/localization")
-        self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_texture_img, file_name="meshes/local_edit")
-        if self.cfg.log.log_all_intermediate_results:
-            self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_background_texture_img, file_name="meshes/background_edit")
+
+        # 2. Export the final 3D PLY file
+        mesh_out_path = os.path.join(self.exp_path, "meshes")
+        self.mesh_model.export_ply(mesh_out_path, file_name="final_3d_result")
 
         logger.info('\tDone!')
 
@@ -235,15 +240,35 @@ class Trainer:
 
     @staticmethod
     def visualize_mesh(cfg, mesh_model, output_path, name, texture_lighting=False):
-        render = mesh_model.render(cfg.render.viz_elev, cfg.render.viz_azim, cfg.render.viz_radius, lights=cfg.render.viz_lights, texture_lighting=texture_lighting)
-        localization_render = render[0]['image']
-        style_render = render[1]['image']
-        background_render = render[2]['image']
-        renders = [localization_render]
-        if cfg.render.viz_style:
-            renders.append(style_render)
-        renders = torch.cat(renders, dim=0)
-        Trainer.save_renders(output_path, renders, name=f"renders/{name}.png")
+        # 1. Get the 3D predictions from the MLP for all vertices
+        mesh_model.eval() # Set to eval mode for inference
+        with torch.no_grad():
+            preds = mesh_model(mesh_model.surface_points)
+            pred_rgbs = preds['pred_rgb'] # These are your 3D colors [N, 3]
+
+        # 2. Use the direct vertex renderer
+        # This projects the 3D points (with colors) into 2D images based on camera angles
+        res = mesh_model.render_vertices(
+            cfg.render.viz_elev, 
+            cfg.render.viz_azim, 
+            cfg.render.viz_radius, 
+            pred_rgbs
+        )
+        
+        # 3. res['image'] is already a grid of renders from different angles
+        # Save the projected 3D color field
+        Trainer.save_renders(output_path, res['image'], name=f"renders/{name}.png")
+        mesh_model.train() # Set back to train mode
+    # def visualize_mesh(cfg, mesh_model, output_path, name, texture_lighting=False):
+    #     render = mesh_model.render(cfg.render.viz_elev, cfg.render.viz_azim, cfg.render.viz_radius, lights=cfg.render.viz_lights, texture_lighting=texture_lighting)
+    #     localization_render = render[0]['image']
+    #     style_render = render[1]['image']
+    #     background_render = render[2]['image']
+    #     renders = [localization_render]
+    #     if cfg.render.viz_style:
+    #         renders.append(style_render)
+    #     renders = torch.cat(renders, dim=0)
+    #     Trainer.save_renders(output_path, renders, name=f"renders/{name}.png")
 
     def load_model(self, model_path, strict=True):
         logger.info(f"Loading model from {model_path}")
@@ -273,11 +298,11 @@ class Trainer:
         load_model(mesh_model, model_path, strict=False)
         mesh_model.eval()
 
-        # Set colors
-        c1 = torch.Tensor([0.8, 1.0, 0.0]).to(device)
-        c2 = torch.Tensor([0.71, 0.71, 0.71]).to(device)
-        c1 = c1.unsqueeze(0).repeat(1, mesh_model.texture_resolution, mesh_model.texture_resolution, 1).permute(0, 3, 1, 2)
-        c2 = c2.unsqueeze(0).repeat(1, mesh_model.texture_resolution, mesh_model.texture_resolution, 1).permute(0, 3, 1, 2)
+        # # Set colors
+        # c1 = torch.Tensor([0.8, 1.0, 0.0]).to(device)
+        # c2 = torch.Tensor([0.71, 0.71, 0.71]).to(device)
+        # c1 = c1.unsqueeze(0).repeat(1, mesh_model.texture_resolution, mesh_model.texture_resolution, 1).permute(0, 3, 1, 2)
+        # c2 = c2.unsqueeze(0).repeat(1, mesh_model.texture_resolution, mesh_model.texture_resolution, 1).permute(0, 3, 1, 2)
 
         # Initialize visualization
         if cfg.render.inference_azim is None:
@@ -293,67 +318,75 @@ class Trainer:
 
         # Predict textures with pre-trained model
         with torch.no_grad():
-            preds = mesh_model(mesh_model.surface_points)
-            texel_indices = mesh_model.texel_indices
-
-            # Localization branch
-            pred_probs = preds['pred_prob']
-            # FIX: Slice to 2D for the bake function template
-            mesh_model.texture_prob = bake_surface_features(
-                pred_probs,
-                texel_indices,
-                mesh_model.texture_prob[0, 0, :, :].clone().detach(),
-                anti_aliasing=cfg.texture.bake_anti_aliasing,
-            ).unsqueeze(0).unsqueeze(0) 
+            Trainer.visualize_mesh(cfg, mesh_model, output_path=output_path, name="inference_result")
             
-            # Align orientation [2, 3] and flip [2] to match texture_img
-            probs = mesh_model.texture_prob.repeat(1, 3, 1, 1).transpose(2, 3).flip(2)
+            # 3. Export the 3D-colored vertex mesh
+            mesh_out_path = os.path.join(output_path, "meshes")
+            os.makedirs(mesh_out_path, exist_ok=True)
+            mesh_model.export_ply(mesh_out_path, file_name="inference_3d_result")
+            # preds = mesh_model(mesh_model.surface_points)
+            # texel_indices = mesh_model.texel_indices
 
-            # Texture branch
-            pred_rgbs = preds['pred_rgb']
-            all_channels = []
-            for rgb_idx in range(3):
-                single_channel = bake_surface_features(
-                    pred_rgbs[:, rgb_idx],
-                    texel_indices,
-                    mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
-                    anti_aliasing=cfg.texture.bake_anti_aliasing,
-                )
-                all_channels.append(single_channel)
-            mesh_model.texture_img = torch.stack(all_channels, dim=0).unsqueeze(0)
-            texture_img = mesh_model.texture_img.transpose(2, 3).flip(2)
-
-            # Background texture branch
-            pred_rgbs_bg = preds['pred_rgb_bg']
-            all_channels_bg = [] # Clean list for BG
-            for rgb_idx in range(3):
-                single_channel = bake_surface_features(
-                    pred_rgbs_bg[:, rgb_idx],
-                    texel_indices,
-                    mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
-                    anti_aliasing=cfg.texture.bake_anti_aliasing,
-                )
-                all_channels_bg.append(single_channel)
+            # # Localization branch
+            # pred_probs = preds['pred_prob']
+            # # FIX: Slice to 2D for the bake function template
+            # mesh_model.texture_prob = bake_surface_features(
+            #     pred_probs,
+            #     texel_indices,
+            #     mesh_model.texture_prob[0, 0, :, :].clone().detach(),
+            #     anti_aliasing=cfg.texture.bake_anti_aliasing,
+            # ).unsqueeze(0).unsqueeze(0) 
             
-            background_img_tensor = torch.stack(all_channels_bg, dim=0).unsqueeze(0)
-            background_img = background_img_tensor.transpose(2, 3).flip(2)
+            # # Align orientation [2, 3] and flip [2] to match texture_img
+            # probs = mesh_model.texture_prob.repeat(1, 3, 1, 1).transpose(2, 3).flip(2)
 
-            # Perform masks with the predicted localization
-            # FIX: Binary mask prevents "blurry/transparent" object edges
-            mask = (probs > threshold).float()
-            
-            mesh_model.binary_texture_img = mask * c1 + (1 - mask) * c2
-            mesh_model.masked_texture_img = mask * texture_img + (1 - mask) * c2
-            
-            # FIX: Use texture_img (the object) over background_img (the environment)
-            mesh_model.masked_background_texture_img = mask * texture_img + (1 - mask) * background_img
+            # # Texture branch
+            # pred_rgbs = preds['pred_rgb']
+            # all_channels = []
+            # for rgb_idx in range(3):
+            #     single_channel = bake_surface_features(
+            #         pred_rgbs[:, rgb_idx],
+            #         texel_indices,
+            #         mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
+            #         anti_aliasing=cfg.texture.bake_anti_aliasing,
+            #     )
+            #     all_channels.append(single_channel)
+            # mesh_model.texture_img = torch.stack(all_channels, dim=0).unsqueeze(0)
+            # texture_img = mesh_model.texture_img.transpose(2, 3).flip(2)
 
-            # Save renders
-            Trainer.visualize_mesh(cfg, mesh_model, output_path=output_path, name="inference", texture_lighting=cfg.render.inference_texture_lighting)
-            # Export mesh
-            mesh_model.export_mesh(output_path, texture=mesh_model.binary_texture_img, file_name="meshes/localization")
-            mesh_model.export_mesh(output_path, texture=mesh_model.masked_texture_img, file_name="meshes/local_edit")
-            if cfg.log.log_all_intermediate_results:
-                mesh_model.export_mesh(output_path, texture=mesh_model.masked_background_texture_img, file_name="meshes/background_edit")
+            # # Background texture branch
+            # pred_rgbs_bg = preds['pred_rgb_bg']
+            # all_channels_bg = [] # Clean list for BG
+            # for rgb_idx in range(3):
+            #     single_channel = bake_surface_features(
+            #         pred_rgbs_bg[:, rgb_idx],
+            #         texel_indices,
+            #         mesh_model.texture_img[0, rgb_idx, :, :].clone().detach(),
+            #         anti_aliasing=cfg.texture.bake_anti_aliasing,
+            #     )
+            #     all_channels_bg.append(single_channel)
+            
+            # background_img_tensor = torch.stack(all_channels_bg, dim=0).unsqueeze(0)
+            # background_img = background_img_tensor.transpose(2, 3).flip(2)
+
+            # # Perform masks with the predicted localization
+            # # FIX: Binary mask prevents "blurry/transparent" object edges
+            # mask = (probs > threshold).float()
+            
+            # mesh_model.binary_texture_img = mask * c1 + (1 - mask) * c2
+            # mesh_model.masked_texture_img = mask * texture_img + (1 - mask) * c2
+            
+            # # FIX: Use texture_img (the object) over background_img (the environment)
+            # mesh_model.masked_background_texture_img = mask * texture_img + (1 - mask) * background_img
+
+            # # Save renders
+            # Trainer.visualize_mesh(cfg, mesh_model, output_path=output_path, name="inference", texture_lighting=cfg.render.inference_texture_lighting)
+            # # Export mesh
+            # # Create the directory if it doesn't exist
+            # mesh_path = os.path.join(output_path, "meshes")
+            # os.makedirs(mesh_path, exist_ok=True)
+
+            # # Export the 3D-colored vertex mesh (The PLY format we added)
+            # self.mesh_model.export_ply(mesh_path, file_name="final_3d_painted_mesh")
 
         logger.info('Finished inference!')
