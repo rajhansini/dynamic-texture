@@ -38,39 +38,46 @@ class MeshModel(nn.Module):
         # 2. Initialize Mesh (Pulls internal_vertex_colors from GLB)
         self.mesh = self.init_mesh()
 
-        # 3. 3D-to-3D Mode: We don't need to load external PNGs anymore.
-        # We will use self.mesh.vertex_colors directly in get_ground_truth_colors()
+        # 3. 3D-to-3D Setup: MLP inputs are vertex positions
         logger.info("3D-to-3D Mode active: Using vertex colors from GLB.")
+        self.surface_points = self.mesh.vertices.detach()
+        self.texel_indices = None 
 
-        # 4. Initialize Neural Networks
+        # 1. Define geometry
+        self.vertices = self.mesh.vertices.unsqueeze(0) 
+        self.faces = self.mesh.faces.long()
+        
+        # 2. Use 'self.' to check the bounds
+        max_v_idx = self.vertices.shape[1] - 1 
+        if self.faces.max() > max_v_idx:
+            logger.warning(f"Face indices out of bounds! Clamping.")
+            self.faces = torch.clamp(self.faces, min=0, max=max_v_idx)
+
+        # 6. Initialize Neural Networks
         self.neural_style_field = self.init_neural_style_field()
         if self.cfg.network.background_mlp:
             self.bg_nsf = self.init_neural_style_field()
         self.neural_highlighter = self.init_neural_highlighter()
 
-        # 5. Initialize 3D Surface Points (Vertices)
-        self.surface_points, self.texel_indices = self.init_texture_map()
-
-        # 6. Setup rendering placeholders 
-        # (Needed to keep the renderer from crashing even if we aren't using UVs for training)
-        self.vt = self.mesh.vt if self.mesh.vt is not None else torch.zeros((1, 2)).to(self.device)
-        self.ft = self.mesh.ft if self.mesh.ft is not None else self.mesh.faces
+        num_vertices = self.vertices.shape[1]
+        self.vt = torch.zeros((num_vertices, 2)).to(self.device)
+        self.ft = self.faces.clone()
         
         self.face_attributes = kal.ops.mesh.index_vertices_by_faces(
             self.vt.unsqueeze(0),
             self.ft.long()).detach()
 
-        # 7. Standard output buffers
-        self.backgrounds = torch.FloatTensor([
-            [1, 0, 0], [0, 1, 0], [0, 0, 1], 
-            [1, 0, 1], [1, 1, 1], [1, 1, 1]
-        ]).to(self.device)
-        self.texture_img = torch.ones(1, 3, self.texture_resolution, self.texture_resolution).to(self.device) * 0.5
-        self.masked_texture_img = self.texture_img.clone()
-        self.binary_texture_img = self.texture_img.clone()
-        self.masked_background_texture_img = self.texture_img.clone()
-        self.texture_prob = torch.ones(1, 1, self.texture_resolution, self.texture_resolution).to(self.device)
-
+        # 8. Optimized output buffers
+        # We use a single white background for consistency
+        self.backgrounds = torch.FloatTensor([[1, 1, 1]]).to(self.device)
+        
+        # Use 1x1 tensors for textures to save VRAM 
+        # (Since we render via vertices, these aren't used for data)
+        self.texture_img = torch.ones(1, 3, 1, 1).to(self.device)
+        self.masked_texture_img = self.texture_img
+        self.binary_texture_img = self.texture_img
+        self.masked_background_texture_img = self.texture_img
+        self.texture_prob = torch.ones(1, 1, 1, 1).to(self.device)
 
     def init_mesh(self):
         mesh = Mesh(self.cfg.mesh.path, self.device)
@@ -153,8 +160,10 @@ class MeshModel(nn.Module):
     def get_ground_truth_colors(self):
         # No more sampling from a PNG. 
         # We return the exact color assigned to each 3D vertex in the GLB.
-        logger.info("Providing 3D vertex colors as training targets.")
-        return self.mesh.vertex_colors.to(self.device)
+        colors = self.mesh.vertex_colors.to(self.device)
+        if colors.max() > 1.0:
+            colors = colors.float() / 255.0
+        return colors
 
     def init_xatlas_texture_map(self):
         cache_path = Path(self.cfg.log.exp_dir) / 'uv_map'
@@ -206,7 +215,7 @@ class MeshModel(nn.Module):
         from torch_geometric.io import save_ply # or use a simple open() write
         
         v = self.mesh.vertices.cpu()
-        f = self.mesh.faces.cpu()
+        faces = self.mesh.faces.cpu()
         # Get the MLP colors for every vertex
         colors = (self.neural_style_field(self.surface_points).clamp(0, 1) * 255).cpu().byte()
         
@@ -270,15 +279,28 @@ class MeshModel(nn.Module):
             fp.write(f'Ns 0.000000 \n')
             fp.write(f'map_Kd {file_name}_albedo.png \n')
 
+    # def render(self, elev, azim, radius, lights=None, test=False, dims=None, texture_lighting=False):
+    #     rtn = []
+    #     rtn.append(self.render_texture(elev, azim, radius, self.binary_texture_img, lighting=self.cfg.render.lighting, lights=lights))
+    #     if texture_lighting:
+    #         rtn.append(self.render_texture(elev, azim, radius, self.masked_texture_img, lighting=self.cfg.render.lighting, lights=lights))
+    #     else:
+    #         rtn.append(self.render_texture(elev, azim, radius, self.masked_texture_img))
+    #     rtn.append(self.render_texture(elev, azim, radius, self.masked_background_texture_img))
+    #     return rtn
     def render(self, elev, azim, radius, lights=None, test=False, dims=None, texture_lighting=False):
-        rtn = []
-        rtn.append(self.render_texture(elev, azim, radius, self.binary_texture_img, lighting=self.cfg.render.lighting, lights=lights))
-        if texture_lighting:
-            rtn.append(self.render_texture(elev, azim, radius, self.masked_texture_img, lighting=self.cfg.render.lighting, lights=lights))
-        else:
-            rtn.append(self.render_texture(elev, azim, radius, self.masked_texture_img))
-        rtn.append(self.render_texture(elev, azim, radius, self.masked_background_texture_img))
-        return rtn
+        self.eval()
+        with torch.no_grad():
+            # 1. Get current 3D colors from MLP once
+            colors = self.neural_style_field(self.surface_points)
+            
+            # 2. Use your existing render_vertices function
+            # This projects the 3D vertex colors into 2D images
+            res = self.render_vertices(elev, azim, radius, colors)
+            
+    # 3. Return a list so the Trainer (which expects a list of passes) doesn't break
+    # We return the same result 3 times because you only care about the vertex colors
+    return [res, res, res]
 
     def render_vertices(self, elev, azim, radius, colors):
         pred_features, mask = self.renderer.render_mesh(self.mesh, colors, elev, azim, radius)
@@ -287,31 +309,99 @@ class MeshModel(nn.Module):
         rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
         return rtn
 
-    def render_texture(self, elev, azim, radius, texture, background_aug=False, lighting=False, lights=None):
+    
+   
+    def render_texture(self, elev, azim, radius, texture, lighting=False, lights=None):
+        # Use the 2D texture renderer correctly
         pred_features, mask = self.renderer.render_texture(
-                                        self.mesh.vertices,
-                                        self.mesh.faces,
-                                        self.face_attributes,
-                                        texture,
-                                        elev=elev,
-                                        azim=azim,
-                                        radius=radius,
-                                        look_at_height=self.dy,
-                                        lighting=lighting,
-                                        lights=lights,
-                                    )
+            self.mesh.vertices,
+            self.mesh.faces,
+            self.face_attributes,
+            texture,
+            elev=elev,
+            azim=azim,
+            radius=radius,
+            look_at_height=self.dy,
+            lighting=lighting,
+            lights=lights,
+        )
         mask = mask.detach()
+        
+        # Broadcast background (Fixes the 256x256 crash)
         if self.cfg.render.white_background:
-            pred_map = (pred_features * mask) + (1 * (1 - mask))
-            rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+            background = torch.ones(1, 3, 1, 1).to(self.device)
         else:
-            # Pick a random background color from your list
-            background = self.backgrounds[torch.randint(len(self.backgrounds), (1,))]
+            background = self.backgrounds[torch.randint(len(self.backgrounds), (1,))].view(1, 3, 1, 1)
             
-            # Use the actual height/width of the mask to ensure shapes match perfectly
-            B, C, H, W = mask.shape
-            # View the background as [1, 3, 1, 1] so it broadcasts over [B, 3, H, W]
-            pred_map = (pred_features * mask) + (background.view(1, 3, 1, 1) * (1 - mask))
+        pred_map = (pred_features * mask) + (background * (1 - mask))
+        return {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+    # def render_texture(self, elev, azim, radius, texture, lighting=False, lights=None):
+    #     # Use the 2D texture renderer correctly
+    #     pred_features, mask = self.renderer.render_texture(
+    #         self.mesh.vertices,
+    #         self.mesh.faces,
+    #         self.face_attributes,
+    #         texture,
+    #         elev=elev,
+    #         azim=azim,
+    #         radius=radius,
+    #         look_at_height=self.dy,
+    #         lighting=lighting,
+    #         lights=lights,
+    #     )
+    #     mask = mask.detach()
+        
+    #     # Broadcast background (Fixes the 256x256 crash)
+    #     if self.cfg.render.white_background:
+    #         background = torch.ones(1, 3, 1, 1).to(self.device)
+    #     else:
+    #         background = self.backgrounds[torch.randint(len(self.backgrounds), (1,))].view(1, 3, 1, 1)
             
-            rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
-        return rtn
+    #     pred_map = (pred_features * mask) + (background * (1 - mask))
+    #     return {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+
+    # def render_texture(self, elev, azim, radius, texture, background_aug=False, lighting=False, lights=None):
+    #     pred_features, mask = self.renderer.render_texture(
+    #                                     self.mesh.vertices,
+    #                                     self.mesh.faces,
+    #                                     self.face_attributes,
+    #                                     texture,
+    #                                     elev=elev,
+    #                                     azim=azim,
+    #                                     radius=radius,
+    #                                     look_at_height=self.dy,
+    #                                     lighting=lighting,
+    #                                     lights=lights,
+    #                                 )
+    #     # mask = mask.detach()
+    #     # if self.cfg.render.white_background:
+    #     #     pred_map = (pred_features * mask) + (1 * (1 - mask))
+    #     #     rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+    #     # else:
+    #     #     # Pick a random background color from your list
+    #     #     background = self.backgrounds[torch.randint(len(self.backgrounds), (1,))]
+            
+    #     #     # Use the actual height/width of the mask to ensure shapes match perfectly
+    #     #     B, C, H, W = mask.shape
+    #     #     # View the background as [1, 3, 1, 1] so it broadcasts over [B, 3, H, W]
+    #     #     pred_map = (pred_features * mask) + (background.view(1, 3, 1, 1) * (1 - mask))
+            
+    #     #     rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+    #     # return rtn
+    #     with torch.no_grad():
+    #         colors = self.neural_style_field(self.surface_points) # Get RGB from MLP
+        
+    #     # Use the renderer's ability to render vertex colors directly
+    #     pred_features, mask = self.renderer.render_mesh(
+    #         self.mesh, 
+    #         colors, 
+    #         elev, 
+    #         azim, 
+    #         radius,
+    #         look_at_height=self.dy
+    #     )
+        
+    #     mask = mask.detach()
+    #     pred_map = (pred_features * mask) + (1 * (1 - mask)) # White background
+    #     return {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+    

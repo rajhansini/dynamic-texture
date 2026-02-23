@@ -176,63 +176,65 @@ class Trainer:
 
     def train(self):
         self.mesh_model.train()
-        pbar = tqdm(total=self.cfg.optim.epochs, initial=self.epoch)
-        logger.info('Starting optimization')
+        with torch.no_grad():
+            logger.info("Rendering ground truth reference...")
+            gt_res = self.mesh_model.render_vertices(
+                self.cfg.render.viz_elev, 
+                self.cfg.render.viz_azim, 
+                self.cfg.render.viz_radius, 
+                self.target_colors
+            )
+            self.save_renders(self.exp_path, gt_res['image'], name="renders/GROUND_TRUTH_TARGET.png")
+        # -------------------------------------
+        
+        # Calculate steps for pbar integrity
+        train_steps_per_epoch = len(self.dataloaders['train'])
+        total_steps = self.cfg.optim.epochs * train_steps_per_epoch
+        pbar = tqdm(total=total_steps, initial=0, desc="Optimizing")
+
+        # Global step counter for "time to time" rendering
+        global_step = 0
 
         while self.epoch < self.cfg.optim.epochs:
             for data in self.dataloaders['train']:
-                pbar.update(1)
                 self.optim.zero_grad()
 
                 # 1. Sample points for the MLP
                 if self.cfg.texture.sample_points:
                     sampled_indices = torch.randint(0, self.mesh_model.surface_points.shape[0], (self.cfg.texture.mlp_batch_size,))
                     network_input = self.mesh_model.surface_points[sampled_indices]
-                    targets = self.target_colors[sampled_indices] # Get matching GT colors
+                    targets = self.target_colors[sampled_indices]
                 else:
                     network_input = self.mesh_model.surface_points
                     targets = self.target_colors
 
-                # 2. Get MLP predictions
+                # 2. Forward & Loss
                 preds = self.mesh_model(network_input)
-                pred_rgbs = preds['pred_rgb']
+                loss = F.mse_loss(preds['pred_rgb'], targets)
 
-                # 3. Direct 3D-to-3D MSE Loss
-                loss = F.mse_loss(pred_rgbs, targets)
-
-                # 4. Backprop
+                # 3. Backprop
                 loss.backward()
                 self.optim.step()
-
-                # 5. Logging (Simplified)
-                if self.epoch % self.cfg.log.log_interval == 0:
-                    logger.info(f"Epoch: {self.epoch} | Loss: {loss.item():.6f}")
-
-                if self.epoch % self.cfg.log.log_interval_viz == 0:
-                    # self.update_visualization_textures() 
-                    self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"iter_{self.epoch}")
+                
+                # 4. INTERNAL RENDERING (Restored Logic)
+                # This ensures you get renders based on steps, not just at the end of epochs
+                if global_step % self.cfg.log.log_interval_viz == 0:
+                    Trainer.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"step_{global_step}")
                     save_model(self.mesh_model, os.path.join(self.exp_path, "model.pth"))
+                
+                if global_step % self.cfg.log.log_interval == 0:
+                    logger.info(f"Step: {global_step} | Epoch: {self.epoch} | Loss: {loss.item():.6f}")
+
+                global_step += 1
+                pbar.update(1)
 
             self.epoch += 1
+        
+        pbar.close()
+        # Final artifacts
+        Trainer.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"final_renders")
+        self.mesh_model.export_ply(os.path.join(self.exp_path, "meshes"), file_name="final_3d_result")
 
-        logger.info('Finished training')
-
-        # # Export mesh
-        # # Visualize mesh and textures
-        # self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"final_renders")
-        # self.save_renders(self.exp_path, self.mesh_model.masked_texture_img, name=f"textures/final_local_edit_texture.png")
-        # self.save_renders(self.exp_path, self.mesh_model.binary_texture_img, name=f"textures/final_localization_texture.png")
-        # self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.binary_texture_img, file_name="meshes/localization")
-        # self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_texture_img, file_name="meshes/local_edit")
-        # if self.cfg.log.log_all_intermediate_results:
-        #     self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_background_texture_img, file_name="meshes/background_edit")
-        self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"final_renders")
-
-        # 2. Export the final 3D PLY file
-        mesh_out_path = os.path.join(self.exp_path, "meshes")
-        self.mesh_model.export_ply(mesh_out_path, file_name="final_3d_result")
-
-        logger.info('\tDone!')
 
     @staticmethod
     def save_renders(dir, rendered_images, name):
