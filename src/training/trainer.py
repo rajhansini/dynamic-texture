@@ -99,7 +99,7 @@ class Trainer:
             self.cfg.guidance.localization_prompt = f"a 3d render of a gray {self.cfg.guidance.object_name} with {self.cfg.guidance.prefix}yellow {self.cfg.guidance.edit}"
         if self.cfg.guidance.style_prompt is None:
             if self.cfg.guidance.style == '':
-                self.cfg.guidance.style_prompt = f"a 3d render of a gray {self.cfg.guidance.object_name} with {self.cfg.guidance.prefix}{self.cfg.guidance.edit}"    
+                self.cfg.guidance.style_prompt = f"a 3d render of a gray {self.cfg.guidance.object_name} with {self.cfg.guidance.prefix}{self.cfg.guidance.edit}"
             else:
                 self.cfg.guidance.style_prompt = f"a 3d render of a gray {self.cfg.guidance.object_name} with {self.cfg.guidance.prefix}{self.cfg.guidance.style} {self.cfg.guidance.edit}"
         if self.cfg.guidance.background_prompt is None:
@@ -228,7 +228,7 @@ class Trainer:
                 radius_val = self.cfg.render.viz_radius
                 if isinstance(radius_val, (list, tuple, torch.Tensor)):
                     radius_val = radius_val[0]
-    
+
                 radius = torch.tensor([float(radius_val)], device=self.device)
                 B = 1 # Batch size of 1 frame
 
@@ -326,7 +326,7 @@ class Trainer:
                 if self.epoch % self.cfg.log.log_interval_viz == 0:
                     # This runs the multi-angle visualization
                     self.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"iter_{self.epoch}")
-                    
+
                     # Save the raw 2D texture map we are baking
                     self.save_renders(self.exp_path, self.mesh_model.texture_img, name=f"textures/style_texture_{self.epoch}.png")
 
@@ -349,7 +349,7 @@ class Trainer:
         # self.save_renders(self.exp_path, self.mesh_model.binary_texture_img, name=f"textures/final_localization_texture.png")
         # self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.binary_texture_img, file_name="meshes/localization")
         # self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_texture_img, file_name="meshes/local_edit")
-        # 
+        #
         self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.texture_img, file_name="meshes/final_style")
         # if self.cfg.log.log_all_intermediate_results:
         #     self.mesh_model.export_mesh(self.exp_path, texture=self.mesh_model.masked_background_texture_img, file_name="meshes/background_edit")
@@ -483,7 +483,7 @@ class Trainer:
 
             # Export mesh
             mesh_model.export_mesh(output_path, texture=mesh_model.texture_img, file_name="meshes/inference_style")
-            
+
             # mesh_model.export_mesh(output_path, texture=mesh_model.binary_texture_img, file_name="meshes/localization")
             # mesh_model.export_mesh(output_path, texture=mesh_model.masked_texture_img, file_name="meshes/local_edit")
             # if cfg.log.log_all_intermediate_results:
