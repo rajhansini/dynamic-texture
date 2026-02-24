@@ -1,0 +1,6 @@
+2026-02-23 05:09:09 3D-to-3D Mode active: Using vertex colors from GLB.
+2026-02-23 05:09:09 3D-to-3D Comparison Mode: Using mesh vertices as MLP input.
+2026-02-23 05:09:39 3D-to-3D Mode active: Using vertex colors from GLB.
+2026-02-23 05:09:39 3D-to-3D Comparison Mode: Using mesh vertices as MLP input.
+2026-02-23 05:12:11 3D-to-3D Mode active: Using vertex colors from GLB.
+2026-02-23 05:12:11 3D-to-3D Comparison Mode: Using mesh vertices as MLP input.

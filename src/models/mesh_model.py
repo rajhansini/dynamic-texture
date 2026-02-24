@@ -211,29 +211,31 @@ class MeshModel(nn.Module):
     # adapted from https://github.com/eladrich/latent-nerf
     @torch.no_grad()
     def export_ply(self, path, file_name='pred_mesh'):
-        """Saves the mesh with MLP-predicted colors at each vertex."""
-        from torch_geometric.io import save_ply # or use a simple open() write
-        
         v = self.mesh.vertices.cpu()
         faces = self.mesh.faces.cpu()
-        # Get the MLP colors for every vertex
+        
+        # Get the predicted colors from your trained MLP
         colors = (self.neural_style_field(self.surface_points).clamp(0, 1) * 255).cpu().byte()
         
+        os.makedirs(path, exist_ok=True)
         out_file = os.path.join(path, f'{file_name}.ply')
-        logger.info(f"Exporting 3D vertex-colored mesh to {out_file}")
         
-        with open(out_file, 'w') as f_out:
-            f_out.write("ply\nformat ascii 1.0\n")
-            f_out.write(f"element vertex {v.shape[0]}\n")
-            f_out.write("property float x\nproperty float y\nproperty float z\n")
-            f_out.write("property uchar red\nproperty uchar green\nproperty uchar blue\n")
-            f_out.write(f"element face {f.shape[0]}\n")
-            f_out.write("property list uchar int vertex_indices\nend_header\n")
+        with open(out_file, 'w') as f:
+            f.write("ply\nformat ascii 1.0\n")
+            f.write(f"element vertex {v.shape[0]}\n")
+            f.write("property float x\nproperty float y\nproperty float z\n")
+            f.write("property uchar red\nproperty uchar green\nproperty uchar blue\n")
+            f.write(f"element face {faces.shape[0]}\n")
+            f.write("property list uchar int vertex_indices\nend_header\n")
             
+            # Write Vertices + Colors
             for i in range(v.shape[0]):
-                f_out.write(f"{v[i,0]} {v[i,1]} {v[i,2]} {colors[i,0]} {colors[i,1]} {colors[i,2]}\n")
-            for i in range(f.shape[0]):
-                f_out.write(f"3 {f[i,0]} {f[i,1]} {f[i,2]}\n")
+                f.write(f"{v[i,0]} {v[i,1]} {v[i,2]} {colors[i,0]} {colors[i,1]} {colors[i,2]}\n")
+            
+            # Write Faces
+            for i in range(faces.shape[0]):
+                f.write(f"3 {faces[i,0]} {faces[i,1]} {faces[i,2]}\n")
+
                 
     @torch.no_grad()
     def export_mesh(self, path, texture, file_name=''):
@@ -300,7 +302,7 @@ class MeshModel(nn.Module):
             
     # 3. Return a list so the Trainer (which expects a list of passes) doesn't break
     # We return the same result 3 times because you only care about the vertex colors
-    return [res, res, res]
+        return [res, res, res]
 
     def render_vertices(self, elev, azim, radius, colors):
         pred_features, mask = self.renderer.render_mesh(self.mesh, colors, elev, azim, radius)
