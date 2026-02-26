@@ -1,0 +1,130 @@
+2026-02-25 03:10:23 Using xatlas texture map
+2026-02-25 03:10:23 Running xatlas to unwrap UVs for mesh: v=(21933, 3) f=(7311, 3)
+2026-02-25 03:10:24 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-02-25 03:10:24 Computing map from texels to surface points... Caching for future runs.
+2026-02-25 03:12:21 Finished computing and caching inverse map
+2026-02-25 03:12:21 Initialized texture map
+2026-02-25 03:12:21 Multi-view targets found for demo_test_shaded. Loading 6 views...
+2026-02-25 03:12:21 Loaded 6 target views.
+2026-02-25 03:12:21 --- MODE A: GENERATING 6 REFERENCE VIEWS ---
+2026-02-25 03:12:21 6 Reference renders saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/sanity_check/demo_test_distillation/renders/
+2026-02-25 03:17:14 Using xatlas texture map
+2026-02-25 03:17:14 Loading xatlas texture map from cache
+2026-02-25 03:17:14 Loading inverse map from cache
+2026-02-25 03:17:14 Initialized texture map
+2026-02-25 03:17:14 Multi-view targets found for demo_test_shaded. Loading 6 views...
+2026-02-25 03:17:14 Loaded 6 target views.
+2026-02-25 03:17:15 Epoch: 0 | Avg Loss: 0.035703
+2026-02-25 03:17:39 Epoch: 100 | Avg Loss: 0.023105
+2026-02-25 03:18:02 Epoch: 200 | Avg Loss: 0.022295
+2026-02-25 03:18:25 Epoch: 300 | Avg Loss: 0.021970
+2026-02-25 03:19:36 Using xatlas texture map
+2026-02-25 03:19:36 Loading xatlas texture map from cache
+2026-02-25 03:19:36 Loading inverse map from cache
+2026-02-25 03:19:37 Initialized texture map
+2026-02-25 03:19:37 Multi-view targets found for demo_test_shaded. Loading 6 views...
+2026-02-25 03:19:37 Loaded 6 target views.
+2026-02-25 03:19:37 Epoch: 0 | Avg Loss: 0.035703
+2026-02-25 03:20:01 Epoch: 100 | Avg Loss: 0.023105
+2026-02-25 03:20:25 Epoch: 200 | Avg Loss: 0.022295
+2026-02-25 03:20:48 Epoch: 300 | Avg Loss: 0.021970
+2026-02-25 03:21:11 Epoch: 400 | Avg Loss: 0.021784
+2026-02-25 03:21:34 Epoch: 500 | Avg Loss: 0.021688
+2026-02-25 03:21:57 Epoch: 600 | Avg Loss: 0.021642
+2026-02-25 03:22:21 Epoch: 700 | Avg Loss: 0.021620
+2026-02-25 03:22:44 Epoch: 800 | Avg Loss: 0.021604
+2026-02-25 03:23:07 Epoch: 900 | Avg Loss: 0.021592
+2026-02-25 03:23:31 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/sanity_check/demo_test_distillation/meshes/demo_test_distillation_final_mesh.obj
+2026-02-25 03:23:31 --- TRAINING COMPLETE: Model and Mesh exported to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/sanity_check/demo_test_distillation ---
+2026-02-25 03:23:32 Using xatlas texture map
+2026-02-25 03:23:32 Loading xatlas texture map from cache
+2026-02-25 03:23:32 Loading inverse map from cache
+2026-02-25 03:23:32 Initialized texture map
+2026-02-25 03:27:46 Using xatlas texture map
+2026-02-25 03:27:46 Loading xatlas texture map from cache
+2026-02-25 03:27:46 Loading inverse map from cache
+2026-02-25 03:27:46 Initialized texture map
+2026-02-25 03:27:46 Multi-view targets found for demo_test_shaded. Loading 6 views...
+2026-02-25 03:27:46 Loaded 6 target views.
+2026-02-25 03:27:47 Epoch: 0 | Avg Loss: 0.035703
+2026-02-25 03:28:11 Epoch: 100 | Avg Loss: 0.023105
+2026-02-25 03:28:34 Epoch: 200 | Avg Loss: 0.022295
+2026-02-25 03:28:57 Epoch: 300 | Avg Loss: 0.021970
+2026-02-25 03:29:20 Epoch: 400 | Avg Loss: 0.021784
+2026-02-25 03:29:43 Epoch: 500 | Avg Loss: 0.021688
+2026-02-25 03:30:07 Epoch: 600 | Avg Loss: 0.021642
+2026-02-25 03:30:30 Epoch: 700 | Avg Loss: 0.021620
+2026-02-25 03:30:53 Epoch: 800 | Avg Loss: 0.021604
+2026-02-25 03:31:17 Epoch: 900 | Avg Loss: 0.021592
+2026-02-25 03:31:40 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/sanity_check/demo_test_distillation/meshes/demo_test_distillation_final_mesh.obj
+2026-02-25 03:31:40 --- TRAINING COMPLETE: Model and Mesh exported to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/sanity_check/demo_test_distillation ---
+2026-02-25 03:31:41 Using xatlas texture map
+2026-02-25 03:31:41 Loading xatlas texture map from cache
+2026-02-25 03:31:41 Loading inverse map from cache
+2026-02-25 03:31:41 Initialized texture map
+2026-02-25 03:31:41 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/sanity_check/demo_test_distillation/meshes/inference_style_mesh.obj
+2026-02-25 03:31:41 Finished inference!
+2026-02-25 03:34:00 Using xatlas texture map
+2026-02-25 03:34:00 Loading xatlas texture map from cache
+2026-02-25 03:34:00 Loading inverse map from cache
+2026-02-25 03:34:00 Initialized texture map
+2026-02-25 03:34:00 Multi-view targets found for demo_test_shaded. Loading 6 views...
+2026-02-25 03:34:00 Loaded 6 target views.
+2026-02-25 03:34:00 Epoch: 0 | Avg Loss: 0.035703
+2026-02-25 03:34:24 Epoch: 100 | Avg Loss: 0.023105
+2026-02-25 03:34:47 Epoch: 200 | Avg Loss: 0.022295
+2026-02-25 03:35:10 Epoch: 300 | Avg Loss: 0.021970
+2026-02-25 03:35:34 Epoch: 400 | Avg Loss: 0.021784
+2026-02-25 03:35:57 Epoch: 500 | Avg Loss: 0.021688
+2026-02-25 03:36:20 Epoch: 600 | Avg Loss: 0.021642
+2026-02-25 03:36:43 Epoch: 700 | Avg Loss: 0.021620
+2026-02-25 03:37:07 Epoch: 800 | Avg Loss: 0.021604
+2026-02-25 03:37:30 Epoch: 900 | Avg Loss: 0.021592
+2026-02-25 03:37:53 Epoch: 1000 | Avg Loss: 0.021583
+2026-02-25 03:38:17 Epoch: 1100 | Avg Loss: 0.021577
+2026-02-25 03:38:40 Epoch: 1200 | Avg Loss: 0.021570
+2026-02-25 03:39:03 Epoch: 1300 | Avg Loss: 0.021566
+2026-02-25 03:39:27 Epoch: 1400 | Avg Loss: 0.021560
+2026-02-25 03:39:50 Epoch: 1500 | Avg Loss: 0.021558
+2026-02-25 03:40:13 Epoch: 1600 | Avg Loss: 0.021554
+2026-02-25 03:40:37 Epoch: 1700 | Avg Loss: 0.021553
+2026-02-25 03:41:00 Epoch: 1800 | Avg Loss: 0.021549
+2026-02-25 03:41:23 Epoch: 1900 | Avg Loss: 0.021548
+2026-02-25 03:41:47 Epoch: 2000 | Avg Loss: 0.021547
+2026-02-25 03:42:10 Epoch: 2100 | Avg Loss: 0.021544
+2026-02-25 03:42:33 Epoch: 2200 | Avg Loss: 0.021542
+2026-02-25 03:42:56 Epoch: 2300 | Avg Loss: 0.021541
+2026-02-25 03:43:20 Epoch: 2400 | Avg Loss: 0.021540
+2026-02-25 03:43:43 Epoch: 2500 | Avg Loss: 0.021545
+2026-02-25 03:44:06 Epoch: 2600 | Avg Loss: 0.021540
+2026-02-25 03:44:30 Epoch: 2700 | Avg Loss: 0.021537
+2026-02-25 03:44:53 Epoch: 2800 | Avg Loss: 0.021539
+2026-02-25 03:45:16 Epoch: 2900 | Avg Loss: 0.021535
+2026-02-25 03:45:39 Epoch: 3000 | Avg Loss: 0.021534
+2026-02-25 03:46:03 Epoch: 3100 | Avg Loss: 0.021534
+2026-02-25 03:46:26 Epoch: 3200 | Avg Loss: 0.021532
+2026-02-25 03:46:50 Epoch: 3300 | Avg Loss: 0.021534
+2026-02-25 03:47:13 Epoch: 3400 | Avg Loss: 0.021531
+2026-02-25 03:47:36 Epoch: 3500 | Avg Loss: 0.021531
+2026-02-25 03:48:00 Epoch: 3600 | Avg Loss: 0.021534
+2026-02-25 03:48:23 Epoch: 3700 | Avg Loss: 0.021529
+2026-02-25 03:48:46 Epoch: 3800 | Avg Loss: 0.021529
+2026-02-25 03:49:09 Epoch: 3900 | Avg Loss: 0.021529
+2026-02-25 03:49:33 Epoch: 4000 | Avg Loss: 0.021528
+2026-02-25 03:49:56 Epoch: 4100 | Avg Loss: 0.021527
+2026-02-25 03:50:19 Epoch: 4200 | Avg Loss: 0.021526
+2026-02-25 03:50:43 Epoch: 4300 | Avg Loss: 0.021525
+2026-02-25 03:51:06 Epoch: 4400 | Avg Loss: 0.021524
+2026-02-25 03:51:29 Epoch: 4500 | Avg Loss: 0.021523
+2026-02-25 03:51:53 Epoch: 4600 | Avg Loss: 0.021524
+2026-02-25 03:52:16 Epoch: 4700 | Avg Loss: 0.021524
+2026-02-25 03:52:39 Epoch: 4800 | Avg Loss: 0.021522
+2026-02-25 03:53:03 Epoch: 4900 | Avg Loss: 0.021523
+2026-02-25 03:53:26 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/sanity_check/demo_test_distillation/meshes/demo_test_distillation_final_mesh.obj
+2026-02-25 03:53:26 --- TRAINING COMPLETE: Model and Mesh exported to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/sanity_check/demo_test_distillation ---
+2026-02-25 03:53:27 Using xatlas texture map
+2026-02-25 03:53:27 Loading xatlas texture map from cache
+2026-02-25 03:53:27 Loading inverse map from cache
+2026-02-25 03:53:27 Initialized texture map
+2026-02-25 03:53:27 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/sanity_check/demo_test_distillation/meshes/inference_style_mesh.obj
+2026-02-25 03:53:28 Finished inference!

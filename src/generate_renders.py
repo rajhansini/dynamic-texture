@@ -1,87 +1,83 @@
-"""
-Simple script to generate 8 reference renders of a mesh without any texture mapping.
-Just renders the mesh geometry from 8 canonical views.
-"""
 import torch
 import torchvision
 from pathlib import Path
 import sys
 import argparse
-from loguru import logger
+import trimesh
+import numpy as np
+from PIL import Image
+import kaolin as kal
 
-# Add src to path
-sys.path.insert(0, str(Path(__file__).parent))
+# THIS IS THE FIX: Import Renderer from your render.py file
+from models.render import Renderer 
 
-from models.mesh import Mesh
-from models.render import Renderer
-
-
-def generate_reference_renders(mesh_path: str, output_dir: str = "./reference_renders", render_size: int = 1024):
-    """
-    Generate 8 reference renders of a mesh from canonical viewpoints.
-
-    Args:
-        mesh_path: Path to .obj file
-        output_dir: Directory to save renders
-        render_size: Resolution of rendered images
-    """
+def render_6_views(mesh_path, texture_path, output_dir):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-    # Setup output directory
-    output_path = Path(output_dir)
+    mesh_name = Path(mesh_path).stem
+    output_path = Path(output_dir) / mesh_name
     output_path.mkdir(parents=True, exist_ok=True)
 
-    mesh_name = Path(mesh_path).stem
-    logger.info(f"Loading mesh: {mesh_name}")
+    # 1. Load Mesh
+    # process=True is mandatory to align the UV indices with the vertices
+    mesh = trimesh.load(mesh_path, process=True)
+    if isinstance(mesh, trimesh.Scene):
+        mesh = mesh.geometry[list(mesh.geometry.keys())[0]]
 
-    # Load and normalize mesh
-    mesh = Mesh(mesh_path, device)
-    mesh.normalize_mesh(inplace=True, target_scale=0.6, dy=0.25)
+    verts = torch.from_numpy(mesh.vertices).float().to(device)
+    faces = torch.from_numpy(mesh.faces).long().to(device)
+    uvs = torch.from_numpy(mesh.visual.uv).float().to(device)
 
-    # Initialize renderer
-    renderer = Renderer(device=device, dim=(render_size, render_size))
+    # 2. Map UVs to Faces [1, num_faces, 3, 2]
+    # This ensures Kaolin knows which part of the PNG goes on which triangle
+    face_uvs = kal.ops.mesh.index_vertices_by_faces(uvs.unsqueeze(0), faces).to(device)
 
-    # Setup 8 canonical views (every 45 degrees)
-    elevations = torch.tensor([0.0] * 8, device=device)
-    azimuths = torch.tensor([0.0, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0], device=device)
-    radius = torch.tensor([1.5], device=device)
+    # 3. Load Texture
+    tex = Image.open(texture_path).convert('RGB')
+    # Standard UV mapping often requires a vertical flip for images
+    # We use [1.0 - v] logic internally in the mapping if needed, 
+    # but for now, we load the raw pixels.
+    tex_np = np.array(tex)
+    tex_tensor = torch.from_numpy(tex_np).float().permute(2, 0, 1) / 255.0
+    tex_tensor = tex_tensor.to(device).unsqueeze(0) 
 
-    # Create uniform gray vertex colors
-    num_vertices = mesh.vertices.shape[0]
-    vertex_colors = torch.tensor([0.7, 0.7, 0.7], device=device).unsqueeze(0).repeat(num_vertices, 1)
+    # 4. Initialize Renderer
+    renderer = Renderer(device=device, dim=(2048, 2048), interpolation_mode='bilinear')
 
-    logger.info(f"Generating 8 reference renders at {render_size}x{render_size}...")
+    # 5. Define 6 Viewpoints (Front, Right, Back, Left, Top, Bottom)
+    elevations = torch.tensor([0, 0, 0, 0, 89.9, -89.9]).float()
+    azimuths = torch.tensor([0, 90, 180, 270, 0, 0]).float()
 
-    # Render each view
-    for i, (elev, azim) in enumerate(zip(elevations, azimuths)):
-        # Render mesh with vertex colors
-        pred_features, mask = renderer.render_mesh(
-            mesh,
-            vertex_colors,
-            elev.unsqueeze(0),
-            azim.unsqueeze(0),
-            radius
+    print(f"🚀 Starting render: {mesh_name}")
+
+    for i in range(6):
+        # Using the render_texture method specifically for UV-mapped OBJs
+        image, mask = renderer.render_texture(
+            verts, 
+            faces, 
+            face_uvs, 
+            tex_tensor, 
+            elev=elevations[i:i+1], 
+            azim=azimuths[i:i+1], 
+            radius=2.5,
+            white_background=True,
+            lighting=True  # ENABLE THIS for more clarity and depth
         )
-
-        # Composite with white background
-        mask = mask.detach()
-        pred_map = (pred_features * mask) + (1 * (1 - mask))
-
-        # Save render
-        save_path = output_path / f"{mesh_name}_v{i}_ref.png"
-        torchvision.utils.save_image(pred_map, save_path)
-        logger.info(f"  Saved view {i}: {save_path}")
-
-    logger.info(f"✓ All renders saved to {output_path}")
-    logger.info(f"  Files: {mesh_name}_v0_ref.png through {mesh_name}_v7_ref.png")
-
+        
+        image_final = torch.nn.functional.interpolate(
+        image, 
+        size=(1024, 1024), 
+        mode='bilinear', 
+        align_corners=False
+        )
+    
+        save_file = output_path / f"view_{i}.png"
+        torchvision.utils.save_image(image_final, save_file)
+        print(f"  ✅ Anti-aliased view {i} saved.")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Generate 8 reference renders of a mesh")
-    parser.add_argument("--mesh", type=str, required=True, help="Path to .obj file")
-    parser.add_argument("--output", type=str, default="./reference_renders", help="Output directory")
-    parser.add_argument("--size", type=int, default=1024, help="Render resolution")
-
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--mesh", type=str, required=True)
+    parser.add_argument("--texture", type=str, required=True)
+    parser.add_argument("--output", type=str, required=True)
     args = parser.parse_args()
-
-    generate_reference_renders(args.mesh, args.output, args.size)
+    render_6_views(args.mesh, args.texture, args.output)

@@ -40,18 +40,18 @@ class Trainer:
 
         # --- MULTI-VIEW CONFIGURATION ---
         self.target_data = []
-        target_dir = Path("/net/projects/ranalab/rajhansini/dynamic_texture/images")
+        target_dir = Path("/net/projects/ranalab/rajhansini/dynamic_texture/src/renders_of_mv_adaptor_results_gt/demo_test/demo_test_shaded")
         mesh_name = Path(self.cfg.mesh.path).stem
 
         # UPDATED: Define 8 standard training angles instead of 4
-        self.train_elevations = torch.tensor([0.0] * 8, device=self.device)
-        self.train_azimuths = torch.tensor([0.0, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0], device=self.device)
+        self.train_elevations = torch.tensor([0.0, 0.0, 0.0, 0.0, 89.9, -89.9], device=self.device)
+        self.train_azimuths = torch.tensor([0.0, 90.0, 180.0, 270.0, 0.0, 0.0], device=self.device)
 
         # Check for v0 as the trigger for training
         first_view_path = target_dir / f"{mesh_name}_v0.png"
 
         if first_view_path.exists():
-            logger.info(f"Multi-view targets found for {mesh_name}. Loading 8 views...")
+            logger.info(f"Multi-view targets found for {mesh_name}. Loading 6 views...")
             with torch.no_grad():
                 # This loop now iterates through all 8 angles defined above
                 for i, (e, a) in enumerate(zip(self.train_elevations, self.train_azimuths)):
@@ -139,7 +139,8 @@ class Trainer:
         self.loss_history = []  
         exp_name = self.exp_path.name
         mesh_name = Path(self.cfg.mesh.path).stem 
-        target_dir = Path("/net/projects/ranalab/rajhansini/dynamic_texture/images")
+        target_dir = Path("/net/projects/ranalab/rajhansini/dynamic_texture/src/renders_of_mv_adaptor_results_gt/demo_test/demo_test_shaded")
+
         
         # Check for target images
         first_target_path = target_dir / f"{mesh_name}_v0.png"
@@ -148,7 +149,7 @@ class Trainer:
         if not first_target_path.exists():
             self.mesh_model.eval()
             with torch.no_grad():
-                logger.info(f"--- MODE A: GENERATING 4 REFERENCE VIEWS ---")
+                logger.info(f"--- MODE A: GENERATING 6 REFERENCE VIEWS ---")
                 for i, (e, a) in enumerate(zip(self.train_elevations, self.train_azimuths)):
                     outputs = self.mesh_model.render(
                         elev=e.unsqueeze(0), 
@@ -159,7 +160,7 @@ class Trainer:
                     save_filename = f"renders/{mesh_name}_v{i}_ref.png"
                     self.save_renders(self.exp_path, ref_render, name=save_filename)
                 
-                logger.info(f"4 Reference renders saved to {self.exp_path}/renders/")
+                logger.info(f"6 Reference renders saved to {self.exp_path}/renders/")
                 return 
 
         # --- MODE B: TRAINING ---
@@ -176,20 +177,38 @@ class Trainer:
             
             total_loss = 0
             for target in self.target_data:
-                # Render current view
                 outputs = self.mesh_model.render(
                     elev=target["elev"].unsqueeze(0), 
                     azim=target["azim"].unsqueeze(0), 
                     radius=self.fixed_radius
                 )
-                pred_img = outputs[0]['image'] 
+                pred_img = outputs[0]['image'].squeeze(0) # [3, H, W]
+                gt_img = target["img"]                    # [3, H, W]
 
-                # Loss calculation with squeeze(0) to match target [3, H, W]
-                total_loss += F.mse_loss(pred_img.squeeze(0), target["img"])
+                # 1. Create a Mask: Only look at pixels that ARE NOT background
+                # Assuming white background (1.0). Threshold 0.95 catches off-white.
+                mask = (gt_img < 0.95).any(dim=0, keepdim=True) # [1, H, W]
+
+                # 2. Calculate Masked MSE
+                # This forces the MLP to ignore the white void and focus on the mesh
+                total_loss += F.mse_loss(pred_img * mask, gt_img * mask)
             
-            avg_loss = total_loss / len(self.target_data)
-            avg_loss.backward()
+            # avg_loss = total_loss / len(self.target_data)
+            # avg_loss.backward()
+            # 1. Calculate Masked MSE (Forces focus on character, ignores background)
+            avg_render_loss = total_loss / len(self.target_data)
+            
+            # 2. Calculate TV Loss (Forces color to bleed into grey patches)
+            diff_h = torch.abs(self.mesh_model.texture_img[:, :, 1:, :] - self.mesh_model.texture_img[:, :, :-1, :]).mean()
+            diff_w = torch.abs(self.mesh_model.texture_img[:, :, :, 1:] - self.mesh_model.texture_img[:, :, :, :-1]).mean()
+            tv_loss = (diff_h + diff_w) * 0.01 
+            
+            # 3. Combine and BACKWARD
+            avg_loss = avg_render_loss + tv_loss
+            avg_loss.backward()  # <--- THIS WAS MISSING!
+            
             self.optim.step()
+            self.optim.zero_grad()
 
             # Track and Plot Loss
             current_loss = avg_loss.item()
@@ -215,8 +234,14 @@ class Trainer:
                     logger.error(f"Plotting failed: {e}")
 
             # Periodic Snapshots
+            # --- DEBUG: FORCE SAVE TEXTURE ---
             if self.epoch % self.cfg.log.log_interval_viz == 0:
                 self.visualize_mesh(self.cfg, self.mesh_model, self.exp_path, f"iter_{self.epoch}")
+                
+                # Add this specific line to check the 2D texture map
+                tex_save_path = self.exp_path / f"textures/tex_iter_{self.epoch}.png"
+                torchvision.utils.save_image(self.mesh_model.texture_img, tex_save_path)
+                logger.info(f"Debug texture saved to {tex_save_path}")
             
             self.epoch += 1
             
@@ -237,23 +262,29 @@ class Trainer:
     @staticmethod
     def visualize_mesh(cfg, mesh_model, output_path, name, texture_lighting=False):
         mesh_model.eval()
+        device = mesh_model.device
         with torch.no_grad():
-            # 1. UPDATED: Setup exactly 8 views instead of 4
-            sample_azim = torch.tensor([0.0, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0]).to(mesh_model.device)
-            sample_elev = torch.zeros_like(sample_azim)
+            # 1. Match your Ground Truth 6-view "Box" configuration
+            sample_elev = torch.tensor([0.0, 0.0, 0.0, 0.0, 89.9, -89.9], device=device)
+            sample_azim = torch.tensor([0.0, 90.0, 180.0, 270.0, 0.0, 0.0], device=device)
             
-            # Extract radius correctly regardless of list/float type
-            rad = cfg.render.viz_radius[0] if isinstance(cfg.render.viz_radius, list) else cfg.render.viz_radius
+            # 2. Setup Radius
+            if isinstance(cfg.render.viz_radius, (list, torch.Tensor)):
+                rad = float(cfg.render.viz_radius[0])
+            else:
+                rad = float(cfg.render.viz_radius)
             sample_rad = torch.ones_like(sample_azim) * rad
 
-            # 2. Match lighting to the 8 views
+            # 3. Setup Lighting (ensure it matches the 6 views)
             lights = cfg.render.viz_lights
-            # Safety check: ensure lights tensor matches the 8 views
             if lights.ndim == 1:
                 lights = lights.unsqueeze(0)
+            
+            # Repeat lighting for all 6 views if not already provided
             if lights.shape[0] != sample_azim.shape[0]:
                 lights = lights[0:1].repeat(sample_azim.shape[0], 1)
 
+            # 4. Render
             render_out = mesh_model.render(
                 sample_elev, 
                 sample_azim, 
@@ -262,15 +293,15 @@ class Trainer:
                 texture_lighting=texture_lighting
             )
             
+            # render_out[0]['image'] shape is [6, 3, H, W]
             style_render = render_out[0]['image'] 
             
-            # 3. UPDATED: Create an 8-column grid (nrow=8)
-            style_render = torchvision.utils.make_grid(style_render, nrow=8, padding=2)
+            # 5. Create Grid: nrow=4 puts the 4 sides on row 1, top/bottom on row 2
+            style_render = torchvision.utils.make_grid(style_render, nrow=4, padding=2)
             
             Trainer.save_renders(output_path, style_render, name=f"renders/{name}.png")
             
-        mesh_model.train()
-    
+        mesh_model.train()    
 
     def load_model(self, model_path, strict=True):
         logger.info(f"Loading model from {model_path}")
