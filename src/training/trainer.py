@@ -176,8 +176,10 @@ class Trainer:
 
     def train(self):
         self.mesh_model.train()
+        
+        # Initial Render of just the GT (Optional, but good for reference)
         with torch.no_grad():
-            logger.info("Rendering ground truth reference...")
+            logger.info("Rendering initial ground truth reference...")
             gt_res = self.mesh_model.render_vertices(
                 self.cfg.render.viz_elev, 
                 self.cfg.render.viz_azim, 
@@ -185,21 +187,16 @@ class Trainer:
                 self.target_colors
             )
             self.save_renders(self.exp_path, gt_res['image'], name="renders/GROUND_TRUTH_TARGET.png")
-        # -------------------------------------
         
-        # Calculate steps for pbar integrity
         train_steps_per_epoch = len(self.dataloaders['train'])
         total_steps = self.cfg.optim.epochs * train_steps_per_epoch
         pbar = tqdm(total=total_steps, initial=0, desc="Optimizing")
-
-        # Global step counter for "time to time" rendering
         global_step = 0
 
         while self.epoch < self.cfg.optim.epochs:
             for data in self.dataloaders['train']:
                 self.optim.zero_grad()
 
-                # 1. Sample points for the MLP
                 if self.cfg.texture.sample_points:
                     sampled_indices = torch.randint(0, self.mesh_model.surface_points.shape[0], (self.cfg.texture.mlp_batch_size,))
                     network_input = self.mesh_model.surface_points[sampled_indices]
@@ -208,16 +205,13 @@ class Trainer:
                     network_input = self.mesh_model.surface_points
                     targets = self.target_colors
 
-                # 2. Forward & Loss
                 preds = self.mesh_model(network_input)
                 loss = F.mse_loss(preds['pred_rgb'], targets)
 
-                # 3. Backprop
                 loss.backward()
                 self.optim.step()
                 
-                # 4. INTERNAL RENDERING (Restored Logic)
-                # This ensures you get renders based on steps, not just at the end of epochs
+                # Intermediate visualization (MLP Progress Only)
                 if global_step % self.cfg.log.log_interval_viz == 0:
                     Trainer.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"step_{global_step}")
                     save_model(self.mesh_model, os.path.join(self.exp_path, "model.pth"))
@@ -227,50 +221,67 @@ class Trainer:
 
                 global_step += 1
                 pbar.update(1)
-
             self.epoch += 1
         
         pbar.close()
-        # Final artifacts
-        Trainer.visualize_mesh(self.cfg, self.mesh_model, output_path=self.exp_path, name=f"final_renders")
-        self.mesh_model.export_ply(os.path.join(self.exp_path, "meshes"), file_name="final_3d_result")
 
+        # Final Comparison Render (GT on top, Prediction on bottom)
+        logger.info("Training complete. Generating final comparison...")
+        Trainer.visualize_mesh(
+            self.cfg, 
+            self.mesh_model, 
+            output_path=self.exp_path, 
+            name="FINAL_RESULT", 
+            target_colors=self.target_colors # Trigger side-by-side
+        )
+
+        self.mesh_model.export_ply(os.path.join(self.exp_path, "meshes"), file_name="final_3d_result")
 
     @staticmethod
     def save_renders(dir, rendered_images, name):
         torchvision.utils.save_image(rendered_images, os.path.join(dir, name))
 
     @staticmethod
-    def visualize_mesh(cfg, mesh_model, output_path, name, texture_lighting=False):
-        # 1. Get the 3D predictions from the MLP for all vertices
-        mesh_model.eval() # Set to eval mode for inference
+    def visualize_mesh(cfg, mesh_model, output_path, name, target_colors=None):
+        mesh_model.eval() 
         with torch.no_grad():
+            # 1. Get MLP Predictions
             preds = mesh_model(mesh_model.surface_points)
-            pred_rgbs = preds['pred_rgb'] # These are your 3D colors [N, 3]
+            pred_rgbs = preds['pred_rgb']
 
-        # 2. Use the direct vertex renderer
-        # This projects the 3D points (with colors) into 2D images based on camera angles
-        res = mesh_model.render_vertices(
-            cfg.render.viz_elev, 
-            cfg.render.viz_azim, 
-            cfg.render.viz_radius, 
-            pred_rgbs
-        )
+            # 2. Render Prediction View
+            res_pred = mesh_model.render_vertices(
+                cfg.render.viz_elev, 
+                cfg.render.viz_azim, 
+                cfg.render.viz_radius, 
+                pred_rgbs
+            )
+            img = res_pred['image']
+
+            # 3. Handle Comparison mode
+            if target_colors is not None:
+                res_gt = mesh_model.render_vertices(
+                    cfg.render.viz_elev, 
+                    cfg.render.viz_azim, 
+                    cfg.render.viz_radius, 
+                    target_colors
+                )
+                gt_img = res_gt['image']
+                
+                # Add 10-pixel white padding between rows
+                padding = torch.ones(3, 10, gt_img.shape[2]).to(gt_img.device)
+                if gt_img.dim() == 4: gt_img = gt_img.squeeze(0)
+                if img.dim() == 4: img = img.squeeze(0)
+                if padding.dim() == 4: padding = padding.squeeze(0)
+                img = torch.cat([gt_img, padding, img], dim=1)
+                file_save_name = f"renders/{name}_comparison.png"
+            else:
+                file_save_name = f"renders/{name}.png"
+                
+            Trainer.save_renders(output_path, img, name=file_save_name)
         
-        # 3. res['image'] is already a grid of renders from different angles
-        # Save the projected 3D color field
-        Trainer.save_renders(output_path, res['image'], name=f"renders/{name}.png")
-        mesh_model.train() # Set back to train mode
-    # def visualize_mesh(cfg, mesh_model, output_path, name, texture_lighting=False):
-    #     render = mesh_model.render(cfg.render.viz_elev, cfg.render.viz_azim, cfg.render.viz_radius, lights=cfg.render.viz_lights, texture_lighting=texture_lighting)
-    #     localization_render = render[0]['image']
-    #     style_render = render[1]['image']
-    #     background_render = render[2]['image']
-    #     renders = [localization_render]
-    #     if cfg.render.viz_style:
-    #         renders.append(style_render)
-    #     renders = torch.cat(renders, dim=0)
-    #     Trainer.save_renders(output_path, renders, name=f"renders/{name}.png")
+        mesh_model.train()
+
 
     def load_model(self, model_path, strict=True):
         logger.info(f"Loading model from {model_path}")
