@@ -8,7 +8,7 @@ class Renderer:
     def __init__(
         self,
         device,
-        dim=(224, 224),
+        dim=(1024, 1024),
         interpolation_mode='nearest',
         # Light Tensor (positive first): [ambient, right/left, front/back, top/bottom, ...]
         lights=torch.tensor([1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0]),

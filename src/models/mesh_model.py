@@ -304,8 +304,8 @@ class MeshModel(nn.Module):
     # We return the same result 3 times because you only care about the vertex colors
         return [res, res, res]
 
-    def render_vertices(self, elev, azim, radius, colors):
-        pred_features, mask = self.renderer.render_mesh(self.mesh, colors, elev, azim, radius)
+    def render_vertices(self, elev, azim, radius, colors, **kwargs):
+        pred_features, mask = self.renderer.render_mesh(self.mesh, colors, elev, azim, radius, **kwargs)
         mask = mask.detach()
         pred_map = (pred_features * mask) + (1 * (1 - mask))
         rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}

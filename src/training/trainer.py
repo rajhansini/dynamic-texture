@@ -184,7 +184,8 @@ class Trainer:
                 self.cfg.render.viz_elev, 
                 self.cfg.render.viz_azim, 
                 self.cfg.render.viz_radius, 
-                self.target_colors
+                self.target_colors,
+                dims=(1024, 1024) # Add this to force higher resolution
             )
             self.save_renders(self.exp_path, gt_res['image'], name="renders/GROUND_TRUTH_TARGET.png")
         
@@ -268,20 +269,22 @@ class Trainer:
                 )
                 gt_img = res_gt['image']
                 
-                # Add 10-pixel white padding between rows
-                padding = torch.ones(3, 10, gt_img.shape[2]).to(gt_img.device)
                 if gt_img.dim() == 4: gt_img = gt_img.squeeze(0)
                 if img.dim() == 4: img = img.squeeze(0)
-                if padding.dim() == 4: padding = padding.squeeze(0)
+                
+                padding = torch.ones(3, 10, gt_img.shape[2]).to(gt_img.device)
                 img = torch.cat([gt_img, padding, img], dim=1)
+                
                 file_save_name = f"renders/{name}_comparison.png"
             else:
+                # YOU NEED THIS ELSE BRANCH
+                if img.dim() == 4: img = img.squeeze(0)
                 file_save_name = f"renders/{name}.png"
-                
+            
+            # This line must be inside the with torch.no_grad() and after file_save_name is set
             Trainer.save_renders(output_path, img, name=file_save_name)
         
         mesh_model.train()
-
 
     def load_model(self, model_path, strict=True):
         logger.info(f"Loading model from {model_path}")
