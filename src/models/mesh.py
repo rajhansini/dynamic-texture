@@ -43,9 +43,43 @@ class Mesh:
         self.faces = mesh.faces.to(device)
         self.ft = mesh.face_uvs_idx.to(device) if mesh.face_uvs_idx is not None else None
         self.vt = mesh.uvs.to(device) if mesh.uvs is not None else None
+        # NEW: Save the actual image data for supervision
+        if hasattr(mesh, 'materials') and mesh.materials and 'map_Kd' in mesh.materials[0]:
+            tex = mesh.materials[0]['map_Kd'].to(device).float()
+            # Normalize to [0, 1] if it's currently 0-255
+            if tex.max() > 1.0: tex /= 255.0
+            # Rearrange [H, W, 3] -> [3, H, W]
+            if tex.ndim == 3 and tex.shape[-1] == 3:
+                tex = tex.permute(2, 0, 1)
+            self.texture_map = tex
+        else:
+            self.texture_map = None
         self.normals = mesh.normals.to(device) if mesh.normals is not None else None
-        self.vertex_colors = mesh.vertex_colors.to(device) if hasattr(mesh, 'vertex_colors') else None
+        v_col = getattr(mesh, 'vertex_colors', None)
+        self.vertex_colors = v_col.to(device) if v_col is not None else None
 
+    
+    
+    def sample_texture(self, uv_coords, texture_img): # Add texture_img here
+        # Force uv_coords to be 2D [N, 2]
+        if uv_coords.ndim == 1:
+            uv_coords = uv_coords.unsqueeze(0)
+
+        uvs_flipped = uv_coords.clone()
+        uvs_flipped[:, 1] = 1.0 - uvs_flipped[:, 1] 
+        
+        # Grid sample expects [-1, 1]
+        grid = uvs_flipped.view(1, 1, -1, 2) * 2.0 - 1.0
+        
+        samples = torch.nn.functional.grid_sample(
+            texture_img, # Use the high-res image passed from MeshModel
+            grid, 
+            mode='bilinear', 
+            padding_mode='border',
+            align_corners=True
+        )
+        
+        return samples.view(3, -1).t()
     def standardize_mesh(self,inplace=False):
         mesh = self if inplace else copy.deepcopy(self)
 

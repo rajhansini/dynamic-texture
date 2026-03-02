@@ -176,29 +176,67 @@ def bake_surface_features(
     features,
     texel_indices,
     texture_image,
-    anti_aliasing=False,
+    anti_aliasing=True,
     aa_scale=3,
     pooling_operation=anti_alias_avgpool,
     relative_init=None,
 ):
+    from loguru import logger
+    
+    # --- LOG 1: Initial State Check ---
+    logger.debug(f"Bake Start | Features: {features.shape} | Indices: {texel_indices.shape} | Image: {texture_image.shape}")
+
+    # 1. Standardize to Channels-First [C, H, W]
+    if texture_image.dim() == 3 and texture_image.shape[-1] == 3:
+        texture_image = texture_image.permute(2, 0, 1)
+
+    # 2. Scale UP (The Anti-Aliasing Canvas)
     if anti_aliasing:
+        orig_h, orig_w = texture_image.shape[1], texture_image.shape[2]
         texture_image = F.interpolate(
-            texture_image.unsqueeze(0).unsqueeze(0),
+            texture_image.unsqueeze(0),
             scale_factor=aa_scale,
             mode="nearest",
-        ).squeeze(0).squeeze(0)
-    flat_texture = texture_image.flatten()
-    flat_texture[texel_indices] = features
+        ).squeeze(0)
+        # --- LOG 2: AA Upscale Check ---
+        logger.info(f"AA Enabled: Scaled texture from {orig_h}x{orig_w} to {texture_image.shape[1]}x{texture_image.shape[2]}")
+
+    # 3. Flatten for mapping
+    c, h, w = texture_image.shape
+    num_pixels = h * w
+    flat_texture = texture_image.reshape(c, -1).permute(1, 0)
+    
+    # --- LOG 3: Correspondence Check ---
+    if texel_indices.max() >= num_pixels:
+        logger.error(f"INDEX OUT OF BOUNDS: Max index {texel_indices.max()} exceeds canvas capacity {num_pixels}. Check your aa_scale!")
+    
+    # 4. Safety Clamp
+    texel_indices = torch.clamp(texel_indices.long(), 0, num_pixels - 1)
+
+    # 5. Paint predicted colors
+    try:
+        flat_texture[texel_indices] = features.to(flat_texture.device).float()
+    except Exception as e:
+        logger.critical(f"Bake failed! Features ({features.shape[0]}) likely don't match Indices ({texel_indices.shape[0]})")
+        raise e
+
+    # 6. Base Texture Handling
     if relative_init is not None:
-        flat_relative_init = relative_init.flatten()
+        if relative_init.dim() == 3 and relative_init.shape[-1] == 3:
+            relative_init = relative_init.permute(2, 0, 1)
+        if anti_aliasing:
+            relative_init = F.interpolate(relative_init.unsqueeze(0), scale_factor=aa_scale, mode="nearest").squeeze(0)
+        flat_relative_init = relative_init.reshape(c, -1).permute(1, 0)
         flat_texture[texel_indices] += flat_relative_init[texel_indices]
-    res = int(flat_texture.shape[0]**0.5)
-    texture = flat_texture.reshape(res, res)
+
+    # 7. Downsample back to original resolution
+    texture = flat_texture.permute(1, 0).reshape(c, h, w)
     if anti_aliasing:
-        texture = texture.unsqueeze(0).unsqueeze(0)
-        texture = pooling_operation(texture)
-        texture = texture.squeeze(0).squeeze(0)
-    return texture
+        texture = pooling_operation(texture.unsqueeze(0)).squeeze(0)
+        # --- LOG 4: Final Output Check ---
+        logger.success(f"Bake Complete | Final Texture Res: {texture.shape[1]}x{texture.shape[2]}")
+    
+    return texture.permute(1, 2, 0)
 
 def get_texels(n, device=torch.device("cpu")):
     # Create a grid of pixel coordinates

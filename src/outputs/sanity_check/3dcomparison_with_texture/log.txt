@@ -1,0 +1,2063 @@
+2026-02-27 18:27:34 3D-to-3D Mode active: Using vertex colors from GLB.
+2026-02-27 18:27:34 Texture-Based Mode: Computing dense surface points and UVs.
+2026-02-27 18:27:34 Computing map from texels to surface points... Caching for future runs.
+2026-02-27 18:32:45 3D-to-3D Mode active: Using vertex colors from GLB.
+2026-02-27 18:32:45 Texture-Based Mode: Computing dense surface points and UVs.
+2026-02-27 18:32:45 Computing map from texels to surface points... Caching for future runs.
+2026-02-27 18:35:36 Rendering initial ground truth reference...
+2026-03-02 00:14:21 3D-to-3D Mode active: Using vertex colors from GLB.
+2026-03-02 00:14:21 Texture-Based Mode: Computing dense surface points and UVs.
+2026-03-02 00:14:21 Computing map from texels to surface points... Caching for future runs.
+2026-03-02 00:17:12 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sanity_check/conversiontoobj/mvadapter_material_demo_test.png
+2026-03-02 00:17:13 Rendering initial ground truth reference...
+2026-03-02 00:17:14 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:17:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:17:15 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:17:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:17:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:17:16 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:17:16 Step: 0 | Epoch: 0 | Loss: 0.076389
+2026-03-02 00:17:40 Step: 100 | Epoch: 10 | Loss: 0.015061
+2026-03-02 00:17:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:17:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:17:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:17:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:17:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:17:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:18:07 Step: 200 | Epoch: 20 | Loss: 0.011771
+2026-03-02 00:18:31 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:18:31 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:18:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:18:32 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:18:32 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:18:33 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:18:34 Step: 300 | Epoch: 30 | Loss: 0.010675
+2026-03-02 00:18:58 Step: 400 | Epoch: 40 | Loss: 0.009975
+2026-03-02 00:19:11 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:19:11 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:19:12 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:19:12 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:19:12 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:19:12 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:19:25 Step: 500 | Epoch: 50 | Loss: 0.009605
+2026-03-02 00:19:50 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:19:50 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:19:51 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:19:51 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:19:51 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:19:52 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:19:53 Step: 600 | Epoch: 60 | Loss: 0.009306
+2026-03-02 00:20:17 Step: 700 | Epoch: 70 | Loss: 0.009101
+2026-03-02 00:20:29 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:20:29 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:20:30 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:20:30 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:20:30 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:20:31 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:20:44 Step: 800 | Epoch: 80 | Loss: 0.008834
+2026-03-02 00:21:08 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:21:08 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:21:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:21:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:21:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:21:10 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:21:11 Step: 900 | Epoch: 90 | Loss: 0.008738
+2026-03-02 00:21:35 Step: 1000 | Epoch: 100 | Loss: 0.008590
+2026-03-02 00:21:47 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:21:47 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:21:48 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:21:48 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:21:48 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:21:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:22:02 Step: 1100 | Epoch: 110 | Loss: 0.008452
+2026-03-02 00:22:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:22:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:22:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:22:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:22:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:22:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:22:29 Step: 1200 | Epoch: 120 | Loss: 0.008481
+2026-03-02 00:22:54 Step: 1300 | Epoch: 130 | Loss: 0.008300
+2026-03-02 00:23:06 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:23:06 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:23:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:23:07 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:23:07 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:23:08 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:23:21 Step: 1400 | Epoch: 140 | Loss: 0.008270
+2026-03-02 00:23:45 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:23:45 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:23:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:23:46 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:23:46 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:23:47 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:23:48 Step: 1500 | Epoch: 150 | Loss: 0.008180
+2026-03-02 00:24:12 Step: 1600 | Epoch: 160 | Loss: 0.008118
+2026-03-02 00:24:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:24:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:24:25 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:24:25 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:24:25 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:24:26 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:24:39 Step: 1700 | Epoch: 170 | Loss: 0.008110
+2026-03-02 00:25:04 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:25:04 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:25:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:25:05 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:25:05 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:25:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:25:06 Step: 1800 | Epoch: 180 | Loss: 0.007962
+2026-03-02 00:25:31 Step: 1900 | Epoch: 190 | Loss: 0.007908
+2026-03-02 00:25:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:25:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:25:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:25:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:25:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:25:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:25:58 Step: 2000 | Epoch: 200 | Loss: 0.007936
+2026-03-02 00:26:23 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:26:23 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:26:24 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:26:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:26:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:26:24 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:26:25 Step: 2100 | Epoch: 210 | Loss: 0.007842
+2026-03-02 00:26:50 Step: 2200 | Epoch: 220 | Loss: 0.007876
+2026-03-02 00:27:02 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:27:02 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:27:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:27:03 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:27:03 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:27:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:27:17 Step: 2300 | Epoch: 230 | Loss: 0.007739
+2026-03-02 00:27:41 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:27:41 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:27:42 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:27:42 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:27:42 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:27:43 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:27:44 Step: 2400 | Epoch: 240 | Loss: 0.007753
+2026-03-02 00:28:08 Step: 2500 | Epoch: 250 | Loss: 0.007811
+2026-03-02 00:28:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:28:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:28:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:28:22 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:28:22 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:28:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:28:35 Step: 2600 | Epoch: 260 | Loss: 0.007667
+2026-03-02 00:29:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:29:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:29:01 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:29:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:29:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:29:01 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:29:02 Step: 2700 | Epoch: 270 | Loss: 0.007640
+2026-03-02 00:29:27 Step: 2800 | Epoch: 280 | Loss: 0.007635
+2026-03-02 00:29:39 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:29:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:29:40 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:29:40 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:29:40 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:29:41 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:29:54 Step: 2900 | Epoch: 290 | Loss: 0.007579
+2026-03-02 00:30:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:30:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:30:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:30:20 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:30:20 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:30:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:30:21 Step: 3000 | Epoch: 300 | Loss: 0.007564
+2026-03-02 00:30:46 Step: 3100 | Epoch: 310 | Loss: 0.007572
+2026-03-02 00:30:58 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:30:58 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:30:59 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:30:59 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:30:59 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:31:00 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:31:13 Step: 3200 | Epoch: 320 | Loss: 0.007651
+2026-03-02 00:31:37 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:31:37 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:31:38 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:31:38 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:31:38 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:31:39 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:31:40 Step: 3300 | Epoch: 330 | Loss: 0.007529
+2026-03-02 00:32:04 Step: 3400 | Epoch: 340 | Loss: 0.007450
+2026-03-02 00:32:17 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:32:17 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:32:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:32:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:32:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:32:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:32:31 Step: 3500 | Epoch: 350 | Loss: 0.007439
+2026-03-02 00:32:56 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:32:56 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:32:57 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:32:57 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:32:57 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:32:57 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:32:58 Step: 3600 | Epoch: 360 | Loss: 0.007438
+2026-03-02 00:33:23 Step: 3700 | Epoch: 370 | Loss: 0.007454
+2026-03-02 00:33:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:33:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:33:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:33:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:33:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:33:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:33:50 Step: 3800 | Epoch: 380 | Loss: 0.007367
+2026-03-02 00:34:14 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:34:14 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:34:15 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:34:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:34:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:34:16 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:34:17 Step: 3900 | Epoch: 390 | Loss: 0.007371
+2026-03-02 00:34:41 Step: 4000 | Epoch: 400 | Loss: 0.007340
+2026-03-02 00:34:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:34:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:34:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:34:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:34:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:34:55 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:35:08 Step: 4100 | Epoch: 410 | Loss: 0.007397
+2026-03-02 00:35:33 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:35:33 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:35:34 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:35:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:35:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:35:34 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:35:35 Step: 4200 | Epoch: 420 | Loss: 0.007337
+2026-03-02 00:36:00 Step: 4300 | Epoch: 430 | Loss: 0.007363
+2026-03-02 00:36:12 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:36:12 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:36:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:36:13 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:36:13 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:36:14 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:36:27 Step: 4400 | Epoch: 440 | Loss: 0.007252
+2026-03-02 00:36:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:36:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:36:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:36:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:36:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:36:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:36:54 Step: 4500 | Epoch: 450 | Loss: 0.007267
+2026-03-02 00:37:19 Step: 4600 | Epoch: 460 | Loss: 0.007255
+2026-03-02 00:37:31 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:37:31 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:37:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:37:32 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:37:32 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:37:33 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:37:46 Step: 4700 | Epoch: 470 | Loss: 0.007431
+2026-03-02 00:38:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:38:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:38:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:38:11 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:38:11 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:38:12 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:38:13 Step: 4800 | Epoch: 480 | Loss: 0.007203
+2026-03-02 00:38:37 Step: 4900 | Epoch: 490 | Loss: 0.007347
+2026-03-02 00:38:49 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:38:49 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:38:50 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:38:50 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:38:50 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:38:51 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:39:04 Step: 5000 | Epoch: 500 | Loss: 0.007226
+2026-03-02 00:39:29 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:39:29 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:39:30 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:39:30 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:39:30 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:39:31 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:39:32 Step: 5100 | Epoch: 510 | Loss: 0.007192
+2026-03-02 00:39:56 Step: 5200 | Epoch: 520 | Loss: 0.007167
+2026-03-02 00:40:08 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:40:08 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:40:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:40:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:40:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:40:10 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:40:23 Step: 5300 | Epoch: 530 | Loss: 0.007169
+2026-03-02 00:40:47 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:40:47 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:40:48 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:40:48 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:40:48 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:40:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:40:50 Step: 5400 | Epoch: 540 | Loss: 0.007181
+2026-03-02 00:41:14 Step: 5500 | Epoch: 550 | Loss: 0.007114
+2026-03-02 00:41:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:41:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:41:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:41:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:41:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:41:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:41:41 Step: 5600 | Epoch: 560 | Loss: 0.007131
+2026-03-02 00:42:06 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:42:06 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:42:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:42:07 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:42:07 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:42:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:42:08 Step: 5700 | Epoch: 570 | Loss: 0.007141
+2026-03-02 00:42:33 Step: 5800 | Epoch: 580 | Loss: 0.007187
+2026-03-02 00:42:45 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:42:45 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:42:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:42:46 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:42:46 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:42:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:43:00 Step: 5900 | Epoch: 590 | Loss: 0.007085
+2026-03-02 00:43:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:43:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:43:25 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:43:25 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:43:25 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:43:25 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:43:26 Step: 6000 | Epoch: 600 | Loss: 0.007098
+2026-03-02 00:43:51 Step: 6100 | Epoch: 610 | Loss: 0.007069
+2026-03-02 00:44:03 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:44:03 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:44:04 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:44:04 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:44:04 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:44:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:44:18 Step: 6200 | Epoch: 620 | Loss: 0.007121
+2026-03-02 00:44:42 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:44:42 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:44:43 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:44:43 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:44:43 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:44:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:44:45 Step: 6300 | Epoch: 630 | Loss: 0.007158
+2026-03-02 00:45:09 Step: 6400 | Epoch: 640 | Loss: 0.007114
+2026-03-02 00:45:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:45:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:45:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:45:22 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:45:22 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:45:23 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:45:37 Step: 6500 | Epoch: 650 | Loss: 0.007112
+2026-03-02 00:46:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:46:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:46:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:46:02 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:46:02 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:46:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:46:04 Step: 6600 | Epoch: 660 | Loss: 0.007084
+2026-03-02 00:46:28 Step: 6700 | Epoch: 670 | Loss: 0.007004
+2026-03-02 00:46:40 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:46:40 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:46:41 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:46:41 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:46:41 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:46:42 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:46:55 Step: 6800 | Epoch: 680 | Loss: 0.007042
+2026-03-02 00:47:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:47:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:47:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:47:20 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:47:20 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:47:21 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:47:22 Step: 6900 | Epoch: 690 | Loss: 0.007013
+2026-03-02 00:47:47 Step: 7000 | Epoch: 700 | Loss: 0.007010
+2026-03-02 00:47:59 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:47:59 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:47:59 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:47:59 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:47:59 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:48:00 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:48:13 Step: 7100 | Epoch: 710 | Loss: 0.007031
+2026-03-02 00:48:38 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:48:38 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:48:39 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:48:39 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:48:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:48:39 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:48:40 Step: 7200 | Epoch: 720 | Loss: 0.006976
+2026-03-02 00:49:05 Step: 7300 | Epoch: 730 | Loss: 0.006991
+2026-03-02 00:49:17 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:49:17 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:49:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:49:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:49:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:49:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:49:32 Step: 7400 | Epoch: 740 | Loss: 0.006984
+2026-03-02 00:49:56 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:49:56 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:49:57 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:49:57 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:49:57 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:49:58 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:49:59 Step: 7500 | Epoch: 750 | Loss: 0.006976
+2026-03-02 00:50:23 Step: 7600 | Epoch: 760 | Loss: 0.006903
+2026-03-02 00:50:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:50:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:50:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:50:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:50:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:50:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:50:50 Step: 7700 | Epoch: 770 | Loss: 0.006914
+2026-03-02 00:51:14 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:51:14 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:51:15 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:51:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:51:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:51:16 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:51:17 Step: 7800 | Epoch: 780 | Loss: 0.006959
+2026-03-02 00:51:41 Step: 7900 | Epoch: 790 | Loss: 0.006963
+2026-03-02 00:51:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:51:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:51:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:51:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:51:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:51:55 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:52:08 Step: 8000 | Epoch: 800 | Loss: 0.006872
+2026-03-02 00:52:33 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:52:33 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:52:34 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:52:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:52:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:52:34 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:52:35 Step: 8100 | Epoch: 810 | Loss: 0.006896
+2026-03-02 00:53:00 Step: 8200 | Epoch: 820 | Loss: 0.006985
+2026-03-02 00:53:12 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:53:12 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:53:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:53:13 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:53:13 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:53:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:53:27 Step: 8300 | Epoch: 830 | Loss: 0.006856
+2026-03-02 00:53:51 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:53:51 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:53:52 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:53:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:53:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:53:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:53:54 Step: 8400 | Epoch: 840 | Loss: 0.006891
+2026-03-02 00:54:18 Step: 8500 | Epoch: 850 | Loss: 0.006863
+2026-03-02 00:54:30 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:54:30 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:54:31 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:54:31 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:54:31 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:54:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:54:45 Step: 8600 | Epoch: 860 | Loss: 0.006872
+2026-03-02 00:55:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:55:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:55:10 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:55:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:55:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:55:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:55:12 Step: 8700 | Epoch: 870 | Loss: 0.006814
+2026-03-02 00:55:37 Step: 8800 | Epoch: 880 | Loss: 0.006822
+2026-03-02 00:55:49 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:55:49 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:55:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:55:49 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:55:49 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:55:50 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:56:03 Step: 8900 | Epoch: 890 | Loss: 0.006846
+2026-03-02 00:56:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:56:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:56:29 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:56:29 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:56:29 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:56:29 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:56:30 Step: 9000 | Epoch: 900 | Loss: 0.006814
+2026-03-02 00:56:55 Step: 9100 | Epoch: 910 | Loss: 0.006855
+2026-03-02 00:57:07 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:57:07 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:57:08 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:57:08 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:57:08 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:57:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:57:22 Step: 9200 | Epoch: 920 | Loss: 0.006834
+2026-03-02 00:57:46 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:57:46 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:57:47 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:57:47 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:57:47 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:57:48 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:57:49 Step: 9300 | Epoch: 930 | Loss: 0.006864
+2026-03-02 00:58:13 Step: 9400 | Epoch: 940 | Loss: 0.006856
+2026-03-02 00:58:25 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:58:25 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:58:26 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:58:26 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:58:26 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:58:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:58:40 Step: 9500 | Epoch: 950 | Loss: 0.006836
+2026-03-02 00:59:04 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:59:04 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:59:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:59:05 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:59:05 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:59:06 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:59:07 Step: 9600 | Epoch: 960 | Loss: 0.006855
+2026-03-02 00:59:32 Step: 9700 | Epoch: 970 | Loss: 0.006847
+2026-03-02 00:59:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:59:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:59:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:59:45 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 00:59:45 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 00:59:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 00:59:58 Step: 9800 | Epoch: 980 | Loss: 0.006799
+2026-03-02 01:00:23 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:00:23 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:00:24 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:00:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:00:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:00:24 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:00:25 Step: 9900 | Epoch: 990 | Loss: 0.006842
+2026-03-02 01:00:50 Step: 10000 | Epoch: 1000 | Loss: 0.006769
+2026-03-02 01:01:02 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:01:02 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:01:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:01:03 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:01:03 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:01:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:01:17 Step: 10100 | Epoch: 1010 | Loss: 0.006723
+2026-03-02 01:01:41 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:01:41 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:01:42 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:01:42 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:01:42 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:01:43 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:01:44 Step: 10200 | Epoch: 1020 | Loss: 0.006842
+2026-03-02 01:02:08 Step: 10300 | Epoch: 1030 | Loss: 0.006773
+2026-03-02 01:02:20 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:02:20 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:02:21 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:02:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:02:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:02:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:02:35 Step: 10400 | Epoch: 1040 | Loss: 0.006805
+2026-03-02 01:02:59 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:02:59 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:03:00 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:03:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:03:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:03:01 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:03:02 Step: 10500 | Epoch: 1050 | Loss: 0.006742
+2026-03-02 01:03:26 Step: 10600 | Epoch: 1060 | Loss: 0.006780
+2026-03-02 01:03:39 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:03:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:03:39 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:03:39 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:03:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:03:40 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:03:53 Step: 10700 | Epoch: 1070 | Loss: 0.006772
+2026-03-02 01:04:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:04:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:04:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:04:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:04:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:04:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:04:20 Step: 10800 | Epoch: 1080 | Loss: 0.006720
+2026-03-02 01:04:45 Step: 10900 | Epoch: 1090 | Loss: 0.006801
+2026-03-02 01:04:57 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:04:57 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:04:58 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:04:58 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:04:58 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:04:58 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:05:11 Step: 11000 | Epoch: 1100 | Loss: 0.006775
+2026-03-02 01:05:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:05:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:05:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:05:37 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:05:37 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:05:38 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:05:39 Step: 11100 | Epoch: 1110 | Loss: 0.006738
+2026-03-02 01:06:03 Step: 11200 | Epoch: 1120 | Loss: 0.006730
+2026-03-02 01:06:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:06:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:06:16 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:06:16 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:06:16 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:06:17 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:06:30 Step: 11300 | Epoch: 1130 | Loss: 0.006743
+2026-03-02 01:06:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:06:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:06:55 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:06:55 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:06:55 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:06:56 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:06:57 Step: 11400 | Epoch: 1140 | Loss: 0.006720
+2026-03-02 01:07:21 Step: 11500 | Epoch: 1150 | Loss: 0.006726
+2026-03-02 01:07:33 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:07:33 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:07:34 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:07:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:07:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:07:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:07:48 Step: 11600 | Epoch: 1160 | Loss: 0.006685
+2026-03-02 01:08:12 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:08:12 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:08:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:08:13 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:08:13 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:08:14 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:08:15 Step: 11700 | Epoch: 1170 | Loss: 0.006706
+2026-03-02 01:08:39 Step: 11800 | Epoch: 1180 | Loss: 0.006664
+2026-03-02 01:08:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:08:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:08:52 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:08:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:08:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:08:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:09:06 Step: 11900 | Epoch: 1190 | Loss: 0.006685
+2026-03-02 01:09:31 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:09:31 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:09:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:09:32 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:09:32 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:09:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:09:33 Step: 12000 | Epoch: 1200 | Loss: 0.006698
+2026-03-02 01:09:58 Step: 12100 | Epoch: 1210 | Loss: 0.006659
+2026-03-02 01:10:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:10:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:10:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:10:11 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:10:11 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:10:12 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:10:25 Step: 12200 | Epoch: 1220 | Loss: 0.006733
+2026-03-02 01:10:49 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:10:49 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:10:50 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:10:50 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:10:50 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:10:51 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:10:52 Step: 12300 | Epoch: 1230 | Loss: 0.006665
+2026-03-02 01:11:16 Step: 12400 | Epoch: 1240 | Loss: 0.006700
+2026-03-02 01:11:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:11:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:11:29 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:11:29 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:11:29 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:11:30 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:11:43 Step: 12500 | Epoch: 1250 | Loss: 0.006623
+2026-03-02 01:12:08 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:12:08 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:12:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:12:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:12:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:12:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:12:10 Step: 12600 | Epoch: 1260 | Loss: 0.006680
+2026-03-02 01:12:35 Step: 12700 | Epoch: 1270 | Loss: 0.006665
+2026-03-02 01:12:47 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:12:47 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:12:48 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:12:48 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:12:48 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:12:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:13:02 Step: 12800 | Epoch: 1280 | Loss: 0.006641
+2026-03-02 01:13:26 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:13:26 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:13:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:13:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:13:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:13:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:13:29 Step: 12900 | Epoch: 1290 | Loss: 0.006657
+2026-03-02 01:13:53 Step: 13000 | Epoch: 1300 | Loss: 0.006674
+2026-03-02 01:14:05 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:14:05 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:14:06 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:14:06 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:14:06 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:14:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:14:20 Step: 13100 | Epoch: 1310 | Loss: 0.006691
+2026-03-02 01:14:45 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:14:45 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:14:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:14:46 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:14:46 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:14:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:14:47 Step: 13200 | Epoch: 1320 | Loss: 0.006631
+2026-03-02 01:15:12 Step: 13300 | Epoch: 1330 | Loss: 0.006664
+2026-03-02 01:15:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:15:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:15:25 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:15:25 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:15:25 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:15:25 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:15:39 Step: 13400 | Epoch: 1340 | Loss: 0.006606
+2026-03-02 01:16:03 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:16:03 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:16:04 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:16:04 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:16:04 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:16:04 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:16:05 Step: 13500 | Epoch: 1350 | Loss: 0.006657
+2026-03-02 01:16:30 Step: 13600 | Epoch: 1360 | Loss: 0.006661
+2026-03-02 01:16:42 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:16:42 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:16:43 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:16:43 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:16:43 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:16:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:16:57 Step: 13700 | Epoch: 1370 | Loss: 0.006601
+2026-03-02 01:17:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:17:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:17:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:17:22 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:17:22 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:17:23 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:17:24 Step: 13800 | Epoch: 1380 | Loss: 0.006656
+2026-03-02 01:17:48 Step: 13900 | Epoch: 1390 | Loss: 0.006611
+2026-03-02 01:18:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:18:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:18:01 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:18:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:18:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:18:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:18:15 Step: 14000 | Epoch: 1400 | Loss: 0.006685
+2026-03-02 01:18:39 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:18:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:18:40 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:18:40 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:18:40 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:18:41 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:18:42 Step: 14100 | Epoch: 1410 | Loss: 0.006613
+2026-03-02 01:19:06 Step: 14200 | Epoch: 1420 | Loss: 0.006584
+2026-03-02 01:19:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:19:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:19:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:19:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:19:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:19:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:19:33 Step: 14300 | Epoch: 1430 | Loss: 0.006603
+2026-03-02 01:19:57 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:19:57 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:19:58 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:19:58 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:19:58 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:19:59 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:20:00 Step: 14400 | Epoch: 1440 | Loss: 0.006613
+2026-03-02 01:20:24 Step: 14500 | Epoch: 1450 | Loss: 0.006638
+2026-03-02 01:20:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:20:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:20:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:20:37 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:20:37 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:20:38 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:20:51 Step: 14600 | Epoch: 1460 | Loss: 0.006583
+2026-03-02 01:21:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:21:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:21:16 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:21:16 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:21:16 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:21:17 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:21:18 Step: 14700 | Epoch: 1470 | Loss: 0.006646
+2026-03-02 01:21:43 Step: 14800 | Epoch: 1480 | Loss: 0.006599
+2026-03-02 01:21:55 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:21:55 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:21:56 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:21:56 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:21:56 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:21:56 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:22:10 Step: 14900 | Epoch: 1490 | Loss: 0.006570
+2026-03-02 01:22:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:22:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:22:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:22:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:22:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:22:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:22:36 Step: 15000 | Epoch: 1500 | Loss: 0.006551
+2026-03-02 01:23:01 Step: 15100 | Epoch: 1510 | Loss: 0.006571
+2026-03-02 01:23:13 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:23:13 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:23:14 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:23:14 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:23:14 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:23:14 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:23:28 Step: 15200 | Epoch: 1520 | Loss: 0.006586
+2026-03-02 01:23:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:23:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:23:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:23:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:23:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:23:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:23:54 Step: 15300 | Epoch: 1530 | Loss: 0.006577
+2026-03-02 01:24:19 Step: 15400 | Epoch: 1540 | Loss: 0.006590
+2026-03-02 01:24:31 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:24:31 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:24:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:24:32 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:24:32 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:24:33 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:24:46 Step: 15500 | Epoch: 1550 | Loss: 0.006575
+2026-03-02 01:25:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:25:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:25:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:25:11 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:25:11 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:25:12 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:25:13 Step: 15600 | Epoch: 1560 | Loss: 0.006549
+2026-03-02 01:25:37 Step: 15700 | Epoch: 1570 | Loss: 0.006495
+2026-03-02 01:25:50 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:25:50 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:25:50 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:25:50 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:25:50 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:25:51 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:26:04 Step: 15800 | Epoch: 1580 | Loss: 0.006492
+2026-03-02 01:26:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:26:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:26:29 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:26:29 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:26:29 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:26:30 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:26:31 Step: 15900 | Epoch: 1590 | Loss: 0.006581
+2026-03-02 01:26:56 Step: 16000 | Epoch: 1600 | Loss: 0.006485
+2026-03-02 01:27:08 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:27:08 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:27:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:27:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:27:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:27:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:27:23 Step: 16100 | Epoch: 1610 | Loss: 0.006572
+2026-03-02 01:27:47 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:27:47 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:27:48 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:27:48 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:27:48 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:27:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:27:50 Step: 16200 | Epoch: 1620 | Loss: 0.006523
+2026-03-02 01:28:14 Step: 16300 | Epoch: 1630 | Loss: 0.006528
+2026-03-02 01:28:26 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:28:26 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:28:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:28:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:28:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:28:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:28:41 Step: 16400 | Epoch: 1640 | Loss: 0.006538
+2026-03-02 01:29:05 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:29:05 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:29:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:29:07 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:29:07 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:29:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:29:08 Step: 16500 | Epoch: 1650 | Loss: 0.006506
+2026-03-02 01:29:33 Step: 16600 | Epoch: 1660 | Loss: 0.006519
+2026-03-02 01:29:45 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:29:45 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:29:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:29:46 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:29:46 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:29:47 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:30:00 Step: 16700 | Epoch: 1670 | Loss: 0.006536
+2026-03-02 01:30:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:30:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:30:25 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:30:25 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:30:25 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:30:26 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:30:27 Step: 16800 | Epoch: 1680 | Loss: 0.006541
+2026-03-02 01:30:51 Step: 16900 | Epoch: 1690 | Loss: 0.006545
+2026-03-02 01:31:04 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:31:04 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:31:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:31:05 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:31:05 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:31:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:31:19 Step: 17000 | Epoch: 1700 | Loss: 0.006447
+2026-03-02 01:31:43 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:31:43 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:31:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:31:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:31:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:31:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:31:46 Step: 17100 | Epoch: 1710 | Loss: 0.006524
+2026-03-02 01:32:10 Step: 17200 | Epoch: 1720 | Loss: 0.006489
+2026-03-02 01:32:22 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:32:22 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:32:23 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:32:23 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:32:23 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:32:24 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:32:37 Step: 17300 | Epoch: 1730 | Loss: 0.006530
+2026-03-02 01:33:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:33:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:33:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:33:02 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:33:02 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:33:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:33:04 Step: 17400 | Epoch: 1740 | Loss: 0.006495
+2026-03-02 01:33:28 Step: 17500 | Epoch: 1750 | Loss: 0.006522
+2026-03-02 01:33:40 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:33:40 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:33:41 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:33:41 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:33:41 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:33:42 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:33:55 Step: 17600 | Epoch: 1760 | Loss: 0.006521
+2026-03-02 01:34:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:34:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:34:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:34:20 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:34:20 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:34:21 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:34:22 Step: 17700 | Epoch: 1770 | Loss: 0.006499
+2026-03-02 01:34:46 Step: 17800 | Epoch: 1780 | Loss: 0.006474
+2026-03-02 01:34:58 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:34:58 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:34:59 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:34:59 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:34:59 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:35:00 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:35:13 Step: 17900 | Epoch: 1790 | Loss: 0.006602
+2026-03-02 01:35:37 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:35:37 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:35:38 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:35:38 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:35:38 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:35:39 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:35:40 Step: 18000 | Epoch: 1800 | Loss: 0.006463
+2026-03-02 01:36:05 Step: 18100 | Epoch: 1810 | Loss: 0.006466
+2026-03-02 01:36:17 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:36:17 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:36:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:36:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:36:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:36:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:36:32 Step: 18200 | Epoch: 1820 | Loss: 0.006480
+2026-03-02 01:36:56 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:36:56 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:36:57 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:36:57 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:36:57 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:36:58 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:36:59 Step: 18300 | Epoch: 1830 | Loss: 0.006466
+2026-03-02 01:37:23 Step: 18400 | Epoch: 1840 | Loss: 0.006500
+2026-03-02 01:37:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:37:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:37:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:37:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:37:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:37:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:37:50 Step: 18500 | Epoch: 1850 | Loss: 0.006471
+2026-03-02 01:38:14 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:38:14 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:38:15 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:38:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:38:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:38:16 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:38:17 Step: 18600 | Epoch: 1860 | Loss: 0.006430
+2026-03-02 01:38:41 Step: 18700 | Epoch: 1870 | Loss: 0.006489
+2026-03-02 01:38:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:38:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:38:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:38:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:38:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:38:55 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:39:08 Step: 18800 | Epoch: 1880 | Loss: 0.006471
+2026-03-02 01:39:33 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:39:33 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:39:34 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:39:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:39:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:39:34 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:39:35 Step: 18900 | Epoch: 1890 | Loss: 0.006465
+2026-03-02 01:40:00 Step: 19000 | Epoch: 1900 | Loss: 0.006438
+2026-03-02 01:40:12 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:40:12 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:40:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:40:13 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:40:13 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:40:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:40:26 Step: 19100 | Epoch: 1910 | Loss: 0.006417
+2026-03-02 01:40:51 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:40:51 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:40:52 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:40:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:40:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:40:52 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:40:53 Step: 19200 | Epoch: 1920 | Loss: 0.006421
+2026-03-02 01:41:18 Step: 19300 | Epoch: 1930 | Loss: 0.006421
+2026-03-02 01:41:30 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:41:30 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:41:30 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:41:30 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:41:30 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:41:31 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:41:45 Step: 19400 | Epoch: 1940 | Loss: 0.006460
+2026-03-02 01:42:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:42:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:42:10 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:42:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:42:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:42:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:42:12 Step: 19500 | Epoch: 1950 | Loss: 0.006435
+2026-03-02 01:42:36 Step: 19600 | Epoch: 1960 | Loss: 0.006415
+2026-03-02 01:42:48 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:42:48 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:42:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:42:49 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:42:49 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:42:50 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:43:03 Step: 19700 | Epoch: 1970 | Loss: 0.006430
+2026-03-02 01:43:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:43:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:43:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:43:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:43:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:43:29 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:43:30 Step: 19800 | Epoch: 1980 | Loss: 0.006478
+2026-03-02 01:43:54 Step: 19900 | Epoch: 1990 | Loss: 0.006500
+2026-03-02 01:44:06 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:44:06 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:44:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:44:07 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:44:07 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:44:08 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:44:21 Training complete. Generating final comparison...
+2026-03-02 01:44:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:44:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:44:21 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:44:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 01:44:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 01:44:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 01:52:22 Using xatlas texture map
+2026-03-02 01:52:22 Running xatlas to unwrap UVs for mesh: v=(21933, 3) f=(7311, 3)
+2026-03-02 01:52:23 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-03-02 01:52:23 Computing map from texels to surface points... Caching for future runs.
+2026-03-02 02:00:12 Finished computing and caching inverse map
+2026-03-02 02:00:12 Initialized texture map
+2026-03-02 02:01:08 Loaded DeepFloyd IF
+2026-03-02 02:01:49 Loaded DeepFloyd IF
+2026-03-02 02:01:49 Localization prompt: a 3d render of a gray hand with yellow watch
+2026-03-02 02:01:49 Style prompt: a 3d render of a gray hand with fancy gold watch
+2026-03-02 02:01:49 Background prompt: a 3d render of a hand with yellow watch
+2026-03-02 02:01:50 Starting optimization
+2026-03-02 02:04:46 3D-to-3D Mode active: Using vertex colors from GLB.
+2026-03-02 02:04:46 Texture-Based Mode: Computing dense surface points and UVs.
+2026-03-02 02:04:46 Computing map from texels to surface points... Caching for future runs.
+2026-03-02 02:07:36 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sanity_check/conversiontoobj/mvadapter_material_demo_test.png
+2026-03-02 02:07:37 Rendering initial ground truth reference...
+2026-03-02 02:07:38 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:07:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:07:39 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:07:39 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:07:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:07:40 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:07:40 Step: 0 | Epoch: 0 | Loss: 0.076389
+2026-03-02 02:09:27 3D-to-3D Mode active: Using vertex colors from GLB.
+2026-03-02 02:09:27 Texture-Based Mode: Computing dense surface points and UVs.
+2026-03-02 02:09:27 Computing map from texels to surface points... Caching for future runs.
+2026-03-02 02:12:17 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sanity_check/conversiontoobj/mvadapter_material_demo_test.png
+2026-03-02 02:12:18 Rendering initial ground truth reference...
+2026-03-02 02:12:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:12:20 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:12:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:12:20 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:12:20 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:12:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:12:21 Step: 0 | Epoch: 0 | Loss: 0.076389
+2026-03-02 02:12:42 Step: 100 | Epoch: 10 | Loss: 0.015061
+2026-03-02 02:12:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:12:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:12:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:12:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:12:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:12:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:13:06 Step: 200 | Epoch: 20 | Loss: 0.011771
+2026-03-02 02:13:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:13:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:13:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:13:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:13:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:13:29 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:13:29 Step: 300 | Epoch: 30 | Loss: 0.010675
+2026-03-02 02:13:51 Step: 400 | Epoch: 40 | Loss: 0.009975
+2026-03-02 02:14:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:14:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:14:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:14:02 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:14:02 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:14:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:14:14 Step: 500 | Epoch: 50 | Loss: 0.009605
+2026-03-02 02:14:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:14:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:14:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:14:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:14:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:14:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:14:38 Step: 600 | Epoch: 60 | Loss: 0.009306
+2026-03-02 02:14:59 Step: 700 | Epoch: 70 | Loss: 0.009101
+2026-03-02 02:15:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:15:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:15:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:15:11 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:15:11 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:15:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:15:23 Step: 800 | Epoch: 80 | Loss: 0.008834
+2026-03-02 02:15:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:15:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:15:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:15:45 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:15:45 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:15:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:15:46 Step: 900 | Epoch: 90 | Loss: 0.008738
+2026-03-02 02:16:08 Step: 1000 | Epoch: 100 | Loss: 0.008590
+2026-03-02 02:16:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:16:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:16:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:16:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:16:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:16:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:16:31 Step: 1100 | Epoch: 110 | Loss: 0.008452
+2026-03-02 02:16:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:16:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:16:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:16:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:16:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:16:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:16:55 Step: 1200 | Epoch: 120 | Loss: 0.008481
+2026-03-02 02:17:16 Step: 1300 | Epoch: 130 | Loss: 0.008300
+2026-03-02 02:17:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:17:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:17:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:17:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:17:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:17:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:17:40 Step: 1400 | Epoch: 140 | Loss: 0.008270
+2026-03-02 02:18:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:18:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:18:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:18:02 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:18:02 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:18:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:18:03 Step: 1500 | Epoch: 150 | Loss: 0.008180
+2026-03-02 02:18:24 Step: 1600 | Epoch: 160 | Loss: 0.008118
+2026-03-02 02:18:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:18:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:18:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:18:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:18:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:18:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:18:48 Step: 1700 | Epoch: 170 | Loss: 0.008110
+2026-03-02 02:19:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:19:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:19:10 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:19:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:19:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:19:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:19:11 Step: 1800 | Epoch: 180 | Loss: 0.007962
+2026-03-02 02:19:33 Step: 1900 | Epoch: 190 | Loss: 0.007908
+2026-03-02 02:19:43 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:19:43 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:19:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:19:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:19:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:19:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:19:56 Step: 2000 | Epoch: 200 | Loss: 0.007936
+2026-03-02 02:20:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:20:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:20:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:20:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:20:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:20:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:20:20 Step: 2100 | Epoch: 210 | Loss: 0.007842
+2026-03-02 02:20:41 Step: 2200 | Epoch: 220 | Loss: 0.007876
+2026-03-02 02:20:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:20:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:20:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:20:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:20:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:20:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:21:05 Step: 2300 | Epoch: 230 | Loss: 0.007739
+2026-03-02 02:21:26 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:21:26 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:21:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:21:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:21:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:21:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:21:28 Step: 2400 | Epoch: 240 | Loss: 0.007753
+2026-03-02 02:21:50 Step: 2500 | Epoch: 250 | Loss: 0.007811
+2026-03-02 02:22:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:22:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:22:01 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:22:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:22:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:22:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:22:13 Step: 2600 | Epoch: 260 | Loss: 0.007667
+2026-03-02 02:22:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:22:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:22:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:22:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:22:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:22:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:22:37 Step: 2700 | Epoch: 270 | Loss: 0.007640
+2026-03-02 02:22:58 Step: 2800 | Epoch: 280 | Loss: 0.007635
+2026-03-02 02:23:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:23:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:23:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:23:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:23:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:23:10 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:23:22 Step: 2900 | Epoch: 290 | Loss: 0.007579
+2026-03-02 02:23:43 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:23:43 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:23:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:23:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:23:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:23:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:23:45 Step: 3000 | Epoch: 300 | Loss: 0.007564
+2026-03-02 02:24:06 Step: 3100 | Epoch: 310 | Loss: 0.007572
+2026-03-02 02:24:17 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:24:17 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:24:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:24:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:24:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:24:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:24:30 Step: 3200 | Epoch: 320 | Loss: 0.007651
+2026-03-02 02:24:51 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:24:51 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:24:52 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:24:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:24:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:24:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:24:53 Step: 3300 | Epoch: 330 | Loss: 0.007529
+2026-03-02 02:25:15 Step: 3400 | Epoch: 340 | Loss: 0.007450
+2026-03-02 02:25:25 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:25:25 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:25:26 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:25:26 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:25:26 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:25:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:25:38 Step: 3500 | Epoch: 350 | Loss: 0.007439
+2026-03-02 02:26:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:26:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:26:00 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:26:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:26:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:26:01 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:26:02 Step: 3600 | Epoch: 360 | Loss: 0.007438
+2026-03-02 02:26:23 Step: 3700 | Epoch: 370 | Loss: 0.007454
+2026-03-02 02:26:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:26:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:26:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:26:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:26:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:26:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:26:47 Step: 3800 | Epoch: 380 | Loss: 0.007367
+2026-03-02 02:27:08 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:27:08 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:27:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:27:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:27:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:27:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:27:10 Step: 3900 | Epoch: 390 | Loss: 0.007371
+2026-03-02 02:27:32 Step: 4000 | Epoch: 400 | Loss: 0.007340
+2026-03-02 02:27:42 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:27:42 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:27:43 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:27:43 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:27:43 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:27:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:27:55 Step: 4100 | Epoch: 410 | Loss: 0.007397
+2026-03-02 02:28:16 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:28:16 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:28:17 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:28:17 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:28:17 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:28:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:28:19 Step: 4200 | Epoch: 420 | Loss: 0.007337
+2026-03-02 02:28:40 Step: 4300 | Epoch: 430 | Loss: 0.007363
+2026-03-02 02:28:51 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:28:51 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:28:51 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:28:51 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:28:51 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:28:52 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:29:04 Step: 4400 | Epoch: 440 | Loss: 0.007252
+2026-03-02 02:29:25 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:29:25 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:29:26 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:29:26 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:29:26 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:29:26 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:29:27 Step: 4500 | Epoch: 450 | Loss: 0.007267
+2026-03-02 02:29:48 Step: 4600 | Epoch: 460 | Loss: 0.007255
+2026-03-02 02:29:59 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:29:59 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:30:00 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:30:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:30:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:30:00 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:30:12 Step: 4700 | Epoch: 470 | Loss: 0.007431
+2026-03-02 02:30:33 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:30:33 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:30:34 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:30:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:30:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:30:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:30:35 Step: 4800 | Epoch: 480 | Loss: 0.007203
+2026-03-02 02:30:57 Step: 4900 | Epoch: 490 | Loss: 0.007347
+2026-03-02 02:31:07 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:31:07 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:31:08 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:31:08 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:31:08 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:31:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:31:20 Step: 5000 | Epoch: 500 | Loss: 0.007226
+2026-03-02 02:31:42 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:31:42 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:31:42 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:31:42 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:31:42 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:31:43 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:31:44 Step: 5100 | Epoch: 510 | Loss: 0.007192
+2026-03-02 02:32:05 Step: 5200 | Epoch: 520 | Loss: 0.007167
+2026-03-02 02:32:16 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:32:16 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:32:17 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:32:17 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:32:17 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:32:17 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:32:29 Step: 5300 | Epoch: 530 | Loss: 0.007169
+2026-03-02 02:32:50 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:32:50 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:32:51 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:32:51 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:32:51 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:32:51 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:32:52 Step: 5400 | Epoch: 540 | Loss: 0.007181
+2026-03-02 02:33:14 Step: 5500 | Epoch: 550 | Loss: 0.007114
+2026-03-02 02:33:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:33:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:33:25 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:33:25 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:33:25 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:33:26 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:33:37 Step: 5600 | Epoch: 560 | Loss: 0.007131
+2026-03-02 02:33:58 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:33:58 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:33:59 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:33:59 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:33:59 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:34:00 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:34:01 Step: 5700 | Epoch: 570 | Loss: 0.007141
+2026-03-02 02:34:22 Step: 5800 | Epoch: 580 | Loss: 0.007187
+2026-03-02 02:34:33 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:34:33 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:34:33 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:34:33 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:34:33 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:34:34 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:34:46 Step: 5900 | Epoch: 590 | Loss: 0.007085
+2026-03-02 02:35:07 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:35:07 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:35:08 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:35:08 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:35:08 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:35:08 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:35:09 Step: 6000 | Epoch: 600 | Loss: 0.007098
+2026-03-02 02:35:30 Step: 6100 | Epoch: 610 | Loss: 0.007069
+2026-03-02 02:35:41 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:35:41 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:35:42 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:35:42 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:35:42 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:35:42 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:35:54 Step: 6200 | Epoch: 620 | Loss: 0.007121
+2026-03-02 02:36:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:36:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:36:16 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:36:16 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:36:16 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:36:17 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:36:17 Step: 6300 | Epoch: 630 | Loss: 0.007158
+2026-03-02 02:36:39 Step: 6400 | Epoch: 640 | Loss: 0.007114
+2026-03-02 02:36:49 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:36:49 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:36:50 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:36:50 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:36:50 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:36:51 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:37:02 Step: 6500 | Epoch: 650 | Loss: 0.007112
+2026-03-02 02:37:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:37:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:37:24 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:37:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:37:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:37:25 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:37:26 Step: 6600 | Epoch: 660 | Loss: 0.007084
+2026-03-02 02:37:47 Step: 6700 | Epoch: 670 | Loss: 0.007004
+2026-03-02 02:37:58 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:37:58 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:37:59 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:37:59 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:37:59 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:37:59 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:38:11 Step: 6800 | Epoch: 680 | Loss: 0.007042
+2026-03-02 02:38:32 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:38:32 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:38:33 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:38:33 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:38:33 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:38:33 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:38:34 Step: 6900 | Epoch: 690 | Loss: 0.007013
+2026-03-02 02:38:56 Step: 7000 | Epoch: 700 | Loss: 0.007010
+2026-03-02 02:39:06 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:39:06 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:39:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:39:07 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:39:07 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:39:08 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:39:19 Step: 7100 | Epoch: 710 | Loss: 0.007031
+2026-03-02 02:39:40 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:39:40 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:39:41 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:39:41 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:39:41 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:39:42 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:39:43 Step: 7200 | Epoch: 720 | Loss: 0.006976
+2026-03-02 02:40:04 Step: 7300 | Epoch: 730 | Loss: 0.006991
+2026-03-02 02:40:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:40:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:40:15 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:40:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:40:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:40:16 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:40:28 Step: 7400 | Epoch: 740 | Loss: 0.006984
+2026-03-02 02:40:49 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:40:49 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:40:50 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:40:50 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:40:50 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:40:50 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:40:51 Step: 7500 | Epoch: 750 | Loss: 0.006976
+2026-03-02 02:41:12 Step: 7600 | Epoch: 760 | Loss: 0.006903
+2026-03-02 02:41:23 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:41:23 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:41:24 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:41:24 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:41:24 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:41:24 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:41:36 Step: 7700 | Epoch: 770 | Loss: 0.006914
+2026-03-02 02:41:57 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:41:57 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:41:58 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:41:58 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:41:58 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:41:59 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:42:00 Step: 7800 | Epoch: 780 | Loss: 0.006959
+2026-03-02 02:42:21 Step: 7900 | Epoch: 790 | Loss: 0.006963
+2026-03-02 02:42:31 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:42:31 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:42:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:42:32 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:42:32 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:42:33 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:42:44 Step: 8000 | Epoch: 800 | Loss: 0.006872
+2026-03-02 02:43:06 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:43:06 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:43:06 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:43:06 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:43:06 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:43:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:43:08 Step: 8100 | Epoch: 810 | Loss: 0.006896
+2026-03-02 02:43:29 Step: 8200 | Epoch: 820 | Loss: 0.006985
+2026-03-02 02:43:40 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:43:40 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:43:41 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:43:41 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:43:41 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:43:41 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:43:53 Step: 8300 | Epoch: 830 | Loss: 0.006856
+2026-03-02 02:44:14 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:44:14 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:44:15 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:44:15 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:44:15 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:44:15 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:44:16 Step: 8400 | Epoch: 840 | Loss: 0.006891
+2026-03-02 02:44:38 Step: 8500 | Epoch: 850 | Loss: 0.006863
+2026-03-02 02:44:48 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:44:48 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:44:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:44:49 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:44:49 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:44:50 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:45:01 Step: 8600 | Epoch: 860 | Loss: 0.006872
+2026-03-02 02:45:22 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:45:22 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:45:23 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:45:23 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:45:23 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:45:24 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:45:25 Step: 8700 | Epoch: 870 | Loss: 0.006814
+2026-03-02 02:45:46 Step: 8800 | Epoch: 880 | Loss: 0.006822
+2026-03-02 02:45:57 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:45:57 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:45:57 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:45:57 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:45:57 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:45:58 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:46:10 Step: 8900 | Epoch: 890 | Loss: 0.006846
+2026-03-02 02:46:31 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:46:31 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:46:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:46:32 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:46:32 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:46:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:46:33 Step: 9000 | Epoch: 900 | Loss: 0.006814
+2026-03-02 02:46:55 Step: 9100 | Epoch: 910 | Loss: 0.006855
+2026-03-02 02:47:05 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:47:05 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:47:06 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:47:06 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:47:06 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:47:07 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:47:18 Step: 9200 | Epoch: 920 | Loss: 0.006834
+2026-03-02 02:47:39 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:47:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:47:40 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:47:40 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:47:40 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:47:41 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:47:42 Step: 9300 | Epoch: 930 | Loss: 0.006864
+2026-03-02 02:48:03 Step: 9400 | Epoch: 940 | Loss: 0.006856
+2026-03-02 02:48:13 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:48:13 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:48:14 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:48:14 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:48:14 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:48:15 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:48:26 Step: 9500 | Epoch: 950 | Loss: 0.006836
+2026-03-02 02:48:48 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:48:48 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:48:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:48:49 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:48:49 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:48:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:48:50 Step: 9600 | Epoch: 960 | Loss: 0.006855
+2026-03-02 02:49:11 Step: 9700 | Epoch: 970 | Loss: 0.006847
+2026-03-02 02:49:22 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:49:22 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:49:23 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:49:23 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:49:23 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:49:23 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:49:35 Step: 9800 | Epoch: 980 | Loss: 0.006799
+2026-03-02 02:49:56 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:49:56 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:49:57 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:49:57 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:49:57 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:49:58 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:49:58 Step: 9900 | Epoch: 990 | Loss: 0.006842
+2026-03-02 02:50:20 Step: 10000 | Epoch: 1000 | Loss: 0.006769
+2026-03-02 02:50:30 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:50:30 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:50:31 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:50:31 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:50:31 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:50:32 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:50:43 Step: 10100 | Epoch: 1010 | Loss: 0.006723
+2026-03-02 02:51:05 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:51:05 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:51:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:51:05 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:51:05 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:51:06 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:51:07 Step: 10200 | Epoch: 1020 | Loss: 0.006842
+2026-03-02 02:51:28 Step: 10300 | Epoch: 1030 | Loss: 0.006773
+2026-03-02 02:51:39 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:51:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:51:40 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:51:40 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:51:40 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:51:40 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:51:52 Step: 10400 | Epoch: 1040 | Loss: 0.006805
+2026-03-02 02:52:13 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:52:13 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:52:14 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:52:14 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:52:14 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:52:14 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:52:15 Step: 10500 | Epoch: 1050 | Loss: 0.006742
+2026-03-02 02:52:37 Step: 10600 | Epoch: 1060 | Loss: 0.006780
+2026-03-02 02:52:47 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:52:47 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:52:48 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:52:48 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:52:48 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:52:49 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:53:00 Step: 10700 | Epoch: 1070 | Loss: 0.006772
+2026-03-02 02:53:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:53:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:53:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:53:22 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:53:22 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:53:23 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:53:24 Step: 10800 | Epoch: 1080 | Loss: 0.006720
+2026-03-02 02:53:45 Step: 10900 | Epoch: 1090 | Loss: 0.006801
+2026-03-02 02:53:56 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:53:56 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:53:56 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:53:56 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:53:56 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:53:57 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:54:09 Step: 11000 | Epoch: 1100 | Loss: 0.006775
+2026-03-02 02:54:30 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:54:30 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:54:31 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:54:31 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:54:31 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:54:31 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:54:32 Step: 11100 | Epoch: 1110 | Loss: 0.006738
+2026-03-02 02:54:53 Step: 11200 | Epoch: 1120 | Loss: 0.006730
+2026-03-02 02:55:04 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:55:04 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:55:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:55:05 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:55:05 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:55:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:55:17 Step: 11300 | Epoch: 1130 | Loss: 0.006743
+2026-03-02 02:55:38 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:55:38 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:55:39 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:55:39 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:55:39 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:55:40 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:55:40 Step: 11400 | Epoch: 1140 | Loss: 0.006720
+2026-03-02 02:56:02 Step: 11500 | Epoch: 1150 | Loss: 0.006726
+2026-03-02 02:56:12 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:56:12 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:56:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:56:13 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:56:13 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:56:14 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:56:25 Step: 11600 | Epoch: 1160 | Loss: 0.006685
+2026-03-02 02:56:47 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:56:47 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:56:47 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:56:47 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:56:47 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:56:48 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:56:49 Step: 11700 | Epoch: 1170 | Loss: 0.006706
+2026-03-02 02:57:10 Step: 11800 | Epoch: 1180 | Loss: 0.006664
+2026-03-02 02:57:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:57:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:57:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:57:22 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:57:22 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:57:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:57:34 Step: 11900 | Epoch: 1190 | Loss: 0.006685
+2026-03-02 02:57:55 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:57:55 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:57:56 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:57:56 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:57:56 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:57:56 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:57:57 Step: 12000 | Epoch: 1200 | Loss: 0.006698
+2026-03-02 02:58:19 Step: 12100 | Epoch: 1210 | Loss: 0.006659
+2026-03-02 02:58:29 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:58:29 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:58:30 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:58:30 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:58:30 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:58:31 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:58:42 Step: 12200 | Epoch: 1220 | Loss: 0.006733
+2026-03-02 02:59:03 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:59:03 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:59:04 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:59:04 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:59:04 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:59:05 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:59:06 Step: 12300 | Epoch: 1230 | Loss: 0.006665
+2026-03-02 02:59:27 Step: 12400 | Epoch: 1240 | Loss: 0.006700
+2026-03-02 02:59:38 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:59:38 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:59:38 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:59:38 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 02:59:38 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 02:59:39 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 02:59:51 Step: 12500 | Epoch: 1250 | Loss: 0.006623
+2026-03-02 03:00:12 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:00:12 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:00:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:00:13 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:00:13 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:00:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:00:14 Step: 12600 | Epoch: 1260 | Loss: 0.006680
+2026-03-02 03:00:36 Step: 12700 | Epoch: 1270 | Loss: 0.006665
+2026-03-02 03:00:46 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:00:46 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:00:47 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:00:47 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:00:47 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:00:47 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:00:59 Step: 12800 | Epoch: 1280 | Loss: 0.006641
+2026-03-02 03:01:20 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:01:20 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:01:21 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:01:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:01:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:01:22 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:01:23 Step: 12900 | Epoch: 1290 | Loss: 0.006657
+2026-03-02 03:01:44 Step: 13000 | Epoch: 1300 | Loss: 0.006674
+2026-03-02 03:01:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:01:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:01:55 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:01:55 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:01:55 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:01:56 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:02:07 Step: 13100 | Epoch: 1310 | Loss: 0.006691
+2026-03-02 03:02:29 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:02:29 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:02:29 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:02:29 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:02:29 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:02:30 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:02:31 Step: 13200 | Epoch: 1320 | Loss: 0.006631
+2026-03-02 03:02:52 Step: 13300 | Epoch: 1330 | Loss: 0.006664
+2026-03-02 03:03:03 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:03:03 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:03:04 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:03:04 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:03:04 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:03:04 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:03:16 Step: 13400 | Epoch: 1340 | Loss: 0.006606
+2026-03-02 03:03:37 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:03:37 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:03:38 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:03:38 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:03:38 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:03:39 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:03:39 Step: 13500 | Epoch: 1350 | Loss: 0.006657
+2026-03-02 03:04:01 Step: 13600 | Epoch: 1360 | Loss: 0.006661
+2026-03-02 03:04:11 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:04:11 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:04:12 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:04:12 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:04:12 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:04:13 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:04:24 Step: 13700 | Epoch: 1370 | Loss: 0.006601
+2026-03-02 03:04:46 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:04:46 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:04:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:04:46 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:04:46 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:04:47 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:04:48 Step: 13800 | Epoch: 1380 | Loss: 0.006656
+2026-03-02 03:05:09 Step: 13900 | Epoch: 1390 | Loss: 0.006611
+2026-03-02 03:05:20 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:05:20 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:05:21 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:05:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:05:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:05:21 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:05:33 Step: 14000 | Epoch: 1400 | Loss: 0.006685
+2026-03-02 03:05:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:05:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:05:55 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:05:55 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:05:55 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:05:55 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:05:56 Step: 14100 | Epoch: 1410 | Loss: 0.006613
+2026-03-02 03:06:18 Step: 14200 | Epoch: 1420 | Loss: 0.006584
+2026-03-02 03:06:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:06:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:06:29 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:06:29 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:06:29 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:06:30 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:06:41 Step: 14300 | Epoch: 1430 | Loss: 0.006603
+2026-03-02 03:07:02 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:07:02 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:07:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:07:03 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:07:03 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:07:04 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:07:05 Step: 14400 | Epoch: 1440 | Loss: 0.006613
+2026-03-02 03:07:26 Step: 14500 | Epoch: 1450 | Loss: 0.006638
+2026-03-02 03:07:37 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:07:37 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:07:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:07:37 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:07:37 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:07:38 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:07:50 Step: 14600 | Epoch: 1460 | Loss: 0.006583
+2026-03-02 03:08:11 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:08:11 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:08:12 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:08:12 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:08:12 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:08:12 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:08:13 Step: 14700 | Epoch: 1470 | Loss: 0.006646
+2026-03-02 03:08:34 Step: 14800 | Epoch: 1480 | Loss: 0.006599
+2026-03-02 03:08:45 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:08:45 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:08:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:08:46 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:08:46 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:08:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:08:58 Step: 14900 | Epoch: 1490 | Loss: 0.006570
+2026-03-02 03:09:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:09:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:09:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:09:20 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:09:20 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:09:21 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:09:21 Step: 15000 | Epoch: 1500 | Loss: 0.006551
+2026-03-02 03:09:43 Step: 15100 | Epoch: 1510 | Loss: 0.006571
+2026-03-02 03:09:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:09:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:09:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:09:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:09:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:09:55 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:10:06 Step: 15200 | Epoch: 1520 | Loss: 0.006586
+2026-03-02 03:10:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:10:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:10:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:10:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:10:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:10:29 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:10:30 Step: 15300 | Epoch: 1530 | Loss: 0.006577
+2026-03-02 03:10:51 Step: 15400 | Epoch: 1540 | Loss: 0.006590
+2026-03-02 03:11:02 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:11:02 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:11:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:11:03 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:11:03 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:11:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:11:15 Step: 15500 | Epoch: 1550 | Loss: 0.006575
+2026-03-02 03:11:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:11:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:11:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:11:37 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:11:37 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:11:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:11:38 Step: 15600 | Epoch: 1560 | Loss: 0.006549
+2026-03-02 03:12:00 Step: 15700 | Epoch: 1570 | Loss: 0.006495
+2026-03-02 03:12:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:12:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:12:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:12:11 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:12:11 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:12:12 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:12:23 Step: 15800 | Epoch: 1580 | Loss: 0.006492
+2026-03-02 03:12:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:12:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:12:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:12:45 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:12:45 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:12:46 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:12:47 Step: 15900 | Epoch: 1590 | Loss: 0.006581
+2026-03-02 03:13:08 Step: 16000 | Epoch: 1600 | Loss: 0.006485
+2026-03-02 03:13:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:13:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:13:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:13:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:13:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:13:20 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:13:32 Step: 16100 | Epoch: 1610 | Loss: 0.006572
+2026-03-02 03:13:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:13:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:13:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:13:54 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:13:54 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:13:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:13:55 Step: 16200 | Epoch: 1620 | Loss: 0.006523
+2026-03-02 03:14:17 Step: 16300 | Epoch: 1630 | Loss: 0.006528
+2026-03-02 03:14:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:14:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:14:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:14:28 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:14:28 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:14:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:14:40 Step: 16400 | Epoch: 1640 | Loss: 0.006538
+2026-03-02 03:15:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:15:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:15:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:15:02 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:15:02 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:15:03 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:15:04 Step: 16500 | Epoch: 1650 | Loss: 0.006506
+2026-03-02 03:15:25 Step: 16600 | Epoch: 1660 | Loss: 0.006519
+2026-03-02 03:15:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:15:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:15:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:15:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:15:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:15:37 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:15:48 Step: 16700 | Epoch: 1670 | Loss: 0.006536
+2026-03-02 03:16:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:16:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:16:10 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:16:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:16:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:16:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:16:12 Step: 16800 | Epoch: 1680 | Loss: 0.006541
+2026-03-02 03:16:33 Step: 16900 | Epoch: 1690 | Loss: 0.006545
+2026-03-02 03:16:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:16:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:16:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:16:45 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:16:45 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:16:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:16:57 Step: 17000 | Epoch: 1700 | Loss: 0.006447
+2026-03-02 03:17:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:17:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:17:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:17:19 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:17:19 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:17:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:17:20 Step: 17100 | Epoch: 1710 | Loss: 0.006524
+2026-03-02 03:17:42 Step: 17200 | Epoch: 1720 | Loss: 0.006489
+2026-03-02 03:17:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:17:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:17:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:17:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:17:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:17:54 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:18:05 Step: 17300 | Epoch: 1730 | Loss: 0.006530
+2026-03-02 03:18:26 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:18:26 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:18:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:18:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:18:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:18:28 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:18:29 Step: 17400 | Epoch: 1740 | Loss: 0.006495
+2026-03-02 03:18:50 Step: 17500 | Epoch: 1750 | Loss: 0.006522
+2026-03-02 03:19:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:19:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:19:01 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:19:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:19:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:19:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:19:14 Step: 17600 | Epoch: 1760 | Loss: 0.006521
+2026-03-02 03:19:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:19:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:19:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:19:36 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:19:36 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:19:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:19:37 Step: 17700 | Epoch: 1770 | Loss: 0.006499
+2026-03-02 03:19:59 Step: 17800 | Epoch: 1780 | Loss: 0.006474
+2026-03-02 03:20:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:20:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:20:10 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:20:10 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:20:10 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:20:11 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:20:22 Step: 17900 | Epoch: 1790 | Loss: 0.006602
+2026-03-02 03:20:43 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:20:43 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:20:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:20:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:20:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:20:45 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:20:46 Step: 18000 | Epoch: 1800 | Loss: 0.006463
+2026-03-02 03:21:07 Step: 18100 | Epoch: 1810 | Loss: 0.006466
+2026-03-02 03:21:17 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:21:17 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:21:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:21:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:21:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:21:19 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:21:30 Step: 18200 | Epoch: 1820 | Loss: 0.006480
+2026-03-02 03:21:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:21:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:21:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:21:53 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:21:53 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:21:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:21:54 Step: 18300 | Epoch: 1830 | Loss: 0.006466
+2026-03-02 03:22:15 Step: 18400 | Epoch: 1840 | Loss: 0.006500
+2026-03-02 03:22:26 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:22:26 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:22:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:22:27 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:22:27 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:22:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:22:39 Step: 18500 | Epoch: 1850 | Loss: 0.006471
+2026-03-02 03:23:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:23:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:23:01 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:23:01 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:23:01 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:23:02 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:23:02 Step: 18600 | Epoch: 1860 | Loss: 0.006430
+2026-03-02 03:23:24 Step: 18700 | Epoch: 1870 | Loss: 0.006489
+2026-03-02 03:23:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:23:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:23:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:23:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:23:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:23:36 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:23:47 Step: 18800 | Epoch: 1880 | Loss: 0.006471
+2026-03-02 03:24:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:24:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:24:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:24:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:24:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:24:10 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:24:11 Step: 18900 | Epoch: 1890 | Loss: 0.006465
+2026-03-02 03:24:32 Step: 19000 | Epoch: 1900 | Loss: 0.006438
+2026-03-02 03:24:43 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:24:43 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:24:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:24:44 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:24:44 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:24:44 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:24:56 Step: 19100 | Epoch: 1910 | Loss: 0.006417
+2026-03-02 03:25:17 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:25:17 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:25:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:25:18 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:25:18 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:25:18 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:25:19 Step: 19200 | Epoch: 1920 | Loss: 0.006421
+2026-03-02 03:25:41 Step: 19300 | Epoch: 1930 | Loss: 0.006421
+2026-03-02 03:25:51 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:25:51 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:25:52 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:25:52 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:25:52 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:25:53 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:26:04 Step: 19400 | Epoch: 1940 | Loss: 0.006460
+2026-03-02 03:26:25 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:26:25 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:26:26 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:26:26 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:26:26 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:26:27 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:26:28 Step: 19500 | Epoch: 1950 | Loss: 0.006435
+2026-03-02 03:26:49 Step: 19600 | Epoch: 1960 | Loss: 0.006415
+2026-03-02 03:27:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:27:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:27:00 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:27:00 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:27:00 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:27:01 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:27:13 Step: 19700 | Epoch: 1970 | Loss: 0.006430
+2026-03-02 03:27:34 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:27:34 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:27:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:27:35 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:27:35 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:27:35 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:27:36 Step: 19800 | Epoch: 1980 | Loss: 0.006478
+2026-03-02 03:27:58 Step: 19900 | Epoch: 1990 | Loss: 0.006500
+2026-03-02 03:28:08 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:28:08 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:28:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:28:09 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:28:09 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:28:09 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:28:21 Training complete. Generating final comparison...
+2026-03-02 03:28:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:28:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:28:21 Bake Complete | Final Texture Res: 2048x2048
+2026-03-02 03:28:21 Bake Start | Features: torch.Size([1694377, 3]) | Indices: torch.Size([1694377]) | Image: torch.Size([2048, 2048, 3])
+2026-03-02 03:28:21 AA Enabled: Scaled texture from 2048x2048 to 6144x6144
+2026-03-02 03:28:22 Bake Complete | Final Texture Res: 2048x2048
