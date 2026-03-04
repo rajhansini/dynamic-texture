@@ -33,7 +33,7 @@ class GuidanceConfig:
 @dataclass
 class TextureConfig:
     """ Parameters for the texture mapping and texture """
-    texture_map: bool = False
+    texture_map: str = ""  # MUST BE A STRING
     texture_resolution: int = 1024
     inference_texture_resolution: int = 1024
     mlp_batch_size: int = 400000

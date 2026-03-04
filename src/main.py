@@ -9,7 +9,7 @@ from training.trainer2 import Trainer
 def main(cfg: TrainConfig): 
     # If we just want to test an existing model
     if cfg.log.inference:
-        Trainer.inference(cfg, model_path=cfg.log.model_path, threshold=cfg.log.inference_threshold)
+        Trainer.inference(cfg, model_path=cfg.log.model_path)
     else:
         # 1. TRAIN
         trainer = Trainer(cfg)
@@ -22,8 +22,7 @@ def main(cfg: TrainConfig):
             print(f"Training complete. Running inference on: {model_just_trained}")
             Trainer.inference(
                 cfg, 
-                model_path=str(model_just_trained), 
-                threshold=cfg.log.inference_threshold
+                model_path=str(model_just_trained)
             )
         else:
             print("Training finished, but no model.pth found to run inference on.")

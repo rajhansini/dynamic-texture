@@ -16,7 +16,7 @@ def get_view_direction(elev, azim, overhead, front):
     # front = 0         [0, front)
     # side (left) = 1   [front, 180)
     # back = 2          [180, 180+front)
-    # side (right) = 3  [180+front, 360)
+    # side (right) = 3  [180+front, 360)f
     # top = 4                               [0, overhead]
     # bottom = 5                            [180-overhead, 180]
     res = torch.zeros(elev.shape[0], dtype=torch.long)
@@ -176,28 +176,66 @@ def bake_surface_features(
     features,
     texel_indices,
     texture_image,
-    anti_aliasing=False,
+    anti_aliasing=True,
     aa_scale=3,
-    pooling_operation=anti_alias_avgpool,
+    pooling_operation=None, # We'll handle the default inside
     relative_init=None,
 ):
+    from loguru import logger
+    import torch.nn.functional as F
+    
+    # 1. Standardize to Channels-First [C, H, W]
+    if texture_image.dim() == 3 and texture_image.shape[-1] == 3:
+        texture_image = texture_image.permute(2, 0, 1)
+
+    # 2. Scale UP (The Anti-Aliasing Canvas)
     if anti_aliasing:
         texture_image = F.interpolate(
-            texture_image.unsqueeze(0).unsqueeze(0),
+            texture_image.unsqueeze(0),
             scale_factor=aa_scale,
             mode="nearest",
-        ).squeeze(0).squeeze(0)
-    flat_texture = texture_image.flatten()
-    flat_texture[texel_indices] = features
+        ).squeeze(0)
+
+    # 3. Flatten for mapping
+    c, h, w = texture_image.shape
+    num_pixels = h * w
+    # Reshape to [Pixels, Channels] -> [N, 3]
+    flat_texture = texture_image.reshape(c, -1).permute(1, 0)
+    
+    # 4. Safety Clamp and Long conversion
+    texel_indices = torch.clamp(texel_indices.long(), 0, num_pixels - 1)
+
+    # 5. Paint predicted colors (THE FIX IS HERE)
+    try:
+        # We MUST add the comma and colon [indices, :] to handle the 3 color channels
+        flat_texture[texel_indices, :] = features.to(flat_texture.device).float()
+    except Exception as e:
+        logger.critical(f"Bake failed! Features {features.shape} vs Indices {texel_indices.shape}")
+        raise e
+
+    # 6. Base Texture Handling (If you are adding to an existing texture)
     if relative_init is not None:
-        flat_relative_init = relative_init.flatten()
-        flat_texture[texel_indices] += flat_relative_init[texel_indices]
-    texture = flat_texture.reshape(texture_image.shape[0], texture_image.shape[1])
+        if relative_init.dim() == 3 and relative_init.shape[-1] == 3:
+            relative_init = relative_init.permute(2, 0, 1)
+        if anti_aliasing:
+            relative_init = F.interpolate(relative_init.unsqueeze(0), scale_factor=aa_scale, mode="nearest").squeeze(0)
+        flat_relative_init = relative_init.reshape(c, -1).permute(1, 0)
+        # Fix indexing here too
+        flat_texture[texel_indices, :] += flat_relative_init[texel_indices, :]
+
+    # 7. Downsample back to original resolution
+    texture = flat_texture.permute(1, 0).reshape(c, h, w)
+    
     if anti_aliasing:
-        texture = texture.unsqueeze(0).unsqueeze(0)
-        texture = pooling_operation(texture)
-        texture = texture.squeeze(0).squeeze(0)
-    return texture
+        if pooling_operation is not None:
+            texture = pooling_operation(texture.unsqueeze(0)).squeeze(0)
+        else:
+            # THE CRITICAL ADDITION:
+            # Average the 3x3 blocks to turn the 6144px canvas back into 2048px
+            texture = F.avg_pool2d(texture.unsqueeze(0), kernel_size=aa_scale).squeeze(0)
+    
+    # Return as [H, W, 3] so it looks like a normal image
+    return texture.permute(1, 2, 0)
 
 def get_texels(n, device=torch.device("cpu")):
     # Create a grid of pixel coordinates

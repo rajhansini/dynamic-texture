@@ -13,7 +13,8 @@ from .render import Renderer
 from pathlib import Path
 from models.neural_highlighter import NeuralHighlighter
 from models.neural_style_field import NeuralStyleField
-from utils import inverse_map_batched
+from utils import inverse_map_batched, bake_surface_features
+
 
 class MeshModel(nn.Module):
     def __init__(
@@ -108,6 +109,23 @@ class MeshModel(nn.Module):
         )
         return nsf
 
+    def get_baked_texture(self):
+        # 1. Query the MLP
+        preds = self.forward(self.surface_points)
+        pred_rgbs = preds['pred_rgb']
+        
+        # 2. Extract the template canvas [H, W, 3] from our new high-res buffer
+        canvas = self.texture_img[0].permute(1, 2, 0).contiguous()
+
+        # 3. Bake onto the real canvas
+        baked_map = bake_surface_features(
+            pred_rgbs, 
+            self.texel_indices, 
+            canvas
+        )
+        
+        # 4. Return as [1, 3, H, W]
+        return baked_map.permute(2, 0, 1).unsqueeze(0)
     # map building between 3d surface points and 2d points on the texture map
     def init_texture_map(self):
         logger.info("Using xatlas texture map")
@@ -252,10 +270,16 @@ class MeshModel(nn.Module):
     #         rtn.append(self.render_texture(elev, azim, radius, self.masked_texture_img))
     #     rtn.append(self.render_texture(elev, azim, radius, self.masked_background_texture_img))
     #     return rtn
-    def render(self, elev, azim, radius, lights=None, test=False, dims=None, texture_lighting=False):
+    def render(self, elev, azim, radius, lights=None, texture=None, **kwargs):
         rtn = []
-        # We only care about the main texture now
-        rtn.append(self.render_texture(elev, azim, radius, self.texture_img, lighting=self.cfg.render.lighting, lights=lights))
+        # Now it can take the "live" baked texture from the Trainer
+        tex = texture if texture is not None else self.texture_img
+        
+        rtn.append(self.render_texture(
+            elev, azim, radius, tex, 
+            lighting=self.cfg.render.lighting, 
+            lights=lights
+        ))
         return rtn
 
     # instead of rendering with texture, render with colors dirwectly, so apply the color to each vertex directly
