@@ -43,10 +43,9 @@ class Trainer:
         target_dir = Path("/net/projects/ranalab/rajhansini/dynamic_texture/src/renders_of_mv_adaptor_results_gt/demo_test/demo_test_shaded")
         mesh_name = Path(self.cfg.mesh.path).stem
 
-        # UPDATED: Define 8 standard training angles instead of 4
+        # Canonical 6 views
         self.train_elevations = torch.tensor([0.0, 0.0, 0.0, 0.0, 89.9, -89.9], device=self.device)
         self.train_azimuths = torch.tensor([0.0, 90.0, 180.0, 270.0, 0.0, 0.0], device=self.device)
-
         # Check for v0 as the trigger for training
         first_view_path = target_dir / f"{mesh_name}_v0.png"
 
