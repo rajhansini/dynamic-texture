@@ -1,0 +1,49 @@
+2026-03-04 05:15:43 Using xatlas texture map
+2026-03-04 05:15:43 Running xatlas to unwrap UVs for mesh: v=(21933, 3) f=(7311, 3)
+2026-03-04 05:15:44 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-03-04 05:15:44 Computing map from texels to surface points... Caching for future runs.
+2026-03-04 05:23:32 Finished computing and caching inverse map
+2026-03-04 05:23:32 Initialized texture map
+2026-03-04 05:27:59 Using xatlas texture map
+2026-03-04 05:27:59 Loading xatlas texture map from cache
+2026-03-04 05:27:59 Loading inverse map from cache
+2026-03-04 05:27:59 Initialized texture map
+2026-03-04 05:29:41 Using xatlas texture map
+2026-03-04 05:29:41 Loading xatlas texture map from cache
+2026-03-04 05:29:41 Loading inverse map from cache
+2026-03-04 05:29:41 Initialized texture map
+2026-03-04 05:38:56 Using xatlas texture map
+2026-03-04 05:38:56 Loading xatlas texture map from cache
+2026-03-04 05:38:56 Loading inverse map from cache
+2026-03-04 05:38:56 Initialized texture map
+2026-03-04 05:40:17 Using xatlas texture map
+2026-03-04 05:40:17 Loading xatlas texture map from cache
+2026-03-04 05:40:17 Loading inverse map from cache
+2026-03-04 05:40:17 Initialized texture map
+2026-03-04 05:46:26 Using xatlas texture map
+2026-03-04 05:46:26 Loading xatlas texture map from cache
+2026-03-04 05:46:26 Loading inverse map from cache
+2026-03-04 05:46:27 Initialized texture map
+2026-03-04 05:52:32 Using xatlas texture map
+2026-03-04 05:52:32 Loading xatlas texture map from cache
+2026-03-04 05:52:32 Loading inverse map from cache
+2026-03-04 05:52:32 Initialized texture map
+2026-03-04 05:54:20 Using xatlas texture map
+2026-03-04 05:54:20 Loading xatlas texture map from cache
+2026-03-04 05:54:20 Loading inverse map from cache
+2026-03-04 05:54:20 Initialized texture map
+2026-03-04 05:58:54 Using xatlas texture map
+2026-03-04 05:58:54 Loading xatlas texture map from cache
+2026-03-04 05:58:54 Loading inverse map from cache
+2026-03-04 05:58:54 Initialized texture map
+2026-03-04 06:03:34 Using xatlas texture map
+2026-03-04 06:03:34 Loading xatlas texture map from cache
+2026-03-04 06:03:34 Loading inverse map from cache
+2026-03-04 06:03:34 Initialized texture map
+2026-03-04 06:09:54 Using xatlas texture map
+2026-03-04 06:09:54 Loading xatlas texture map from cache
+2026-03-04 06:09:54 Loading inverse map from cache
+2026-03-04 06:09:54 Initialized texture map
+2026-03-04 06:40:44 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/final_convergence_plot.png
+2026-03-04 06:40:46 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/sword_green_shaded_final_mesh.obj
+2026-03-04 06:40:46 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/model.pth
