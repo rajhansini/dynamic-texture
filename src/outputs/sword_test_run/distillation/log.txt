@@ -1,49 +1,84 @@
-2026-03-04 05:15:43 Using xatlas texture map
-2026-03-04 05:15:43 Running xatlas to unwrap UVs for mesh: v=(21933, 3) f=(7311, 3)
-2026-03-04 05:15:44 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
-2026-03-04 05:15:44 Computing map from texels to surface points... Caching for future runs.
-2026-03-04 05:23:32 Finished computing and caching inverse map
-2026-03-04 05:23:32 Initialized texture map
-2026-03-04 05:27:59 Using xatlas texture map
-2026-03-04 05:27:59 Loading xatlas texture map from cache
-2026-03-04 05:27:59 Loading inverse map from cache
-2026-03-04 05:27:59 Initialized texture map
-2026-03-04 05:29:41 Using xatlas texture map
-2026-03-04 05:29:41 Loading xatlas texture map from cache
-2026-03-04 05:29:41 Loading inverse map from cache
-2026-03-04 05:29:41 Initialized texture map
-2026-03-04 05:38:56 Using xatlas texture map
-2026-03-04 05:38:56 Loading xatlas texture map from cache
-2026-03-04 05:38:56 Loading inverse map from cache
-2026-03-04 05:38:56 Initialized texture map
-2026-03-04 05:40:17 Using xatlas texture map
-2026-03-04 05:40:17 Loading xatlas texture map from cache
-2026-03-04 05:40:17 Loading inverse map from cache
-2026-03-04 05:40:17 Initialized texture map
-2026-03-04 05:46:26 Using xatlas texture map
-2026-03-04 05:46:26 Loading xatlas texture map from cache
-2026-03-04 05:46:26 Loading inverse map from cache
-2026-03-04 05:46:27 Initialized texture map
-2026-03-04 05:52:32 Using xatlas texture map
-2026-03-04 05:52:32 Loading xatlas texture map from cache
-2026-03-04 05:52:32 Loading inverse map from cache
-2026-03-04 05:52:32 Initialized texture map
-2026-03-04 05:54:20 Using xatlas texture map
-2026-03-04 05:54:20 Loading xatlas texture map from cache
-2026-03-04 05:54:20 Loading inverse map from cache
-2026-03-04 05:54:20 Initialized texture map
-2026-03-04 05:58:54 Using xatlas texture map
-2026-03-04 05:58:54 Loading xatlas texture map from cache
-2026-03-04 05:58:54 Loading inverse map from cache
-2026-03-04 05:58:54 Initialized texture map
-2026-03-04 06:03:34 Using xatlas texture map
-2026-03-04 06:03:34 Loading xatlas texture map from cache
-2026-03-04 06:03:34 Loading inverse map from cache
-2026-03-04 06:03:34 Initialized texture map
-2026-03-04 06:09:54 Using xatlas texture map
-2026-03-04 06:09:54 Loading xatlas texture map from cache
-2026-03-04 06:09:54 Loading inverse map from cache
-2026-03-04 06:09:54 Initialized texture map
-2026-03-04 06:40:44 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/final_convergence_plot.png
-2026-03-04 06:40:46 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/sword_green_shaded_final_mesh.obj
-2026-03-04 06:40:46 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/model.pth
+2026-03-06 19:11:38 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-03-06 19:11:38 UV[0]: [2.3800000690243905e-06, 0.26154208183288574]
+2026-03-06 19:11:38 UV[1]: [7.390000064333435e-06, 0.10601890087127686]
+2026-03-06 19:11:38 UV[2]: [9.940000381902792e-06, 0.9532051682472229]
+2026-03-06 19:11:38 UV[3]: [1.22499995995895e-05, 0.09067380428314209]
+2026-03-06 19:11:38 UV[4]: [2.035000034084078e-05, 0.576444149017334]
+2026-03-06 19:11:38 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-03-06 19:11:38 UV_flipped[0]: [2.3800000690243905e-06, 0.7384579181671143]
+2026-03-06 19:11:38 UV_flipped[1]: [7.390000064333435e-06, 0.8939810991287231]
+2026-03-06 19:11:38 UV_flipped[2]: [9.940000381902792e-06, 0.0467948317527771]
+2026-03-06 19:11:38 UV_flipped[3]: [1.22499995995895e-05, 0.9093261957168579]
+2026-03-06 19:11:38 UV_flipped[4]: [2.035000034084078e-05, 0.423555850982666]
+2026-03-06 19:11:38 Using original UVs found in the OBJ file.
+2026-03-06 19:11:38 Loading inverse map from cache
+2026-03-06 19:11:38 Initialized texture map
+2026-03-06 19:11:38 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sword_test_run/conversiontoobj/mvadapter_material_sword_green.png
+2026-03-06 19:11:40 STOP! Checking if Ground Truth is broken...
+2026-03-06 19:11:41 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/renders/debug_ground_truth_views.png
+2026-03-06 19:35:58 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/final_convergence_plot.png
+2026-03-06 19:35:58 Generating final difference maps for 12 views...
+2026-03-06 19:35:59 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/final_diff_maps
+2026-03-06 19:36:01 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/sword_green_shaded_final_mesh.obj
+2026-03-06 19:36:01 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/model.pth
+2026-03-06 19:36:01 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-03-06 19:36:01 UV[0]: [2.3800000690243905e-06, 0.26154208183288574]
+2026-03-06 19:36:01 UV[1]: [7.390000064333435e-06, 0.10601890087127686]
+2026-03-06 19:36:01 UV[2]: [9.940000381902792e-06, 0.9532051682472229]
+2026-03-06 19:36:01 UV[3]: [1.22499995995895e-05, 0.09067380428314209]
+2026-03-06 19:36:01 UV[4]: [2.035000034084078e-05, 0.576444149017334]
+2026-03-06 19:36:01 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-03-06 19:36:01 UV_flipped[0]: [2.3800000690243905e-06, 0.7384579181671143]
+2026-03-06 19:36:01 UV_flipped[1]: [7.390000064333435e-06, 0.8939810991287231]
+2026-03-06 19:36:01 UV_flipped[2]: [9.940000381902792e-06, 0.0467948317527771]
+2026-03-06 19:36:01 UV_flipped[3]: [1.22499995995895e-05, 0.9093261957168579]
+2026-03-06 19:36:01 UV_flipped[4]: [2.035000034084078e-05, 0.423555850982666]
+2026-03-06 19:36:01 Using original UVs found in the OBJ file.
+2026-03-06 19:36:01 Loading inverse map from cache
+2026-03-06 19:36:01 Initialized texture map
+2026-03-06 19:36:01 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sword_test_run/conversiontoobj/mvadapter_material_sword_green.png
+2026-03-06 19:36:02 Generating texture from MLP using get_baked_texture...
+2026-03-06 19:36:05 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/meshes/sword_green_shaded_inference_mesh.obj
+2026-03-06 19:36:05 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation
+2026-03-06 19:53:19 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-03-06 19:53:19 UV[0]: [2.3800000690243905e-06, 0.26154208183288574]
+2026-03-06 19:53:19 UV[1]: [7.390000064333435e-06, 0.10601890087127686]
+2026-03-06 19:53:19 UV[2]: [9.940000381902792e-06, 0.9532051682472229]
+2026-03-06 19:53:19 UV[3]: [1.22499995995895e-05, 0.09067380428314209]
+2026-03-06 19:53:19 UV[4]: [2.035000034084078e-05, 0.576444149017334]
+2026-03-06 19:53:19 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-03-06 19:53:19 UV_flipped[0]: [2.3800000690243905e-06, 0.7384579181671143]
+2026-03-06 19:53:19 UV_flipped[1]: [7.390000064333435e-06, 0.8939810991287231]
+2026-03-06 19:53:19 UV_flipped[2]: [9.940000381902792e-06, 0.0467948317527771]
+2026-03-06 19:53:19 UV_flipped[3]: [1.22499995995895e-05, 0.9093261957168579]
+2026-03-06 19:53:19 UV_flipped[4]: [2.035000034084078e-05, 0.423555850982666]
+2026-03-06 19:53:19 Using original UVs found in the OBJ file.
+2026-03-06 19:53:19 Loading inverse map from cache
+2026-03-06 19:53:19 Initialized texture map
+2026-03-06 19:53:19 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sword_test_run/conversiontoobj/mvadapter_material_sword_green.png
+2026-03-06 19:53:21 STOP! Checking if Ground Truth is broken...
+2026-03-06 19:53:21 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/renders/debug_ground_truth_views.png
+2026-03-06 20:17:46 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/final_convergence_plot.png
+2026-03-06 20:17:46 Generating final difference maps for 12 views...
+2026-03-06 20:17:47 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/final_diff_maps
+2026-03-06 20:17:48 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/sword_green_shaded_final_mesh.obj
+2026-03-06 20:17:48 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/model.pth
+2026-03-06 20:17:49 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-03-06 20:17:49 UV[0]: [2.3800000690243905e-06, 0.26154208183288574]
+2026-03-06 20:17:49 UV[1]: [7.390000064333435e-06, 0.10601890087127686]
+2026-03-06 20:17:49 UV[2]: [9.940000381902792e-06, 0.9532051682472229]
+2026-03-06 20:17:49 UV[3]: [1.22499995995895e-05, 0.09067380428314209]
+2026-03-06 20:17:49 UV[4]: [2.035000034084078e-05, 0.576444149017334]
+2026-03-06 20:17:49 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-03-06 20:17:49 UV_flipped[0]: [2.3800000690243905e-06, 0.7384579181671143]
+2026-03-06 20:17:49 UV_flipped[1]: [7.390000064333435e-06, 0.8939810991287231]
+2026-03-06 20:17:49 UV_flipped[2]: [9.940000381902792e-06, 0.0467948317527771]
+2026-03-06 20:17:49 UV_flipped[3]: [1.22499995995895e-05, 0.9093261957168579]
+2026-03-06 20:17:49 UV_flipped[4]: [2.035000034084078e-05, 0.423555850982666]
+2026-03-06 20:17:49 Using original UVs found in the OBJ file.
+2026-03-06 20:17:49 Loading inverse map from cache
+2026-03-06 20:17:49 Initialized texture map
+2026-03-06 20:17:49 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sword_test_run/conversiontoobj/mvadapter_material_sword_green.png
+2026-03-06 20:17:49 Generating texture from MLP using get_baked_texture...
+2026-03-06 20:17:52 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation/meshes/sword_green_shaded_inference_mesh.obj
+2026-03-06 20:17:52 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sword_test_run/distillation

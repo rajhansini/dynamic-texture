@@ -54,6 +54,7 @@ class Trainer:
         # Convert to tensor, take only the first light setup [1, 9], and move to device
         all_lights = torch.Tensor(self.cfg.render.viz_lights).to(self.device)
         self.cfg.render.viz_lights = all_lights[0:1] # This forces the shape to [1, 9]
+        lights_tensor = torch.Tensor(self.cfg.render.viz_lights).to(self.device)
         with torch.no_grad():
             # Render our Ground Truth comparison images
             gt_renders = self.mesh_model.render_texture(
@@ -62,16 +63,29 @@ class Trainer:
                 radius=torch.ones_like(train_azims) * self.fixed_radius,
                 texture=self.gt_texture_map,
                 lighting=self.cfg.render.lighting,
-                lights=torch.Tensor(self.cfg.render.viz_lights).to(self.device)
+                lights=lights_tensor
             )
             
             for i in range(len(train_elevs)):
                 self.target_data.append({
-                    "img": gt_renders['image'][i],
-                    "elev": train_elevs[i],
-                    "azim": train_azims[i]
+                    "img": gt_renders['image'][i].detach().cpu(),
+                    "elev": train_elevs[i].detach().cpu(),
+                    "azim": train_azims[i].detach().cpu()
                 })
 
+
+            # --- DEBUG STEP: SAVE GT IMMEDIATELY ---
+        # --- DEBUG SNIPPET ---
+        from torchvision.utils import make_grid, save_image
+
+        logger.info("STOP! Checking if Ground Truth is broken...")
+        # Creates a grid of the 6 views: [Front, Right, Back, Left, Top, Bottom]
+        gt_grid = make_grid(gt_renders['image'], nrow=3, padding=2)
+        debug_file = self.exp_path / "renders" / "debug_ground_truth_views.png"
+        save_image(gt_grid, debug_file)
+        logger.info(f"Check this file: {debug_file}")
+        # ---------------------
+        # ---------------------------------------
         # 4. Adopted: Optimizer and Loss Tracking
         self.optim = self.init_optimizer()
         self.loss_history = [] # Replaces 'self.losses' to match our plotting logic
@@ -99,12 +113,12 @@ class Trainer:
         logger.add(lambda msg: tqdm.write(msg, end=""), colorize=True, format=log_format)
         logger.add(Path(self.exp_path) / 'log.txt', colorize=False, format=log_format)
 
-    def calculate_tv_loss(self):
-        """Standard Total Variation loss to ensure the texture isn't noisy."""
-        tex = self.mesh_model.texture_img
-        tv_h = torch.pow(tex[:, :, 1:, :] - tex[:, :, :-1, :], 2).mean()
-        tv_w = torch.pow(tex[:, :, :, 1:] - tex[:, :, :, :-1], 2).mean()
-        return tv_h + tv_w
+    # def calculate_tv_loss(self):
+    #     """Standard Total Variation loss to ensure the texture isn't noisy."""
+    #     tex = self.mesh_model.texture_img
+    #     tv_h = torch.pow(tex[:, :, 1:, :] - tex[:, :, :-1, :], 2).mean()
+    #     tv_w = torch.pow(tex[:, :, :, 1:] - tex[:, :, :, :-1], 2).mean()
+    #     return tv_h + tv_w
 
     def train(self):
         self.loss_history = []
@@ -117,22 +131,25 @@ class Trainer:
             pbar.update(1)
             self.optim.zero_grad()
             baked_tex = self.mesh_model.get_baked_texture()
+            self.mesh_model.texture_img = baked_tex.detach().clone()
             
             total_loss = 0
             for target in self.target_data:
                 outputs = self.mesh_model.render(
-                    elev=target["elev"].unsqueeze(0), 
-                    azim=target["azim"].unsqueeze(0), 
+                    elev=target["elev"].to(self.device).unsqueeze(0), 
+                    azim=target["azim"].to(self.device).unsqueeze(0), 
                     radius=self.fixed_radius,
                     lights=self.cfg.render.viz_lights,
-                    texture=baked_tex # <--- IMPORTANT: Pass the live tensor
+                    texture=baked_tex
                 )
+                if not outputs or 'image' not in outputs[0]:
+                    raise RuntimeError("Renderer failed: output is empty or missing 'image' key.")
                 pred_img = outputs[0]['image'].squeeze(0)
-                gt_img = target["img"]
+                gt_img = target["img"].to(self.device)
                 mask = (gt_img < 0.95).any(dim=0, keepdim=True)
                 total_loss += F.mse_loss(pred_img * mask, gt_img * mask)
             
-            avg_loss = (total_loss / len(self.target_data)) + (self.calculate_tv_loss() * 0.01)
+            avg_loss = (total_loss / len(self.target_data))
             avg_loss.backward()  
             self.optim.step()
 
@@ -165,6 +182,36 @@ class Trainer:
             plt.close()
         except Exception as e:
             logger.error(f"Could not generate final plot: {e}")
+
+
+        # --- FINAL DIFFERENCE MAPS ---
+        logger.info("Generating final difference maps for 12 views...")
+        final_diff_dir = self.exp_path / "final_diff_maps"
+        final_diff_dir.mkdir(exist_ok=True)
+        
+        # 1. Define View Setup
+        can_elev = torch.tensor([0.0, 0.0, 0.0, 0.0, 89.9, -89.9], device=self.device)
+        can_azim = torch.tensor([0.0, 90.0, 180.0, 270.0, 0.0, 0.0], device=self.device)
+        int_elev = torch.zeros(6, device=self.device)
+        int_azim = torch.tensor([45.0, 135.0, 225.0, 315.0, 60.0, 300.0], device=self.device)
+        all_elev = torch.cat([can_elev, int_elev])
+        all_azim = torch.cat([can_azim, int_azim])
+        all_rad = torch.ones_like(all_azim) * self.fixed_radius
+
+        # 2. Compute Maps
+        with torch.no_grad():
+            self.mesh_model.eval() # Freeze state for inference
+            pred_out = self.mesh_model.render(elev=all_elev, azim=all_azim, radius=all_rad, lights=self.cfg.render.viz_lights)
+            gt_out = self.mesh_model.render_texture(elev=all_elev, azim=all_azim, radius=all_rad, lights=self.cfg.render.viz_lights, texture=self.gt_texture_map)
+            
+            diff_maps = torch.abs(gt_out['image'] - pred_out[0]['image']).mean(dim=1, keepdim=True)
+            for i in range(diff_maps.shape[0]):
+                torchvision.utils.save_image(diff_maps[i], final_diff_dir / f"final_diff_view_{i}.png")
+            
+            self.mesh_model.train() # Reset to training state
+            
+        logger.info(f"Final difference maps saved to {final_diff_dir}")
+
 
         # Final Export
         self.mesh_model.export_mesh(self.exp_path, self.mesh_model.texture_img, f"{mesh_name}_final")
@@ -230,9 +277,12 @@ class Trainer:
 
                 # 5. VERTICAL STACK FOR COMPARISON
                 # Top half = Original GT | Bottom half = MLP Prediction
-                divider = torch.ones(3, 10, gt_grid.shape[2], device=device)
-                final_output = torch.cat([gt_grid, divider, pred_grid], dim=1)
-                file_name = f"renders/{name}_vs_gt.png"
+                interleaved = torch.stack([gt_images, pred_images], dim=1).view(-1, 3, gt_images.shape[2], gt_images.shape[3])
+                # Create a grid where each row is GT, Pred, GT, Pred...
+                # 12 pairs = 24 images total. We set nrow=4 (or 6 pairs per row)
+                final_output = torchvision.utils.make_grid(interleaved, nrow=4, padding=2)
+
+                file_name = f"renders/{name}_side_by_side.png"
             else:
                 final_output = pred_grid
                 file_name = f"renders/{name}.png"
@@ -247,6 +297,19 @@ class Trainer:
         logger.info(f"Loading model from {model_path}")
         self.mesh_model = load_model(self.mesh_model, model_path, strict=strict)
 
+    
+    @staticmethod
+    def calculate_difference_map(gt_img, pred_img):
+        """
+        Calculates a heat-map of errors.
+        Returns: [1, H, W] grayscale map where white = high error.
+        """
+        # Ensure they are on the same device and same shape
+        diff = torch.abs(gt_img - pred_img)
+        # Convert to grayscale: [3, H, W] -> [1, H, W]
+        diff_map = torch.mean(diff, dim=0, keepdim=True)
+        return diff_map
+    
     @staticmethod
     def inference(cfg, output_path=None, model_path=None):
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -285,16 +348,25 @@ class Trainer:
             # Update the model's internal buffer for export/rendering
             mesh_model.texture_img.copy_(baked_texture)
 
+
             # 4. Generate Renders
-            # Pass the newly baked texture explicitly to visualize_mesh
+            # Load the GT texture from the config path for comparison
+            gt_tex = None
+            if hasattr(cfg.texture, 'texture_map') and cfg.texture.texture_map:
+                gt_tex = torchvision.io.read_image(cfg.texture.texture_map).to(device).float() / 255.0
+                if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3] # Ensure RGB
+                # Interpolate to match render resolution
+                gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
+                                       size=(cfg.texture.texture_resolution, cfg.texture.texture_resolution))
+
+            # Pass the loaded gt_tex to visualize_mesh
             Trainer.visualize_mesh(
                 cfg, 
                 mesh_model, 
                 output_path, 
                 name="inference_result",
-                gt_texture_map=None # No GT needed for inference visualization
+                gt_texture_map=gt_tex # <--- Now passing the actual GT
             )
-
             # 5. Export Assets
             mesh_model.export_mesh(
                 output_path, 

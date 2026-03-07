@@ -1,0 +1,86 @@
+2026-03-06 19:13:25 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-03-06 19:13:25 UV[0]: [0.00019146999693475664, 0.014657139778137207]
+2026-03-06 19:13:25 UV[1]: [0.0010892499703913927, 0.26400041580200195]
+2026-03-06 19:13:25 UV[2]: [0.001093909959308803, 0.20501041412353516]
+2026-03-06 19:13:25 UV[3]: [0.001104300026781857, 0.747069239616394]
+2026-03-06 19:13:25 UV[4]: [0.0011101800482720137, 0.7902550101280212]
+2026-03-06 19:13:25 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-03-06 19:13:25 UV_flipped[0]: [0.00019146999693475664, 0.9853428602218628]
+2026-03-06 19:13:25 UV_flipped[1]: [0.0010892499703913927, 0.735999584197998]
+2026-03-06 19:13:25 UV_flipped[2]: [0.001093909959308803, 0.7949895858764648]
+2026-03-06 19:13:25 UV_flipped[3]: [0.001104300026781857, 0.25293076038360596]
+2026-03-06 19:13:25 UV_flipped[4]: [0.0011101800482720137, 0.20974498987197876]
+2026-03-06 19:13:25 Using original UVs found in the OBJ file.
+2026-03-06 19:13:25 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-03-06 19:13:25 Computing map from texels to surface points... Caching for future runs.
+2026-03-06 19:21:11 Finished computing and caching inverse map
+2026-03-06 19:21:11 Initialized texture map
+2026-03-06 19:21:11 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sanity_check/conversiontoobj/mvadapter_material_demo_test.png
+2026-03-06 19:21:12 STOP! Checking if Ground Truth is broken...
+2026-03-06 19:21:13 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/renders/debug_ground_truth_views.png
+2026-03-06 19:43:52 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/final_convergence_plot.png
+2026-03-06 19:43:52 Generating final difference maps for 12 views...
+2026-03-06 19:43:55 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/final_diff_maps
+2026-03-06 19:43:58 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/demo_test_shaded_final_mesh.obj
+2026-03-06 19:43:58 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/model.pth
+2026-03-06 19:43:59 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-03-06 19:43:59 UV[0]: [0.00019146999693475664, 0.014657139778137207]
+2026-03-06 19:43:59 UV[1]: [0.0010892499703913927, 0.26400041580200195]
+2026-03-06 19:43:59 UV[2]: [0.001093909959308803, 0.20501041412353516]
+2026-03-06 19:43:59 UV[3]: [0.001104300026781857, 0.747069239616394]
+2026-03-06 19:43:59 UV[4]: [0.0011101800482720137, 0.7902550101280212]
+2026-03-06 19:43:59 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-03-06 19:43:59 UV_flipped[0]: [0.00019146999693475664, 0.9853428602218628]
+2026-03-06 19:43:59 UV_flipped[1]: [0.0010892499703913927, 0.735999584197998]
+2026-03-06 19:43:59 UV_flipped[2]: [0.001093909959308803, 0.7949895858764648]
+2026-03-06 19:43:59 UV_flipped[3]: [0.001104300026781857, 0.25293076038360596]
+2026-03-06 19:43:59 UV_flipped[4]: [0.0011101800482720137, 0.20974498987197876]
+2026-03-06 19:43:59 Using original UVs found in the OBJ file.
+2026-03-06 19:43:59 Loading inverse map from cache
+2026-03-06 19:43:59 Initialized texture map
+2026-03-06 19:43:59 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sanity_check/conversiontoobj/mvadapter_material_demo_test.png
+2026-03-06 19:44:00 Generating texture from MLP using get_baked_texture...
+2026-03-06 19:44:03 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/meshes/demo_test_shaded_inference_mesh.obj
+2026-03-06 19:44:04 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation
+2026-03-06 19:53:20 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-03-06 19:53:20 UV[0]: [0.00019146999693475664, 0.014657139778137207]
+2026-03-06 19:53:20 UV[1]: [0.0010892499703913927, 0.26400041580200195]
+2026-03-06 19:53:20 UV[2]: [0.001093909959308803, 0.20501041412353516]
+2026-03-06 19:53:20 UV[3]: [0.001104300026781857, 0.747069239616394]
+2026-03-06 19:53:20 UV[4]: [0.0011101800482720137, 0.7902550101280212]
+2026-03-06 19:53:20 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-03-06 19:53:20 UV_flipped[0]: [0.00019146999693475664, 0.9853428602218628]
+2026-03-06 19:53:20 UV_flipped[1]: [0.0010892499703913927, 0.735999584197998]
+2026-03-06 19:53:20 UV_flipped[2]: [0.001093909959308803, 0.7949895858764648]
+2026-03-06 19:53:20 UV_flipped[3]: [0.001104300026781857, 0.25293076038360596]
+2026-03-06 19:53:20 UV_flipped[4]: [0.0011101800482720137, 0.20974498987197876]
+2026-03-06 19:53:20 Using original UVs found in the OBJ file.
+2026-03-06 19:53:20 Loading inverse map from cache
+2026-03-06 19:53:20 Initialized texture map
+2026-03-06 19:53:20 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sanity_check/conversiontoobj/mvadapter_material_demo_test.png
+2026-03-06 19:53:21 STOP! Checking if Ground Truth is broken...
+2026-03-06 19:53:22 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/renders/debug_ground_truth_views.png
+2026-03-06 20:15:54 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/final_convergence_plot.png
+2026-03-06 20:15:54 Generating final difference maps for 12 views...
+2026-03-06 20:15:57 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/final_diff_maps
+2026-03-06 20:15:59 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/demo_test_shaded_final_mesh.obj
+2026-03-06 20:15:59 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/model.pth
+2026-03-06 20:16:00 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-03-06 20:16:00 UV[0]: [0.00019146999693475664, 0.014657139778137207]
+2026-03-06 20:16:00 UV[1]: [0.0010892499703913927, 0.26400041580200195]
+2026-03-06 20:16:00 UV[2]: [0.001093909959308803, 0.20501041412353516]
+2026-03-06 20:16:00 UV[3]: [0.001104300026781857, 0.747069239616394]
+2026-03-06 20:16:00 UV[4]: [0.0011101800482720137, 0.7902550101280212]
+2026-03-06 20:16:00 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-03-06 20:16:00 UV_flipped[0]: [0.00019146999693475664, 0.9853428602218628]
+2026-03-06 20:16:00 UV_flipped[1]: [0.0010892499703913927, 0.735999584197998]
+2026-03-06 20:16:00 UV_flipped[2]: [0.001093909959308803, 0.7949895858764648]
+2026-03-06 20:16:00 UV_flipped[3]: [0.001104300026781857, 0.25293076038360596]
+2026-03-06 20:16:00 UV_flipped[4]: [0.0011101800482720137, 0.20974498987197876]
+2026-03-06 20:16:00 Using original UVs found in the OBJ file.
+2026-03-06 20:16:00 Loading inverse map from cache
+2026-03-06 20:16:00 Initialized texture map
+2026-03-06 20:16:00 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/sanity_check/conversiontoobj/mvadapter_material_demo_test.png
+2026-03-06 20:16:01 Generating texture from MLP using get_baked_texture...
+2026-03-06 20:16:05 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation/meshes/demo_test_shaded_inference_mesh.obj
+2026-03-06 20:16:05 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/src/outputs/sanity_check/distillation
