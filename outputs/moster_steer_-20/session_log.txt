@@ -1,0 +1,213 @@
+[36m2026-04-15 01:34:55[0m [1mUV STATS | V-Range: [0.0000, 1.0000][0m
+[36m2026-04-15 01:34:55[0m [1mDEBUG: Checking UV distribution (Sample 5 indices):[0m
+[36m2026-04-15 01:34:55[0m [1mUV[0]: [2.9070000891806558e-05, 0.429625928401947][0m
+[36m2026-04-15 01:34:55[0m [1mUV[1]: [3.217999983462505e-05, 0.4656978249549866][0m
+[36m2026-04-15 01:34:55[0m [1mUV[2]: [4.532000093604438e-05, 0.2495841383934021][0m
+[36m2026-04-15 01:34:55[0m [1mUV[3]: [4.586000068229623e-05, 0.4633663296699524][0m
+[36m2026-04-15 01:34:55[0m [1mUV[4]: [5.655000131810084e-05, 0.7689033150672913][0m
+[36m2026-04-15 01:34:55[0m [1mDEBUG: V-Flip performed. Sample 5 indices AFTER flip:[0m
+[36m2026-04-15 01:34:55[0m [1mUV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053][0m
+[36m2026-04-15 01:34:55[0m [1mUV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134][0m
+[36m2026-04-15 01:34:55[0m [1mUV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979][0m
+[36m2026-04-15 01:34:55[0m [1mUV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476][0m
+[36m2026-04-15 01:34:55[0m [1mUV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874][0m
+[36m2026-04-15 01:34:55[0m [1mUsing UVs already present in MeshModel (preserving flips).[0m
+[36m2026-04-15 01:34:55[0m [1mComputing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.[0m
+
+==============================
+GET_TEXELS DEBUG
+==============================
+Grid Size (N): 5120
+P Tensor Shape: torch.Size([26214400, 2])
+P Bounds: Min [0. 0.], Max [5119. 5119.]
+Index 0 (Start): [0. 0.]
+Index 1 (Step X): [1. 0.]  <-- If this is [1, 0], you are in XY space.
+Index 5120 (Step Y): [0. 1.]  <-- If this is [0, 1], Row 0 is finished.
+ORIENTATION STATUS: CORRECT (XY-Cartesian)
+==============================
+
+[36m2026-04-15 01:34:55[0m [1mComputing map from texels to surface points... Caching for future runs.[0m
+
+
+==============================
+GET_TEXELS DEBUG
+==============================
+Grid Size (N): 1024
+P Tensor Shape: torch.Size([1048576, 2])
+P Bounds: Min [0. 0.], Max [1023. 1023.]
+Index 0 (Start): [0. 0.]
+Index 1 (Step X): [1. 0.]  <-- If this is [1, 0], you are in XY space.
+Index 1024 (Step Y): [0. 1.]  <-- If this is [0, 1], Row 0 is finished.
+ORIENTATION STATUS: CORRECT (XY-Cartesian)
+==============================
+
+
+  0%|          | 0/99 [00:00<?, ?it/s]
+ 30%|███       | 30/99 [00:00<00:00, 297.43it/s]
+ 61%|██████    | 60/99 [00:00<00:00, 297.46it/s]
+ 91%|█████████ | 90/99 [00:00<00:00, 297.44it/s]
+100%|██████████| 99/99 [00:00<00:00, 298.21it/s]
+[36m2026-04-15 01:35:26[0m [1mFinished computing and caching inverse map[0m
+[36m2026-04-15 01:35:26[0m [1mInitialized texture map[0m
+ModuleList(
+  (0): FourierFeatureTransform()
+  (1): Linear(in_features=515, out_features=256, bias=True)
+  (2): ReLU()
+  (3): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (4): Linear(in_features=256, out_features=256, bias=True)
+  (5): ReLU()
+  (6): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (7): Linear(in_features=256, out_features=256, bias=True)
+  (8): ReLU()
+  (9): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (10): Linear(in_features=256, out_features=256, bias=True)
+  (11): ReLU()
+  (12): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (13): Linear(in_features=256, out_features=256, bias=True)
+  (14): ReLU()
+  (15): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (16): Linear(in_features=256, out_features=3, bias=True)
+)
+ModuleList(
+  (0): FourierFeatureTransform()
+  (1): Linear(in_features=515, out_features=256, bias=True)
+  (2): ReLU()
+  (3): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (4): Linear(in_features=256, out_features=256, bias=True)
+  (5): ReLU()
+  (6): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (7): Linear(in_features=256, out_features=256, bias=True)
+  (8): ReLU()
+  (9): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (10): Linear(in_features=256, out_features=256, bias=True)
+  (11): ReLU()
+  (12): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (13): Linear(in_features=256, out_features=256, bias=True)
+  (14): ReLU()
+  (15): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (16): Linear(in_features=256, out_features=3, bias=True)
+)
+ModuleList(
+  (0): FourierFeatureTransform()
+  (1): Linear(in_features=515, out_features=256, bias=True)
+  (2): ReLU()
+  (3): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (4): Linear(in_features=256, out_features=256, bias=True)
+  (5): ReLU()
+  (6): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (7): Linear(in_features=256, out_features=256, bias=True)
+  (8): ReLU()
+  (9): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (10): Linear(in_features=256, out_features=256, bias=True)
+  (11): ReLU()
+  (12): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (13): Linear(in_features=256, out_features=256, bias=True)
+  (14): ReLU()
+  (15): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (16): Linear(in_features=256, out_features=2, bias=True)
+  (17): Softmax(dim=1)
+)
+[36m2026-04-15 01:35:26[0m [1mLoading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png[0m
+[36m2026-04-15 01:35:27[0m [1mTEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])[0m
+[36m2026-04-15 01:35:27[0m [1mTop-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275][0m
+[36m2026-04-15 01:35:27[0m [1mBottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ][0m
+DEBUG: vt max value: 0.9999856352806091
+DEBUG: ft max index: 21932 | vt count: 21933
+DEBUG: face_attributes shape: torch.Size([1, 7311, 3, 2])
+[36m2026-04-15 01:35:27[0m [1mRENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000][0m
+[36m2026-04-15 01:35:27[0m [1mSTOP! Checking if Ground Truth is broken...[0m
+[36m2026-04-15 01:35:28[0m [1mCheck this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png[0m
+
+  
+ 
+[36m2026-04-15 01:40:17[0m [1mFinal plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png[0m
+[36m2026-04-15 01:40:17[0m [1mGenerating final difference maps for 12 views...[0m
+[36m2026-04-15 01:40:18[0m [1mFinal difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps[0m
+[36m2026-04-15 01:40:18[0m [1mwriting obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj[0m
+[36m2026-04-15 01:40:18[0m [1mModel saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth[0m
+Training complete. Running inference on: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+[36m2026-04-15 01:40:19[0m [1mUV STATS | V-Range: [0.0000, 1.0000][0m
+[36m2026-04-15 01:40:19[0m [1mDEBUG: Checking UV distribution (Sample 5 indices):[0m
+[36m2026-04-15 01:40:19[0m [1mUV[0]: [2.9070000891806558e-05, 0.429625928401947][0m
+[36m2026-04-15 01:40:19[0m [1mUV[1]: [3.217999983462505e-05, 0.4656978249549866][0m
+[36m2026-04-15 01:40:19[0m [1mUV[2]: [4.532000093604438e-05, 0.2495841383934021][0m
+[36m2026-04-15 01:40:19[0m [1mUV[3]: [4.586000068229623e-05, 0.4633663296699524][0m
+[36m2026-04-15 01:40:19[0m [1mUV[4]: [5.655000131810084e-05, 0.7689033150672913][0m
+[36m2026-04-15 01:40:19[0m [1mDEBUG: V-Flip performed. Sample 5 indices AFTER flip:[0m
+[36m2026-04-15 01:40:19[0m [1mUV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053][0m
+[36m2026-04-15 01:40:19[0m [1mUV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134][0m
+[36m2026-04-15 01:40:19[0m [1mUV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979][0m
+[36m2026-04-15 01:40:19[0m [1mUV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476][0m
+[36m2026-04-15 01:40:19[0m [1mUV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874][0m
+[36m2026-04-15 01:40:19[0m [1mUsing UVs already present in MeshModel (preserving flips).[0m
+[36m2026-04-15 01:40:19[0m [1mLoading inverse map from cache[0m
+[36m2026-04-15 01:40:19[0m [1mInitialized texture map[0m
+ModuleList(
+  (0): FourierFeatureTransform()
+  (1): Linear(in_features=515, out_features=256, bias=True)
+  (2): ReLU()
+  (3): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (4): Linear(in_features=256, out_features=256, bias=True)
+  (5): ReLU()
+  (6): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (7): Linear(in_features=256, out_features=256, bias=True)
+  (8): ReLU()
+  (9): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (10): Linear(in_features=256, out_features=256, bias=True)
+  (11): ReLU()
+  (12): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (13): Linear(in_features=256, out_features=256, bias=True)
+  (14): ReLU()
+  (15): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (16): Linear(in_features=256, out_features=3, bias=True)
+)
+ModuleList(
+  (0): FourierFeatureTransform()
+  (1): Linear(in_features=515, out_features=256, bias=True)
+  (2): ReLU()
+  (3): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (4): Linear(in_features=256, out_features=256, bias=True)
+  (5): ReLU()
+  (6): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (7): Linear(in_features=256, out_features=256, bias=True)
+  (8): ReLU()
+  (9): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (10): Linear(in_features=256, out_features=256, bias=True)
+  (11): ReLU()
+  (12): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (13): Linear(in_features=256, out_features=256, bias=True)
+  (14): ReLU()
+  (15): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (16): Linear(in_features=256, out_features=3, bias=True)
+)
+ModuleList(
+  (0): FourierFeatureTransform()
+  (1): Linear(in_features=515, out_features=256, bias=True)
+  (2): ReLU()
+  (3): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (4): Linear(in_features=256, out_features=256, bias=True)
+  (5): ReLU()
+  (6): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (7): Linear(in_features=256, out_features=256, bias=True)
+  (8): ReLU()
+  (9): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (10): Linear(in_features=256, out_features=256, bias=True)
+  (11): ReLU()
+  (12): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (13): Linear(in_features=256, out_features=256, bias=True)
+  (14): ReLU()
+  (15): LayerNorm((256,), eps=1e-05, elementwise_affine=True)
+  (16): Linear(in_features=256, out_features=2, bias=True)
+  (17): Softmax(dim=1)
+)
+[36m2026-04-15 01:40:19[0m [1mLoading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png[0m
+[36m2026-04-15 01:40:19[0m [1mTEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])[0m
+[36m2026-04-15 01:40:19[0m [1mTop-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275][0m
+[36m2026-04-15 01:40:19[0m [1mBottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ][0m
+DEBUG: vt max value: 0.9999856352806091
+DEBUG: ft max index: 21932 | vt count: 21933
+DEBUG: face_attributes shape: torch.Size([1, 7311, 3, 2])
+[36m2026-04-15 01:40:19[0m [1mRENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000][0m
+[36m2026-04-15 01:40:19[0m [1mGenerating texture from MLP using get_baked_texture...[0m
+[36m2026-04-15 01:40:22[0m [1mwriting obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj[0m
+[36m2026-04-15 01:40:22[0m [1mInference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20[0m

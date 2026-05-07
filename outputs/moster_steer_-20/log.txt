@@ -1,0 +1,933 @@
+2026-04-14 15:56:54 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 15:56:54 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 15:56:54 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 15:56:54 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 15:56:54 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 15:56:54 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 15:56:54 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 15:56:54 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 15:56:54 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 15:56:54 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 15:56:54 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 15:56:54 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 15:56:54 Using original UVs found in the OBJ file.
+2026-04-14 15:56:54 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-04-14 15:56:54 Computing map from texels to surface points... Caching for future runs.
+2026-04-14 15:58:50 Finished computing and caching inverse map
+2026-04-14 15:58:50 Initialized texture map
+2026-04-14 15:58:50 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 15:58:52 STOP! Checking if Ground Truth is broken...
+2026-04-14 15:58:52 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 16:08:01 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-14 16:08:01 Generating final difference maps for 12 views...
+2026-04-14 16:08:03 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-14 16:08:03 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-14 16:08:03 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-14 16:08:04 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 16:08:04 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 16:08:04 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 16:08:04 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 16:08:04 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 16:08:04 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 16:08:04 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 16:08:04 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 16:08:04 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 16:08:04 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 16:08:04 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 16:08:04 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 16:08:04 Using original UVs found in the OBJ file.
+2026-04-14 16:08:04 Loading inverse map from cache
+2026-04-14 16:08:04 Initialized texture map
+2026-04-14 16:08:04 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 16:08:05 Generating texture from MLP using get_baked_texture...
+2026-04-14 16:08:08 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-14 16:08:08 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-14 16:59:46 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 16:59:46 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 16:59:46 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 16:59:46 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 16:59:46 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 16:59:46 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 16:59:47 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 16:59:47 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 16:59:47 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 16:59:47 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 16:59:47 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 16:59:47 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 16:59:47 Using original UVs found in the OBJ file.
+2026-04-14 16:59:47 Loading inverse map from cache
+2026-04-14 16:59:47 Initialized texture map
+2026-04-14 16:59:47 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 16:59:48 STOP! Checking if Ground Truth is broken...
+2026-04-14 16:59:49 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 17:09:04 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-14 17:09:04 Generating final difference maps for 12 views...
+2026-04-14 17:09:05 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-14 17:09:06 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-14 17:09:06 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-14 17:09:07 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 17:09:07 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 17:09:07 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 17:09:07 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 17:09:07 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 17:09:07 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 17:09:07 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 17:09:07 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 17:09:07 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 17:09:07 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 17:09:07 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 17:09:07 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 17:09:07 Using original UVs found in the OBJ file.
+2026-04-14 17:09:07 Loading inverse map from cache
+2026-04-14 17:09:07 Initialized texture map
+2026-04-14 17:09:07 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 17:09:08 Generating texture from MLP using get_baked_texture...
+2026-04-14 17:09:11 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-14 17:09:11 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-14 17:35:52 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 17:35:52 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 17:35:52 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 17:35:52 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 17:35:52 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 17:35:52 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 17:35:52 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 17:35:52 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 17:35:52 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 17:35:52 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 17:35:52 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 17:35:52 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 17:35:52 Using original UVs found in the OBJ file.
+2026-04-14 17:35:52 Loading inverse map from cache
+2026-04-14 17:35:52 Initialized texture map
+2026-04-14 17:35:52 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 17:35:53 STOP! Checking if Ground Truth is broken...
+2026-04-14 17:35:54 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 17:44:30 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 17:44:30 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 17:44:30 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 17:44:30 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 17:44:30 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 17:44:30 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 17:44:30 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 17:44:30 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 17:44:30 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 17:44:30 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 17:44:30 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 17:44:30 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 17:44:30 Using original UVs found in the OBJ file.
+2026-04-14 17:44:30 Loading inverse map from cache
+2026-04-14 17:44:30 Initialized texture map
+2026-04-14 17:44:30 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 17:44:31 STOP! Checking if Ground Truth is broken...
+2026-04-14 17:44:32 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 17:53:46 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-14 17:53:46 Generating final difference maps for 12 views...
+2026-04-14 17:53:47 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-14 17:53:48 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-14 17:53:48 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-14 17:53:49 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 17:53:49 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 17:53:49 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 17:53:49 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 17:53:49 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 17:53:49 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 17:53:49 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 17:53:49 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 17:53:49 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 17:53:49 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 17:53:49 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 17:53:49 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 17:53:49 Using original UVs found in the OBJ file.
+2026-04-14 17:53:49 Loading inverse map from cache
+2026-04-14 17:53:49 Initialized texture map
+2026-04-14 17:53:49 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 17:53:49 Generating texture from MLP using get_baked_texture...
+2026-04-14 17:53:53 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-14 17:53:53 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-14 18:12:39 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 18:12:39 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 18:12:39 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 18:12:39 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 18:12:39 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 18:12:39 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 18:12:39 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 18:12:39 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 18:12:39 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 18:12:39 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 18:12:39 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 18:12:39 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 18:12:39 Using original UVs found in the OBJ file.
+2026-04-14 18:12:39 Loading inverse map from cache
+2026-04-14 18:12:39 Initialized texture map
+2026-04-14 18:12:39 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 18:12:40 STOP! Checking if Ground Truth is broken...
+2026-04-14 18:12:41 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 18:21:55 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-14 18:21:55 Generating final difference maps for 12 views...
+2026-04-14 18:21:56 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-14 18:21:56 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-14 18:21:57 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-14 18:21:57 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 18:21:57 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 18:21:57 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 18:21:57 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 18:21:57 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 18:21:57 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 18:21:57 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 18:21:57 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 18:21:57 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 18:21:57 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 18:21:57 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 18:21:57 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 18:21:57 Using original UVs found in the OBJ file.
+2026-04-14 18:21:57 Loading inverse map from cache
+2026-04-14 18:21:57 Initialized texture map
+2026-04-14 18:21:57 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 18:21:58 Generating texture from MLP using get_baked_texture...
+2026-04-14 18:22:01 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-14 18:22:01 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-14 20:44:05 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 20:44:05 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 20:44:05 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 20:44:05 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 20:44:05 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 20:44:05 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 20:44:05 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 20:44:05 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 20:44:05 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 20:44:05 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 20:44:05 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 20:44:05 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 20:44:05 Using original UVs found in the OBJ file.
+2026-04-14 20:44:05 Loading inverse map from cache
+2026-04-14 20:44:05 Initialized texture map
+2026-04-14 20:44:05 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 20:44:07 STOP! Checking if Ground Truth is broken...
+2026-04-14 20:44:07 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 21:32:33 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 21:32:33 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 21:32:33 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 21:32:33 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 21:32:33 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 21:32:33 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 21:32:33 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 21:32:33 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 21:32:33 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 21:32:33 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 21:32:33 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 21:32:33 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 21:32:34 Using original UVs found in the OBJ file.
+2026-04-14 21:32:34 Loading inverse map from cache
+2026-04-14 21:32:34 Initialized texture map
+2026-04-14 21:32:34 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 21:50:27 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 21:50:27 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 21:50:27 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 21:50:27 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 21:50:27 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 21:50:27 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 21:50:27 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 21:50:27 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 21:50:27 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 21:50:27 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 21:50:27 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 21:50:27 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 21:50:27 Using original UVs found in the OBJ file.
+2026-04-14 21:50:27 Loading inverse map from cache
+2026-04-14 21:50:27 Initialized texture map
+2026-04-14 21:50:27 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 21:50:28 STOP! Checking if Ground Truth is broken...
+2026-04-14 21:50:29 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 21:59:37 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-14 21:59:37 Generating final difference maps for 12 views...
+2026-04-14 21:59:38 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-14 21:59:38 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-14 21:59:38 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-14 21:59:39 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 21:59:39 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 21:59:39 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 21:59:39 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 21:59:39 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 21:59:39 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 21:59:39 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 21:59:39 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 21:59:39 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 21:59:39 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 21:59:39 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 21:59:39 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 21:59:39 Using original UVs found in the OBJ file.
+2026-04-14 21:59:39 Loading inverse map from cache
+2026-04-14 21:59:39 Initialized texture map
+2026-04-14 21:59:39 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 21:59:40 Generating texture from MLP using get_baked_texture...
+2026-04-14 21:59:43 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-14 21:59:43 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-14 23:30:23 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-14 23:30:23 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 23:30:23 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 23:30:23 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 23:30:23 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 23:30:23 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 23:30:23 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 23:30:23 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 23:30:23 UV_flipped[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 23:30:23 UV_flipped[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 23:30:23 UV_flipped[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 23:30:23 UV_flipped[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 23:30:23 UV_flipped[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 23:30:23 Using original UVs found in the OBJ file.
+2026-04-14 23:30:23 Loading inverse map from cache
+2026-04-14 23:30:23 Initialized texture map
+2026-04-14 23:30:23 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 23:30:23 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-14 23:30:23 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-14 23:30:23 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-14 23:30:23 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-14 23:30:24 STOP! Checking if Ground Truth is broken...
+2026-04-14 23:30:25 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 23:30:25 DEBUG: Baked Tensor - Row 0 Mean: 0.3725 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:27 DEBUG: Baked Tensor - Row 0 Mean: 0.3975 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:28 DEBUG: Baked Tensor - Row 0 Mean: 0.4103 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:28 DEBUG: Baked Tensor - Row 0 Mean: 0.4154 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:28 DEBUG: Baked Tensor - Row 0 Mean: 0.4156 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:28 DEBUG: Baked Tensor - Row 0 Mean: 0.4126 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:29 DEBUG: Baked Tensor - Row 0 Mean: 0.4073 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:29 DEBUG: Baked Tensor - Row 0 Mean: 0.4006 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:29 DEBUG: Baked Tensor - Row 0 Mean: 0.3931 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:29 DEBUG: Baked Tensor - Row 0 Mean: 0.3852 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:30 DEBUG: Baked Tensor - Row 0 Mean: 0.3773 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:30 DEBUG: Baked Tensor - Row 0 Mean: 0.3698 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:30 DEBUG: Baked Tensor - Row 0 Mean: 0.3628 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:30 DEBUG: Baked Tensor - Row 0 Mean: 0.3566 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:31 DEBUG: Baked Tensor - Row 0 Mean: 0.3514 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:31 DEBUG: Baked Tensor - Row 0 Mean: 0.3473 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:31 DEBUG: Baked Tensor - Row 0 Mean: 0.3442 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:31 DEBUG: Baked Tensor - Row 0 Mean: 0.3422 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:32 DEBUG: Baked Tensor - Row 0 Mean: 0.3412 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:32 DEBUG: Baked Tensor - Row 0 Mean: 0.3411 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:32 DEBUG: Baked Tensor - Row 0 Mean: 0.3419 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:33 DEBUG: Baked Tensor - Row 0 Mean: 0.3434 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:33 DEBUG: Baked Tensor - Row 0 Mean: 0.3454 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:33 DEBUG: Baked Tensor - Row 0 Mean: 0.3479 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:33 DEBUG: Baked Tensor - Row 0 Mean: 0.3507 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:34 DEBUG: Baked Tensor - Row 0 Mean: 0.3536 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:34 DEBUG: Baked Tensor - Row 0 Mean: 0.3566 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:34 DEBUG: Baked Tensor - Row 0 Mean: 0.3595 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:34 DEBUG: Baked Tensor - Row 0 Mean: 0.3622 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:35 DEBUG: Baked Tensor - Row 0 Mean: 0.3647 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:35 DEBUG: Baked Tensor - Row 0 Mean: 0.3667 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:35 DEBUG: Baked Tensor - Row 0 Mean: 0.3683 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:35 DEBUG: Baked Tensor - Row 0 Mean: 0.3695 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:36 DEBUG: Baked Tensor - Row 0 Mean: 0.3702 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:36 DEBUG: Baked Tensor - Row 0 Mean: 0.3705 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:36 DEBUG: Baked Tensor - Row 0 Mean: 0.3703 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:36 DEBUG: Baked Tensor - Row 0 Mean: 0.3697 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:37 DEBUG: Baked Tensor - Row 0 Mean: 0.3687 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:37 DEBUG: Baked Tensor - Row 0 Mean: 0.3675 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:37 DEBUG: Baked Tensor - Row 0 Mean: 0.3660 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:37 DEBUG: Baked Tensor - Row 0 Mean: 0.3644 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:38 DEBUG: Baked Tensor - Row 0 Mean: 0.3627 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:38 DEBUG: Baked Tensor - Row 0 Mean: 0.3610 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:38 DEBUG: Baked Tensor - Row 0 Mean: 0.3594 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:38 DEBUG: Baked Tensor - Row 0 Mean: 0.3579 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:39 DEBUG: Baked Tensor - Row 0 Mean: 0.3567 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:39 DEBUG: Baked Tensor - Row 0 Mean: 0.3557 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:39 DEBUG: Baked Tensor - Row 0 Mean: 0.3550 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:39 DEBUG: Baked Tensor - Row 0 Mean: 0.3547 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:40 DEBUG: Baked Tensor - Row 0 Mean: 0.3547 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:40 DEBUG: Baked Tensor - Row 0 Mean: 0.3550 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:40 DEBUG: Baked Tensor - Row 0 Mean: 0.3556 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:40 DEBUG: Baked Tensor - Row 0 Mean: 0.3564 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:41 DEBUG: Baked Tensor - Row 0 Mean: 0.3574 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:41 DEBUG: Baked Tensor - Row 0 Mean: 0.3585 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:41 DEBUG: Baked Tensor - Row 0 Mean: 0.3597 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:41 DEBUG: Baked Tensor - Row 0 Mean: 0.3607 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:42 DEBUG: Baked Tensor - Row 0 Mean: 0.3617 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:42 DEBUG: Baked Tensor - Row 0 Mean: 0.3625 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:42 DEBUG: Baked Tensor - Row 0 Mean: 0.3630 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:42 DEBUG: Baked Tensor - Row 0 Mean: 0.3632 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:43 DEBUG: Baked Tensor - Row 0 Mean: 0.3632 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:43 DEBUG: Baked Tensor - Row 0 Mean: 0.3628 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:43 DEBUG: Baked Tensor - Row 0 Mean: 0.3622 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:43 DEBUG: Baked Tensor - Row 0 Mean: 0.3614 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:44 DEBUG: Baked Tensor - Row 0 Mean: 0.3604 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:44 DEBUG: Baked Tensor - Row 0 Mean: 0.3593 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:44 DEBUG: Baked Tensor - Row 0 Mean: 0.3582 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:44 DEBUG: Baked Tensor - Row 0 Mean: 0.3571 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:45 DEBUG: Baked Tensor - Row 0 Mean: 0.3562 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:45 DEBUG: Baked Tensor - Row 0 Mean: 0.3556 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:45 DEBUG: Baked Tensor - Row 0 Mean: 0.3551 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:46 DEBUG: Baked Tensor - Row 0 Mean: 0.3549 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:46 DEBUG: Baked Tensor - Row 0 Mean: 0.3550 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:46 DEBUG: Baked Tensor - Row 0 Mean: 0.3554 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:46 DEBUG: Baked Tensor - Row 0 Mean: 0.3559 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:47 DEBUG: Baked Tensor - Row 0 Mean: 0.3565 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:47 DEBUG: Baked Tensor - Row 0 Mean: 0.3572 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:47 DEBUG: Baked Tensor - Row 0 Mean: 0.3579 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:47 DEBUG: Baked Tensor - Row 0 Mean: 0.3584 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:48 DEBUG: Baked Tensor - Row 0 Mean: 0.3588 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:48 DEBUG: Baked Tensor - Row 0 Mean: 0.3589 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:48 DEBUG: Baked Tensor - Row 0 Mean: 0.3588 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:48 DEBUG: Baked Tensor - Row 0 Mean: 0.3585 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:49 DEBUG: Baked Tensor - Row 0 Mean: 0.3579 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:49 DEBUG: Baked Tensor - Row 0 Mean: 0.3572 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:49 DEBUG: Baked Tensor - Row 0 Mean: 0.3564 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:49 DEBUG: Baked Tensor - Row 0 Mean: 0.3557 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:50 DEBUG: Baked Tensor - Row 0 Mean: 0.3551 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:50 DEBUG: Baked Tensor - Row 0 Mean: 0.3546 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:50 DEBUG: Baked Tensor - Row 0 Mean: 0.3544 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:50 DEBUG: Baked Tensor - Row 0 Mean: 0.3544 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:51 DEBUG: Baked Tensor - Row 0 Mean: 0.3547 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:51 DEBUG: Baked Tensor - Row 0 Mean: 0.3552 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:51 DEBUG: Baked Tensor - Row 0 Mean: 0.3558 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:51 DEBUG: Baked Tensor - Row 0 Mean: 0.3565 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:52 DEBUG: Baked Tensor - Row 0 Mean: 0.3572 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:52 DEBUG: Baked Tensor - Row 0 Mean: 0.3577 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:52 DEBUG: Baked Tensor - Row 0 Mean: 0.3580 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:52 DEBUG: Baked Tensor - Row 0 Mean: 0.3581 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:53 DEBUG: Baked Tensor - Row 0 Mean: 0.3580 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:53 DEBUG: Baked Tensor - Row 0 Mean: 0.3575 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:53 DEBUG: Baked Tensor - Row 0 Mean: 0.3570 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:53 DEBUG: Baked Tensor - Row 0 Mean: 0.3563 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:54 DEBUG: Baked Tensor - Row 0 Mean: 0.3557 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:54 DEBUG: Baked Tensor - Row 0 Mean: 0.3552 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:54 DEBUG: Baked Tensor - Row 0 Mean: 0.3550 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:54 DEBUG: Baked Tensor - Row 0 Mean: 0.3549 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:55 DEBUG: Baked Tensor - Row 0 Mean: 0.3552 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:55 DEBUG: Baked Tensor - Row 0 Mean: 0.3557 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:55 DEBUG: Baked Tensor - Row 0 Mean: 0.3564 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:55 DEBUG: Baked Tensor - Row 0 Mean: 0.3571 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:56 DEBUG: Baked Tensor - Row 0 Mean: 0.3578 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:56 DEBUG: Baked Tensor - Row 0 Mean: 0.3583 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:56 DEBUG: Baked Tensor - Row 0 Mean: 0.3586 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:57 DEBUG: Baked Tensor - Row 0 Mean: 0.3586 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:57 DEBUG: Baked Tensor - Row 0 Mean: 0.3583 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:57 DEBUG: Baked Tensor - Row 0 Mean: 0.3578 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:57 DEBUG: Baked Tensor - Row 0 Mean: 0.3572 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:58 DEBUG: Baked Tensor - Row 0 Mean: 0.3566 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:58 DEBUG: Baked Tensor - Row 0 Mean: 0.3561 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:58 DEBUG: Baked Tensor - Row 0 Mean: 0.3559 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:58 DEBUG: Baked Tensor - Row 0 Mean: 0.3560 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:59 DEBUG: Baked Tensor - Row 0 Mean: 0.3563 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:59 DEBUG: Baked Tensor - Row 0 Mean: 0.3569 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:59 DEBUG: Baked Tensor - Row 0 Mean: 0.3577 | Row H-1 Mean: 0.3568
+2026-04-14 23:30:59 DEBUG: Baked Tensor - Row 0 Mean: 0.3584 | Row H-1 Mean: 0.3568
+2026-04-14 23:31:00 DEBUG: Baked Tensor - Row 0 Mean: 0.3590 | Row H-1 Mean: 0.3568
+2026-04-14 23:31:00 DEBUG: Baked Tensor - Row 0 Mean: 0.3594 | Row H-1 Mean: 0.3568
+2026-04-14 23:35:34 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-14 23:35:34 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 23:35:34 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 23:35:34 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 23:35:34 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 23:35:34 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 23:35:34 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 23:35:34 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 23:35:34 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 23:35:34 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 23:35:34 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 23:35:34 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 23:35:34 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 23:35:34 Using original UVs found in the OBJ file.
+2026-04-14 23:35:34 Loading inverse map from cache
+2026-04-14 23:35:34 Initialized texture map
+2026-04-14 23:35:34 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 23:35:34 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-14 23:35:34 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-14 23:35:34 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-14 23:35:34 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-14 23:35:35 STOP! Checking if Ground Truth is broken...
+2026-04-14 23:35:36 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 23:38:28 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-14 23:38:28 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 23:38:28 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 23:38:28 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 23:38:28 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 23:38:28 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 23:38:28 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 23:38:28 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 23:38:28 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 23:38:28 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 23:38:28 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 23:38:28 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 23:38:28 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 23:38:28 Using original UVs found in the OBJ file.
+2026-04-14 23:38:28 Loading inverse map from cache
+2026-04-14 23:38:28 Initialized texture map
+2026-04-14 23:38:28 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 23:38:28 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-14 23:38:28 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-14 23:38:28 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-14 23:38:28 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-14 23:38:29 STOP! Checking if Ground Truth is broken...
+2026-04-14 23:38:30 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-14 23:47:38 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-14 23:47:38 Generating final difference maps for 12 views...
+2026-04-14 23:47:39 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-14 23:47:39 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-14 23:47:40 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-14 23:47:40 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-14 23:47:40 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-14 23:47:40 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-14 23:47:40 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-14 23:47:40 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-14 23:47:40 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-14 23:47:40 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-14 23:47:40 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-14 23:47:40 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-14 23:47:40 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-14 23:47:40 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-14 23:47:40 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-14 23:47:40 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-14 23:47:40 Using original UVs found in the OBJ file.
+2026-04-14 23:47:40 Loading inverse map from cache
+2026-04-14 23:47:40 Initialized texture map
+2026-04-14 23:47:40 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-14 23:47:41 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-14 23:47:41 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-14 23:47:41 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-14 23:47:41 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-14 23:47:41 Generating texture from MLP using get_baked_texture...
+2026-04-14 23:47:44 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-14 23:47:45 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-15 00:43:03 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-15 00:43:03 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-15 00:43:03 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-15 00:43:03 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-15 00:43:03 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-15 00:43:03 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-15 00:43:03 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-15 00:43:03 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-15 00:43:03 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-15 00:43:03 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-15 00:43:03 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-15 00:43:03 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-15 00:43:03 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-15 00:43:03 Using original UVs found in the OBJ file.
+2026-04-15 00:43:03 Loading inverse map from cache
+2026-04-15 00:43:03 Initialized texture map
+2026-04-15 00:43:03 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-15 00:43:04 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-15 00:43:04 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-15 00:43:04 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-15 00:43:04 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-15 00:43:05 STOP! Checking if Ground Truth is broken...
+2026-04-15 00:43:05 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-15 00:56:44 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-15 00:56:44 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-15 00:56:44 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-15 00:56:44 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-15 00:56:44 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-15 00:56:44 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-15 00:56:44 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-15 00:56:44 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-15 00:56:44 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-15 00:56:44 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-15 00:56:44 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-15 00:56:44 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-15 00:56:44 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-15 00:56:44 Using UVs already present in MeshModel (preserving flips).
+2026-04-15 00:56:44 Loading inverse map from cache
+2026-04-15 00:56:44 Initialized texture map
+2026-04-15 00:56:44 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-15 00:56:45 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-15 00:56:45 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-15 00:56:45 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-15 00:56:45 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-15 00:56:46 STOP! Checking if Ground Truth is broken...
+2026-04-15 00:56:46 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-15 01:01:36 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-15 01:01:36 Generating final difference maps for 12 views...
+2026-04-15 01:01:36 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-15 01:01:37 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-15 01:01:37 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-15 01:01:37 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-15 01:01:37 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-15 01:01:37 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-15 01:01:37 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-15 01:01:37 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-15 01:01:37 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-15 01:01:37 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-15 01:01:37 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-15 01:01:37 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-15 01:01:37 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-15 01:01:37 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-15 01:01:37 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-15 01:01:37 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-15 01:01:37 Using UVs already present in MeshModel (preserving flips).
+2026-04-15 01:01:37 Loading inverse map from cache
+2026-04-15 01:01:37 Initialized texture map
+2026-04-15 01:01:37 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-15 01:01:38 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-15 01:01:38 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-15 01:01:38 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-15 01:01:38 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-15 01:01:38 Generating texture from MLP using get_baked_texture...
+2026-04-15 01:01:40 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-15 01:01:40 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-15 01:12:30 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-15 01:12:30 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-15 01:12:30 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-15 01:12:30 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-15 01:12:30 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-15 01:12:30 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-15 01:12:30 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-15 01:12:30 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-15 01:12:30 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-15 01:12:30 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-15 01:12:30 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-15 01:12:30 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-15 01:12:30 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-15 01:12:30 Using UVs already present in MeshModel (preserving flips).
+2026-04-15 01:12:30 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-04-15 01:18:37 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-15 01:18:37 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-15 01:18:37 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-15 01:18:37 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-15 01:18:37 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-15 01:18:37 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-15 01:18:37 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-15 01:18:37 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-15 01:18:37 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-15 01:18:37 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-15 01:18:37 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-15 01:18:37 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-15 01:18:37 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-15 01:18:37 Using UVs already present in MeshModel (preserving flips).
+2026-04-15 01:18:37 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-04-15 01:18:37 Computing map from texels to surface points... Caching for future runs.
+2026-04-15 01:19:09 Finished computing and caching inverse map
+2026-04-15 01:19:09 Initialized texture map
+2026-04-15 01:19:09 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-15 01:19:10 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-15 01:19:10 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-15 01:19:10 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-15 01:19:10 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-15 01:19:10 STOP! Checking if Ground Truth is broken...
+2026-04-15 01:19:10 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-15 01:23:59 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-15 01:23:59 Generating final difference maps for 12 views...
+2026-04-15 01:24:00 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-15 01:24:00 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-15 01:24:01 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-15 01:24:01 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-15 01:24:01 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-15 01:24:01 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-15 01:24:01 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-15 01:24:01 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-15 01:24:01 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-15 01:24:01 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-15 01:24:01 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-15 01:24:01 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-15 01:24:01 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-15 01:24:01 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-15 01:24:01 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-15 01:24:01 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-15 01:24:01 Using UVs already present in MeshModel (preserving flips).
+2026-04-15 01:24:01 Loading inverse map from cache
+2026-04-15 01:24:01 Initialized texture map
+2026-04-15 01:24:01 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-15 01:24:02 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-15 01:24:02 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-15 01:24:02 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-15 01:24:02 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-15 01:24:02 Generating texture from MLP using get_baked_texture...
+2026-04-15 01:24:04 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-15 01:24:04 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-15 01:34:55 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-15 01:34:55 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-15 01:34:55 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-15 01:34:55 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-15 01:34:55 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-15 01:34:55 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-15 01:34:55 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-15 01:34:55 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-15 01:34:55 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-15 01:34:55 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-15 01:34:55 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-15 01:34:55 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-15 01:34:55 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-15 01:34:55 Using UVs already present in MeshModel (preserving flips).
+2026-04-15 01:34:55 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-04-15 01:34:55 Computing map from texels to surface points... Caching for future runs.
+2026-04-15 01:35:26 Finished computing and caching inverse map
+2026-04-15 01:35:26 Initialized texture map
+2026-04-15 01:35:26 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-15 01:35:27 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-15 01:35:27 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-15 01:35:27 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-15 01:35:27 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-15 01:35:27 STOP! Checking if Ground Truth is broken...
+2026-04-15 01:35:28 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-15 01:40:17 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-15 01:40:17 Generating final difference maps for 12 views...
+2026-04-15 01:40:18 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-15 01:40:18 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-15 01:40:18 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-15 01:40:19 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-15 01:40:19 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-15 01:40:19 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-15 01:40:19 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-15 01:40:19 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-15 01:40:19 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-15 01:40:19 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-15 01:40:19 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-15 01:40:19 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-15 01:40:19 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-15 01:40:19 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-15 01:40:19 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-15 01:40:19 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-15 01:40:19 Using UVs already present in MeshModel (preserving flips).
+2026-04-15 01:40:19 Loading inverse map from cache
+2026-04-15 01:40:19 Initialized texture map
+2026-04-15 01:40:19 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-15 01:40:19 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-15 01:40:19 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-15 01:40:19 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-15 01:40:19 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-15 01:40:19 Generating texture from MLP using get_baked_texture...
+2026-04-15 01:40:22 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-15 01:40:22 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-17 04:00:32 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-17 04:00:32 --- ORIENTATION CHECK ---
+2026-04-17 04:00:32 Top Mesh Vertex Index: 28 at Y=0.6568
+2026-04-17 04:00:32 Corresponding Raw V-coord: 0.3029
+2026-04-17 04:00:32 ORIENTATION: Ambiguous. Check your UV unwrap.
+2026-04-17 04:00:32 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-17 04:00:32 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 04:00:32 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 04:00:32 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 04:00:32 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 04:00:32 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 04:00:32 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-17 04:00:32 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-17 04:00:32 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-17 04:00:32 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-17 04:00:32 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-17 04:00:32 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-17 04:00:32 Using UVs already present in MeshModel (preserving flips).
+2026-04-17 04:00:32 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-04-17 04:00:32 Computing map from texels to surface points... Caching for future runs.
+2026-04-17 04:02:29 Finished computing and caching inverse map
+2026-04-17 04:02:29 Initialized texture map
+2026-04-17 04:02:29 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-17 04:02:29 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-17 04:02:29 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-17 04:02:29 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-17 04:02:29 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-17 04:02:30 STOP! Checking if Ground Truth is broken...
+2026-04-17 04:02:30 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-17 04:11:36 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-17 04:11:36 Generating final difference maps for 12 views...
+2026-04-17 04:11:37 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-17 04:11:37 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-17 04:11:37 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-17 04:11:38 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-17 04:11:38 --- ORIENTATION CHECK ---
+2026-04-17 04:11:38 Top Mesh Vertex Index: 28 at Y=0.6568
+2026-04-17 04:11:38 Corresponding Raw V-coord: 0.3029
+2026-04-17 04:11:38 ORIENTATION: Ambiguous. Check your UV unwrap.
+2026-04-17 04:11:38 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-17 04:11:38 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 04:11:38 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 04:11:38 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 04:11:38 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 04:11:38 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 04:11:38 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-17 04:11:38 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-17 04:11:38 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-17 04:11:38 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-17 04:11:38 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-17 04:11:38 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-17 04:11:38 Using UVs already present in MeshModel (preserving flips).
+2026-04-17 04:11:38 Loading inverse map from cache
+2026-04-17 04:11:38 Initialized texture map
+2026-04-17 04:11:38 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-17 04:11:38 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-17 04:11:38 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-17 04:11:38 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-17 04:11:38 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-17 04:11:38 Generating texture from MLP using get_baked_texture...
+2026-04-17 04:11:41 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-17 04:11:41 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-17 15:35:46 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-17 15:35:46 --- ORIENTATION CHECK ---
+2026-04-17 15:35:46 Top Mesh Vertex Index: 28 at Y=0.6568
+2026-04-17 15:35:46 Corresponding Raw V-coord: 0.3029
+2026-04-17 15:35:46 ORIENTATION: Ambiguous. Check your UV unwrap.
+2026-04-17 15:35:46 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-17 15:35:46 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 15:35:46 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 15:35:46 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 15:35:46 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 15:35:46 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 15:35:46 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-17 15:35:46 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-17 15:35:46 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-17 15:35:46 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-17 15:35:46 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-17 15:35:46 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-17 15:35:46 Using UVs already present in MeshModel (preserving flips).
+2026-04-17 15:35:46 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-04-17 15:35:46 Computing map from texels to surface points... Caching for future runs.
+2026-04-17 15:37:42 Finished computing and caching inverse map
+2026-04-17 15:37:42 Initialized texture map
+2026-04-17 15:37:42 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-17 15:37:43 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-17 15:37:43 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-17 15:37:43 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-17 15:37:43 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-17 15:37:43 STOP! Checking if Ground Truth is broken...
+2026-04-17 15:37:44 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-17 15:46:50 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-17 15:46:50 Generating final difference maps for 12 views...
+2026-04-17 15:46:52 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-17 15:46:52 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-17 15:46:52 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-17 15:46:53 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-17 15:46:53 --- ORIENTATION CHECK ---
+2026-04-17 15:46:53 Top Mesh Vertex Index: 28 at Y=0.6568
+2026-04-17 15:46:53 Corresponding Raw V-coord: 0.3029
+2026-04-17 15:46:53 ORIENTATION: Ambiguous. Check your UV unwrap.
+2026-04-17 15:46:53 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-17 15:46:53 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 15:46:53 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 15:46:53 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 15:46:53 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 15:46:53 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 15:46:53 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-17 15:46:53 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-17 15:46:53 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-17 15:46:53 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-17 15:46:53 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-17 15:46:53 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-17 15:46:53 Using UVs already present in MeshModel (preserving flips).
+2026-04-17 15:46:53 Loading inverse map from cache
+2026-04-17 15:46:53 Initialized texture map
+2026-04-17 15:46:53 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-17 15:46:53 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-17 15:46:53 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-17 15:46:53 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-17 15:46:53 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-17 15:46:53 Generating texture from MLP using get_baked_texture...
+2026-04-17 15:46:56 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-17 15:46:56 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20
+2026-04-17 15:49:32 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-17 15:49:32 --- ORIENTATION CHECK ---
+2026-04-17 15:49:32 Top Mesh Vertex Index: 28 at Y=0.6568
+2026-04-17 15:49:32 Corresponding Raw V-coord: 0.3029
+2026-04-17 15:49:32 ORIENTATION: Ambiguous. Check your UV unwrap.
+2026-04-17 15:49:32 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-17 15:49:32 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 15:49:32 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 15:49:32 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 15:49:32 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 15:49:32 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 15:49:32 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-17 15:49:32 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-17 15:49:32 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-17 15:49:32 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-17 15:49:32 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-17 15:49:32 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-17 15:49:32 Using UVs already present in MeshModel (preserving flips).
+2026-04-17 15:49:32 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-04-17 15:49:32 Computing map from texels to surface points... Caching for future runs.
+2026-04-17 15:51:28 Finished computing and caching inverse map
+2026-04-17 15:51:28 Initialized texture map
+2026-04-17 15:51:28 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-17 15:51:28 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-17 15:51:28 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-17 15:51:28 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-17 15:51:28 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-17 15:51:29 STOP! Checking if Ground Truth is broken...
+2026-04-17 15:51:29 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-17 15:52:45 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-17 15:52:45 --- ORIENTATION CHECK ---
+2026-04-17 15:52:45 Top Mesh Vertex Index: 28 at Y=0.6568
+2026-04-17 15:52:45 Corresponding Raw V-coord: 0.3029
+2026-04-17 15:52:45 ORIENTATION: Ambiguous. Check your UV unwrap.
+2026-04-17 15:52:45 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-17 15:52:45 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 15:52:45 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 15:52:45 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 15:52:45 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 15:52:45 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 15:52:45 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-17 15:52:45 UV_flipped[0]: [2.9070000891806558e-05, 0.570374071598053]
+2026-04-17 15:52:45 UV_flipped[1]: [3.217999983462505e-05, 0.5343021750450134]
+2026-04-17 15:52:45 UV_flipped[2]: [4.532000093604438e-05, 0.7504158616065979]
+2026-04-17 15:52:45 UV_flipped[3]: [4.586000068229623e-05, 0.5366336703300476]
+2026-04-17 15:52:45 UV_flipped[4]: [5.655000131810084e-05, 0.23109668493270874]
+2026-04-17 15:52:45 Using UVs already present in MeshModel (preserving flips).
+2026-04-17 15:52:45 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-04-17 15:52:45 Computing map from texels to surface points... Caching for future runs.
+2026-04-17 15:54:41 Finished computing and caching inverse map
+2026-04-17 15:54:41 Initialized texture map
+2026-04-17 15:54:41 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-17 15:54:41 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-17 15:54:41 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-17 15:54:41 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-17 15:54:41 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-17 15:54:42 STOP! Checking if Ground Truth is broken...
+2026-04-17 15:54:42 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-17 15:59:27 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-17 15:59:27 --- ORIENTATION CHECK ---
+2026-04-17 15:59:27 Top Mesh Vertex Index: 28 at Y=0.6568
+2026-04-17 15:59:27 Corresponding Raw V-coord: 0.3029
+2026-04-17 15:59:27 ORIENTATION: Ambiguous. Check your UV unwrap.
+2026-04-17 15:59:27 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-17 15:59:27 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 15:59:27 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 15:59:27 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 15:59:27 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 15:59:27 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 15:59:27 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-17 15:59:27 UV_flipped[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 15:59:27 UV_flipped[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 15:59:27 UV_flipped[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 15:59:27 UV_flipped[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 15:59:27 UV_flipped[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 15:59:27 Using UVs already present in MeshModel (preserving flips).
+2026-04-17 15:59:27 Computing inverse map and caching for later. This may take a few minutes, but is only required once per mesh. Consider downloading our precomputed inverse maps as specified in the README to skip this step.
+2026-04-17 15:59:27 Computing map from texels to surface points... Caching for future runs.
+2026-04-17 16:01:23 Finished computing and caching inverse map
+2026-04-17 16:01:23 Initialized texture map
+2026-04-17 16:01:23 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-17 16:01:23 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-17 16:01:23 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-17 16:01:23 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-17 16:01:23 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-17 16:01:24 STOP! Checking if Ground Truth is broken...
+2026-04-17 16:01:24 Check this file: /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/renders/debug_ground_truth_views.png
+2026-04-17 16:10:30 Final plot saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_convergence_plot.png
+2026-04-17 16:10:30 Generating final difference maps for 12 views...
+2026-04-17 16:10:31 Final difference maps saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/final_diff_maps
+2026-04-17 16:10:32 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/monster_texture_shaded_final_mesh.obj
+2026-04-17 16:10:32 Model saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/model.pth
+2026-04-17 16:10:32 UV STATS | V-Range: [0.0000, 1.0000]
+2026-04-17 16:10:32 --- ORIENTATION CHECK ---
+2026-04-17 16:10:32 Top Mesh Vertex Index: 28 at Y=0.6568
+2026-04-17 16:10:32 Corresponding Raw V-coord: 0.3029
+2026-04-17 16:10:32 ORIENTATION: Ambiguous. Check your UV unwrap.
+2026-04-17 16:10:32 DEBUG: Checking UV distribution (Sample 5 indices):
+2026-04-17 16:10:32 UV[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 16:10:32 UV[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 16:10:32 UV[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 16:10:32 UV[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 16:10:32 UV[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 16:10:32 DEBUG: V-Flip performed. Sample 5 indices AFTER flip:
+2026-04-17 16:10:32 UV_flipped[0]: [2.9070000891806558e-05, 0.429625928401947]
+2026-04-17 16:10:32 UV_flipped[1]: [3.217999983462505e-05, 0.4656978249549866]
+2026-04-17 16:10:32 UV_flipped[2]: [4.532000093604438e-05, 0.2495841383934021]
+2026-04-17 16:10:32 UV_flipped[3]: [4.586000068229623e-05, 0.4633663296699524]
+2026-04-17 16:10:32 UV_flipped[4]: [5.655000131810084e-05, 0.7689033150672913]
+2026-04-17 16:10:32 Using UVs already present in MeshModel (preserving flips).
+2026-04-17 16:10:32 Loading inverse map from cache
+2026-04-17 16:10:32 Initialized texture map
+2026-04-17 16:10:32 Loading REAL texture: /net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_steer_-20_obj_folder/mvadapter_material_monster_texture.png
+2026-04-17 16:10:33 TEXTURE TENSOR DEBUG | Shape: torch.Size([1, 3, 1024, 1024])
+2026-04-17 16:10:33 Top-Left Pixel (Row 0): [0.19215687 0.1764706  0.15686275]
+2026-04-17 16:10:33 Bottom-Right Pixel (Last Row): [0.4        0.35686275 0.2784314 ]
+2026-04-17 16:10:33 RENDERER CHECK | Face Attr V-Range: [0.0000, 1.0000]
+2026-04-17 16:10:33 Generating texture from MLP using get_baked_texture...
+2026-04-17 16:10:36 writing obj mesh to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20/meshes/monster_texture_shaded_inference_mesh.obj
+2026-04-17 16:10:36 Inference complete! Assets saved to /net/projects/ranalab/rajhansini/dynamic_texture/outputs/moster_steer_-20

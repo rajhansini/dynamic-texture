@@ -79,10 +79,18 @@ def inverse_map_batched(
     # Get texel points
     p = get_texels(n, device=device)
 
-    flipped_triangles = triangles.clone()
-    flipped_triangles[:, :, 1] = 1.0 - triangles[:, :, 1]
-    # scale triangles to pixel coordinates
+    # flipped_triangles = triangles.clone()
+    # flipped_triangles[:, :, 1] = 1.0 - triangles[:, :, 1]
+    # # scale triangles to pixel coordinates
     scaled_triangles = triangles * n
+    # scaled_triangles = triangles.clone() # <--- YOU NEED THIS LINE FIRST
+    # scaled_triangles[:, :, 0] = triangles[:, :, 0] * n        
+
+    # # V maps to Y (BUT FLIPPED)
+    # # This makes V=1.0 (Top) map to Y=0 (Top)
+    # # and V=0.0 (Bottom) map to Y=n (Bottom)
+    # # scaled_triangles[:, :, 1] = (1.0 - triangles[:, :, 1]) * n
+    # # scaled_triangles = triangles * n
 
     with torch.no_grad():
         surface_points_full = []
@@ -142,7 +150,10 @@ def inverse_map_batched(
             p = get_texels(n, device=device)
             # scale triangles to pixel coordinates
 
-            scaled_triangles = triangles * n
+            # scaled_triangles = triangles * n
+            scaled_triangles = triangles.clone()
+            scaled_triangles[:, :, 0] = triangles[:, :, 0] * (n - 1)
+            scaled_triangles[:, :, 1] = (1.0 - triangles[:, :, 1]) * (n - 1)
 
             # get aa surface points
             aa_valid_points = p[aa_pt_idx]
@@ -244,10 +255,38 @@ def get_texels(n, device=torch.device("cpu")):
     # Create a grid of pixel coordinates
     x = torch.linspace(0, n-1, steps=n).to(device)
     y = torch.linspace(0, n-1, steps=n).to(device)
-    px, py = torch.meshgrid(x, y)
+    px, py = torch.meshgrid(x, y, indexing='xy')
 
     # Create pixel point tensor
     p = torch.stack((px.flatten(), py.flatten()), dim=1)
+    # --- THE LOGS ---
+    print("\n" + "="*30)
+    print("GET_TEXELS DEBUG")
+    print("="*30)
+    print(f"Grid Size (N): {n}")
+    print(f"P Tensor Shape: {p.shape}")
+    
+    # Check bounds
+    p_min = p.min(dim=0)[0].cpu().numpy()
+    p_max = p.max(dim=0)[0].cpu().numpy()
+    print(f"P Bounds: Min {p_min}, Max {p_max}")
+
+    # CRITICAL ORIENTATION CHECK
+    # With 'xy', p[0] is (0,0), p[1] should be (1,0)
+    # This confirms we are moving HORIZONTALLY first (Row 0, Col 0 -> Row 0, Col 1)
+    sample_0 = p[0].cpu().numpy()
+    sample_1 = p[1].cpu().numpy()
+    sample_n = p[n].cpu().numpy() # This should be (0, 1) - start of second row
+    
+    print(f"Index 0 (Start): {sample_0}")
+    print(f"Index 1 (Step X): {sample_1}  <-- If this is [1, 0], you are in XY space.")
+    print(f"Index {n} (Step Y): {sample_n}  <-- If this is [0, 1], Row 0 is finished.")
+    
+    if sample_1[0] == 1.0 and sample_1[1] == 0.0:
+        print("ORIENTATION STATUS: CORRECT (XY-Cartesian)")
+    else:
+        print("ORIENTATION STATUS: FUCKED (IJ-Matrix/Rotated)")
+    print("="*30 + "\n")
 
     return p
 
