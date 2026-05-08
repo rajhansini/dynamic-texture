@@ -20,7 +20,15 @@ class FourierFeatureTransform(torch.nn.Module):
         self._num_input_channels = num_input_channels
         self._mapping_size = mapping_size
         self.exclude = exclude
-        B = torch.randn((num_input_channels, mapping_size)) * scale
+
+        # Handle scale as float or list [scale_x, scale_y, scale_z, scale_t]
+        if isinstance(scale, (list, tuple, torch.Tensor)):
+            scale_tensor = torch.as_tensor(scale, dtype=torch.float32).view(-1, 1)
+        else:
+            scale_tensor = torch.full((num_input_channels, 1), float(scale))
+
+
+        B = torch.randn((num_input_channels, mapping_size)) * scale_tensor
         B_sort = sorted(B, key=lambda x: torch.norm(x, p=2))
         self.register_buffer('_B', torch.stack(B_sort))
 

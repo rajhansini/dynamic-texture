@@ -44,8 +44,8 @@ class Trainer:
             raise ValueError("Mofo, you need to provide a texture.texture_map in the command line!")
 
         self.target_data = []
-        train_elevs = torch.tensor([0.0, 0.0, 0.0, 0.0, 89.9, -89.9], device=self.device)
-        train_azims = torch.tensor([0.0, 90.0, 180.0, 270.0, 0.0, 0.0], device=self.device)
+        train_elevs = torch.tensor([0.0], device=self.device)
+        train_azims = torch.tensor([90.0], device=self.device)
         
         # Use radius from config
         rad_val = self.cfg.render.viz_radius[0] if isinstance(self.cfg.render.viz_radius, list) else self.cfg.render.viz_radius
@@ -55,23 +55,23 @@ class Trainer:
         all_lights = torch.Tensor(self.cfg.render.viz_lights).to(self.device)
         self.cfg.render.viz_lights = all_lights[0:1] # This forces the shape to [1, 9]
         lights_tensor = torch.Tensor(self.cfg.render.viz_lights).to(self.device)
-        with torch.no_grad():
-            # Render our Ground Truth comparison images
-            gt_renders = self.mesh_model.render_texture(
-                elev=train_elevs,
-                azim=train_azims,
-                radius=torch.ones_like(train_azims) * self.fixed_radius,
-                texture=self.gt_texture_map,
-                lighting=self.cfg.render.lighting,
-                lights=lights_tensor
-            )
+
+        # Load video frames folder from texture_map path
+        base_path = Path(self.cfg.texture.texture_map)
+        logger.info(f"Loading 30 frames from {base_path}...")
+        
+        for f in range(1, 31):
+            view_path = base_path / f"frame_{f:04d}.png"
+            img = torchvision.io.read_image(str(view_path)).to(self.device).float() / 255.0
+            if img.shape[0] == 4: img = img[:3]
+            img = F.interpolate(img.unsqueeze(0), size=(self.cfg.render.render_size, self.cfg.render.render_size)).squeeze(0)
             
-            for i in range(len(train_elevs)):
-                self.target_data.append({
-                    "img": gt_renders['image'][i].detach().cpu(),
-                    "elev": train_elevs[i].detach().cpu(),
-                    "azim": train_azims[i].detach().cpu()
-                })
+            self.target_data.append({
+                "img": img.cpu(),
+                "t": (f - 1) / 29.0, # Time normalized 0.0 to 1.0
+                "elev": train_elevs[0].detach().cpu(),
+                "azim": train_azims[0].detach().cpu()
+            })
 
 
             # --- DEBUG STEP: SAVE GT IMMEDIATELY ---
@@ -130,11 +130,19 @@ class Trainer:
         while self.epoch < self.cfg.optim.epochs:
             pbar.update(1)
             self.optim.zero_grad()
-            baked_tex = self.mesh_model.get_baked_texture()
-            self.mesh_model.texture_img = baked_tex.detach().clone()
+            # baked_tex = self.mesh_model.get_baked_texture()
+            # self.mesh_model.texture_img = baked_tex.detach().clone()
             
             total_loss = 0
-            for target in self.target_data:
+            batch_indices = torch.randperm(len(self.target_data))[:4]
+
+
+            for idx in batch_indices:
+                target = self.target_data[idx]
+                
+                # Call get_baked_texture with the time parameter 't'
+                baked_tex = self.mesh_model.get_baked_texture(t=target["t"])
+                
                 outputs = self.mesh_model.render(
                     elev=target["elev"].to(self.device).unsqueeze(0), 
                     azim=target["azim"].to(self.device).unsqueeze(0), 
@@ -142,8 +150,7 @@ class Trainer:
                     lights=self.cfg.render.viz_lights,
                     texture=baked_tex
                 )
-                if not outputs or 'image' not in outputs[0]:
-                    raise RuntimeError("Renderer failed: output is empty or missing 'image' key.")
+                
                 pred_img = outputs[0]['image'].squeeze(0)
                 gt_img = target["img"].to(self.device)
                 mask = (gt_img < 0.95).any(dim=0, keepdim=True)

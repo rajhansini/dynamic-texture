@@ -36,13 +36,43 @@ class MeshModel(nn.Module):
         self.mesh = self.init_mesh()
 
         self.vt = self.mesh.vt.to(self.device).clone() 
+        # --- NEW LOGS START ---
+        v_min, v_max = self.vt[:, 1].min().item(), self.vt[:, 1].max().item()
+        logger.info(f"UV STATS | V-Range: [{v_min:.4f}, {v_max:.4f}]")
+
+                # 1. Find the vertex physically at the very TOP of the 3D mesh (Highest Y)
+        v_pos = self.mesh.vertices # [N, 3]
+        top_v_index = torch.argmax(v_pos[:, 1]).item()
+
+        # 2. Get the V-coordinate for that specific vertex from the OBJ's raw UVs
+        # (Use the index from the face table 'ft' to map vertex to UV)
+        # We look at the first face that contains our 'top' vertex
+        face_mask = (self.mesh.faces == top_v_index).any(dim=1)
+        first_face_idx = torch.where(face_mask)[0][0]
+        # Find which corner of that face corresponds to our vertex
+        corner_idx = torch.where(self.mesh.faces[first_face_idx] == top_v_index)[0][0]
+        # Get the corresponding UV index and then the V value
+        uv_idx = self.mesh.ft[first_face_idx, corner_idx].long()
+        v_value = self.mesh.vt[uv_idx, 1].item()
+
+        logger.info(f"--- ORIENTATION CHECK ---")
+        logger.info(f"Top Mesh Vertex Index: {top_v_index} at Y={v_pos[top_v_index, 1]:.4f}")
+        logger.info(f"Corresponding Raw V-coord: {v_value:.4f}")
+
+        if v_value > 0.8:
+            logger.info("ORIENTATION: Bottom-to-Top (Standard OpenGL). You NEED the 1-V flip.")
+        elif v_value < 0.2:
+            logger.info("ORIENTATION: Top-to-Bottom (Image Space). You DO NOT need the 1-V flip.")
+        else:
+            logger.info("ORIENTATION: Ambiguous. Check your UV unwrap.")
+
         # Add this right after you load self.vt
         logger.info(f"DEBUG: Checking UV distribution (Sample 5 indices):")
         for i in range(min(5, self.vt.shape[0])):
             logger.info(f"UV[{i}]: {self.vt[i].tolist()}")
 
         # After the flip operation:
-        self.vt[:, 1] = 1.0 - self.vt[:, 1] 
+        # self.vt[:, 1] = 1.0 - self.vt[:, 1] 
         logger.info("DEBUG: V-Flip performed. Sample 5 indices AFTER flip:")
         for i in range(min(5, self.vt.shape[0])):
             logger.info(f"UV_flipped[{i}]: {self.vt[i].tolist()}")
@@ -75,21 +105,53 @@ class MeshModel(nn.Module):
         res = self.texture_resolution
         
         texture_path = str(self.cfg.texture.texture_map)
-         # Check if the parser gave us "True" or "False" strings by mistake
-        if texture_path.lower() in ["true", "false", "none"] or not os.path.exists(texture_path):
-            logger.warning(f"Texture path is INVALID or NOT FOUND: {texture_path}! Using white bullshit.")
-            self.texture_img = torch.ones(1, 3, res, res).to(self.device)
-        else:
+        #  # Check if the parser gave us "True" or "False" strings by mistake
+        # if texture_path.lower() in ["true", "false", "none"] or not os.path.exists(texture_path):
+        #     logger.warning(f"Texture path is INVALID or NOT FOUND: {texture_path}! Using white bullshit.")
+        #     self.texture_img = torch.ones(1, 3, res, res).to(self.device)
+        # else:
+        #     logger.info(f"Loading REAL texture: {texture_path}")
+        #     pil_img = Image.open(texture_path).convert('RGB')
+            
+        #     # Resize to the 2048 you specified in the command line
+        #     transform = transforms.Compose([
+        #         transforms.Resize((res, res)),
+        #         transforms.ToTensor()
+        #     ])
+        #     # This results in [1, 3, 2048, 2048]
+        #     self.texture_img = transform(pil_img).unsqueeze(0).to(self.device)
+        #     # --- NEW LOGS START ---
+        #     # Sample the very first pixel (Row 0, Col 0) 
+        #     # and the very last pixel (Row N, Col N)
+        #     top_left = self.texture_img[0, :, 0, 0].cpu().numpy()
+        #     bottom_right = self.texture_img[0, :, -1, -1].cpu().numpy()
+        #     logger.info(f"TEXTURE TENSOR DEBUG | Shape: {self.texture_img.shape}")
+        #     logger.info(f"Top-Left Pixel (Row 0): {top_left}")
+        #     logger.info(f"Bottom-Right Pixel (Last Row): {bottom_right}")
+
+
+        if os.path.isfile(texture_path):
             logger.info(f"Loading REAL texture: {texture_path}")
             pil_img = Image.open(texture_path).convert('RGB')
-            
-            # Resize to the 2048 you specified in the command line
             transform = transforms.Compose([
                 transforms.Resize((res, res)),
                 transforms.ToTensor()
             ])
-            # This results in [1, 3, 2048, 2048]
             self.texture_img = transform(pil_img).unsqueeze(0).to(self.device)
+            
+            top_left = self.texture_img[0, :, 0, 0].cpu().numpy()
+            bottom_right = self.texture_img[0, :, -1, -1].cpu().numpy()
+            logger.info(f"TEXTURE TENSOR DEBUG | Shape: {self.texture_img.shape}")
+            logger.info(f"Top-Left Pixel (Row 0): {top_left}")
+            logger.info(f"Bottom-Right Pixel (Last Row): {bottom_right}")
+        else:
+            # This handles the "IsADirectoryError" and the "Mismatched Parameter" logic
+            logger.warning(f"No valid texture file at {texture_path}. Initializing with blank canvas.")
+            # Create a neutral gray canvas [1, 3, res, res]
+            self.texture_img = torch.full((1, 3, res, res), 0.5, device=self.device)
+            logger.info(f"TEXTURE TENSOR DEBUG | Initialized Blank Shape: {self.texture_img.shape}")
+
+            # ----------------------
         # 2. Update all the secondary "shit" buffers to match the real image
         self.masked_texture_img = self.texture_img
         self.binary_texture_img = self.texture_img
@@ -100,6 +162,13 @@ class MeshModel(nn.Module):
         print(f"DEBUG: vt max value: {self.vt.max().item()}") 
         print(f"DEBUG: ft max index: {self.ft.max().item()} | vt count: {self.vt.shape[0]}")
         print(f"DEBUG: face_attributes shape: {self.face_attributes.shape}")
+        
+        # --- NEW LOGS START ---
+        # Check if face_attributes V-coord matches self.vt
+        fa_v_min = self.face_attributes[..., 1].min().item()
+        fa_v_max = self.face_attributes[..., 1].max().item()
+        logger.info(f"RENDERER CHECK | Face Attr V-Range: [{fa_v_min:.4f}, {fa_v_max:.4f}]")
+        # ----------------------
 
 
 
@@ -134,9 +203,9 @@ class MeshModel(nn.Module):
 
         # # self.backgrounds = torch.FloatTensor([[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [1, 1, 1]]).to(self.device)
 
-    def bake_texture(self):
+    def bake_texture(self, t=0.0):
     # No @torch.no_grad() here!
-        preds = self.forward(self.surface_points)
+        preds = self.forward(self.surface_points, t=t)
         rgb = preds["pred_rgb"]
 
         # Create a fresh canvas that is part of the current graph
@@ -173,16 +242,16 @@ class MeshModel(nn.Module):
                 self.cfg.network.texture_depth,
                 self.cfg.network.width,
                 3, # output dim
-                input_dim=3,
+                input_dim=4,
                 positional_encoding=self.cfg.network.positional_encoding,
                 sigma=self.cfg.network.texture_sigma,
                 clamp=self.cfg.network.clamp,
         )
         return nsf
 
-    def get_baked_texture(self):
+    def get_baked_texture(self, t=0.0):
         # 1. Query the MLP
-        preds = self.forward(self.surface_points)
+        preds = self.forward(self.surface_points, t=t)
         pred_rgbs = preds['pred_rgb']
         
         # 2. Extract the template canvas [H, W, 3] from our new high-res buffer
@@ -194,6 +263,12 @@ class MeshModel(nn.Module):
             self.texel_indices, 
             canvas
         )
+        # --- BAKE ORIENTATION LOG ---
+        # We check the top vs bottom of the tensor
+        top_color = baked_map[0, :].mean().item()    # Row 0
+        bottom_color = baked_map[-1, :].mean().item() # Row H-1
+        # logger.info(f"DEBUG: Baked Tensor - Row 0 Mean: {top_color:.4f} | Row H-1 Mean: {bottom_color:.4f}")
+        # ----------------------------
         
         # 4. Return as [1, 3, H, W]
         return baked_map.permute(2, 0, 1).unsqueeze(0)
@@ -201,9 +276,10 @@ class MeshModel(nn.Module):
     def init_texture_map(self):
         #logger.info("Using xatlas texture map")
         if hasattr(self.mesh, 'vt') and self.mesh.vt is not None:
-            logger.info("Using original UVs found in the OBJ file.")
-            self.vt = self.mesh.vt.to(self.device)
-            self.ft = self.mesh.ft.to(self.device)
+            logger.info("Using UVs already present in MeshModel (preserving flips).")
+            #logger.info("Using original UVs found in the OBJ file.")
+            # self.vt = self.mesh.vt.to(self.device)
+            # self.ft = self.mesh.ft.to(self.device)
         else:
             raise ValueError("FATAL: The OBJ file has no UV coordinates! Export it with UVs from your 3D tool.")
 
@@ -270,13 +346,22 @@ class MeshModel(nn.Module):
             torch.save(ft.cpu(), ft_cache)
         return vt, ft
 
-    def forward(self, x):
+    def forward(self, x, t=0.0):
+        """
+        x: Spatial points [N, 3]
+        t: Scalar time value [0, 1]
+        """
+        # 1. Create a time column of the same length as our points
+        t_tensor = torch.full((x.shape[0], 1), t, device=self.device)
+        
+        # 2. Concatenate to create [N, 4] vector (Early Fusion)
+        x_temporal = torch.cat([x, t_tensor], dim=-1)
+        
         return_dict = {
-        "pred_rgb": self.neural_style_field(x),
-        "pred_prob": torch.ones(x.shape[0]).to(self.device) 
+            "pred_rgb": self.neural_style_field(x_temporal),
+            "pred_prob": torch.ones(x.shape[0]).to(self.device) 
         }
         return return_dict
-
     def get_params(self):
         params = [*self.neural_style_field.parameters()]
         return params
