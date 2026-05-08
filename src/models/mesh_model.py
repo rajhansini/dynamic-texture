@@ -42,7 +42,7 @@ class MeshModel(nn.Module):
             logger.info(f"UV[{i}]: {self.vt[i].tolist()}")
 
         # After the flip operation:
-        self.vt[:, 1] = 1.0 - self.vt[:, 1] 
+        # self.vt[:, 1] = 1.0 - self.vt[:, 1] 
         logger.info("DEBUG: V-Flip performed. Sample 5 indices AFTER flip:")
         for i in range(min(5, self.vt.shape[0])):
             logger.info(f"UV_flipped[{i}]: {self.vt[i].tolist()}")
