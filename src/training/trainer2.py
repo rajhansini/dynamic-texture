@@ -34,14 +34,14 @@ class Trainer:
         # 2. Model & GT Texture Initialization
         self.mesh_model = self.init_mesh()
 
-        if hasattr(self.cfg.texture, 'texture_map') and self.cfg.texture.texture_map:
-            gt_tex = torchvision.io.read_image(self.cfg.texture.texture_map).to(self.device).float() / 255.0
-            if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
-            self.gt_texture_map = F.interpolate(gt_tex.unsqueeze(0), 
-                                            size=(self.cfg.texture.texture_resolution, self.cfg.texture.texture_resolution))
-        else:
+        # if hasattr(self.cfg.texture, 'texture_map') and self.cfg.texture.texture_map:
+        #     gt_tex = torchvision.io.read_image(self.cfg.texture.texture_map).to(self.device).float() / 255.0
+        #     if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
+        #     self.gt_texture_map = F.interpolate(gt_tex.unsqueeze(0), 
+        #                                     size=(self.cfg.texture.texture_resolution, self.cfg.texture.texture_resolution))
+        # else:
 
-            raise ValueError("Mofo, you need to provide a texture.texture_map in the command line!")
+        #     raise ValueError("Mofo, you need to provide a texture.texture_map in the command line!")
 
         self.target_data = []
         train_elevs = torch.tensor([0.0], device=self.device)
@@ -74,17 +74,22 @@ class Trainer:
             })
 
 
-            # --- DEBUG STEP: SAVE GT IMMEDIATELY ---
-        # --- DEBUG SNIPPET ---
-        from torchvision.utils import make_grid, save_image
+        # --- FIXED DEBUG SNIPPET ---
+        from torchvision.utils import save_image
 
-        logger.info("STOP! Checking if Ground Truth is broken...")
-        # Creates a grid of the 6 views: [Front, Right, Back, Left, Top, Bottom]
-        gt_grid = make_grid(gt_renders['image'], nrow=3, padding=2)
-        debug_file = self.exp_path / "renders" / "debug_ground_truth_views.png"
-        save_image(gt_grid, debug_file)
-        logger.info(f"Check this file: {debug_file}")
-        # ---------------------
+        logger.info("STOP! Checking if the first Ground Truth frame loaded correctly...")
+        
+        # Grab the first image from your loaded target_data list
+        if len(self.target_data) > 0:
+            # target_data[0]["img"] is the [3, H, W] tensor you just loaded
+            first_frame = self.target_data[0]["img"] 
+            
+            debug_file = self.exp_path / "renders" / "debug_gt_frame_0001.png"
+            save_image(first_frame, debug_file)
+            
+            logger.info(f"Successfully saved first frame to: {debug_file}")
+        else:
+            logger.error("target_data is empty! No frames were loaded.")
         # ---------------------------------------
         # 4. Adopted: Optimizer and Loss Tracking
         self.optim = self.init_optimizer()
@@ -113,12 +118,6 @@ class Trainer:
         logger.add(lambda msg: tqdm.write(msg, end=""), colorize=True, format=log_format)
         logger.add(Path(self.exp_path) / 'log.txt', colorize=False, format=log_format)
 
-    # def calculate_tv_loss(self):
-    #     """Standard Total Variation loss to ensure the texture isn't noisy."""
-    #     tex = self.mesh_model.texture_img
-    #     tv_h = torch.pow(tex[:, :, 1:, :] - tex[:, :, :-1, :], 2).mean()
-    #     tv_w = torch.pow(tex[:, :, :, 1:] - tex[:, :, :, :-1], 2).mean()
-    #     return tv_h + tv_w
 
     def train(self):
         self.loss_history = []
