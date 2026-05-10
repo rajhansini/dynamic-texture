@@ -150,10 +150,10 @@ def inverse_map_batched(
             p = get_texels(n, device=device)
             # scale triangles to pixel coordinates
 
-            # scaled_triangles = triangles * n
-            scaled_triangles = triangles.clone()
-            scaled_triangles[:, :, 0] = triangles[:, :, 0] * (n - 1)
-            scaled_triangles[:, :, 1] = (1.0 - triangles[:, :, 1]) * (n - 1)
+            scaled_triangles = triangles * n
+            # scaled_triangles = triangles.clone()
+            # scaled_triangles[:, :, 0] = triangles[:, :, 0] * (n - 1)
+            # scaled_triangles[:, :, 1] = (1.0 - triangles[:, :, 1]) * (n - 1)
 
             # get aa surface points
             aa_valid_points = p[aa_pt_idx]
