@@ -34,14 +34,6 @@ class Trainer:
         # 2. Model & GT Texture Initialization
         self.mesh_model = self.init_mesh()
 
-        # if hasattr(self.cfg.texture, 'texture_map') and self.cfg.texture.texture_map:
-        #     gt_tex = torchvision.io.read_image(self.cfg.texture.texture_map).to(self.device).float() / 255.0
-        #     if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
-        #     self.gt_texture_map = F.interpolate(gt_tex.unsqueeze(0), 
-        #                                     size=(self.cfg.texture.texture_resolution, self.cfg.texture.texture_resolution))
-        # else:
-
-        #     raise ValueError("Mofo, you need to provide a texture.texture_map in the command line!")
 
         self.target_data = []
         train_elevs = torch.tensor([0.0], device=self.device)
@@ -58,32 +50,45 @@ class Trainer:
 
         # Load video frames folder from texture_map path
         base_path = Path(self.cfg.texture.texture_map)
+        if not base_path.is_dir():
+            logger.error(f"Provided texture_map path is not a directory: {base_path}")
         logger.info(f"Loading 30 frames from {base_path}...")
         
-        # for f in range(1, 31):
-        #     view_path = base_path / f"frame_{f:04d}.png"
-        #     img = torchvision.io.read_image(str(view_path)).to(self.device).float() / 255.0
-        #     if img.shape[0] == 4: img = img[:3]
-        #     img = F.interpolate(img.unsqueeze(0), size=(self.cfg.render.render_size, self.cfg.render.render_size)).squeeze(0)
+        # one view, from 30 texture maps
+        # Load all 30 frames from nested structure
+        for f in range(1, 31):
+            # Path logic: base_path/frame_XXXX/obj_information/mvadapter_material_frame_XXXX_textured.png
+            frame_dir = f"frame_{f:04d}"
+            tex_name = f"mvadapter_material_frame_{f:04d}_textured.png"
+            view_path = base_path / frame_dir / "obj_information" / tex_name
             
-        #     self.target_data.append({
-        #         "img": img.cpu(),
-        #         "t": (f - 1) / 29.0, # Time normalized 0.0 to 1.0
-        #         "elev": train_elevs[0].detach().cpu(),
-        #         "azim": train_azims[0].detach().cpu()
-        #     })
-        # Only load the first frame
-        view_path = base_path / "frame_0001.png"
-        img = torchvision.io.read_image(str(view_path)).to(self.device).float() / 255.0
-        if img.shape[0] == 4: img = img[:3]
-        img = F.interpolate(img.unsqueeze(0), size=(self.cfg.render.render_size, self.cfg.render.render_size)).squeeze(0)
-        
-        self.target_data.append({
-            "img": img.cpu(),
-            "t": 0.0, # Lock time to 0.0
-            "elev": train_elevs[0].detach().cpu(),
-            "azim": train_azims[0].detach().cpu()
-        })
+            if not view_path.exists():
+                logger.warning(f"Missing frame: {view_path}")
+                continue
+
+            img = torchvision.io.read_image(str(view_path)).to(self.device).float() / 255.0
+            if img.shape[0] == 4: img = img[:3]
+            # Use texture resolution for the map, not render size
+            img = F.interpolate(img.unsqueeze(0), size=(self.cfg.texture.texture_resolution, self.cfg.texture.texture_resolution))
+            
+            # --- RENDER THE ATLAS TO CREATE A 2D VIEW TARGET ---
+            with torch.no_grad():
+                gt_render = self.mesh_model.render_texture(
+                    elev=train_elevs,
+                    azim=train_azims,
+                    radius=torch.ones_like(train_elevs) * self.fixed_radius.to(self.device),
+                    texture=img, # The atlas we just loaded
+                    lighting=self.cfg.render.lighting,
+                    lights=lights_tensor
+                )
+
+            self.target_data.append({
+                "img": gt_render['image'][0].cpu(), # Now it's a 2D render, not a flat skin
+                "t": (f - 1) / 29.0, 
+                "elev": train_elevs[0].detach().cpu(),
+                "azim": train_azims[0].detach().cpu()
+            })
+        logger.info(f"Loaded {len(self.target_data)} temporal targets.")
 
 
         # --- FIXED DEBUG SNIPPET ---
@@ -146,7 +151,11 @@ class Trainer:
             
             total_loss = 0
             # batch_indices = torch.randperm(len(self.target_data))[:4]
-            batch_indices = [0]
+            # Randomly sample 4 different timestamps per iteration to teach the MLP the video flow
+            if len(self.target_data) > 1:
+                batch_indices = torch.randint(0, len(self.target_data), (4,)).tolist()
+            else:
+                batch_indices = [0] # Fallback if only 1 frame loaded
 
 
             for idx in batch_indices:
@@ -165,8 +174,8 @@ class Trainer:
                 
                 pred_img = outputs[0]['image'].squeeze(0)
                 gt_img = target["img"].to(self.device)
-                mask = (gt_img < 0.99).any(dim=0, keepdim=True)
-                total_loss += F.mse_loss(pred_img * mask, gt_img * mask) * 10000.0
+                mask = (gt_img < 0.95).any(dim=0, keepdim=True)
+                total_loss += F.mse_loss(pred_img * mask, gt_img * mask)
             
             avg_loss = (total_loss / len(batch_indices)) # Which is 4
             avg_loss.backward() 
@@ -196,7 +205,7 @@ class Trainer:
                 logger.info(f"Epoch {self.epoch} | Loss: {avg_loss.item():.6f}")
             # Intermediate Visualization
             if self.epoch % self.cfg.log.log_interval_viz == 0:
-                self.visualize_mesh(self.cfg, self.mesh_model, self.exp_path, f"iter_{self.epoch}", self.target_data[0])
+                self.visualize_mesh(self.cfg, self.mesh_model, self.exp_path, f"iter_{self.epoch}", target)
             
             self.epoch += 1
 
@@ -238,7 +247,7 @@ class Trainer:
             self.mesh_model.eval() 
             
             # Check 3 key frames: Start, Middle, and End of your video
-            for frame_idx in [0]:
+            for frame_idx in [0, 15 ,29]:
                 target = self.target_data[frame_idx]
                 
                 # Bake texture for the exact time 't' of this frame
@@ -321,7 +330,7 @@ class Trainer:
 
             # 5. SIDE-BY-SIDE COMPARISON
             if target_frame is not None:
-                gt_img = target_frame["img"] 
+                gt_img = target_frame["img"].cpu()
                 final_output = torch.cat([gt_img, pred_img], dim=2) # Left: GT, Right: MLP
                 file_name = f"renders/{name}_comparison.png"
             else:
@@ -415,47 +424,91 @@ class Trainer:
 
         # 3. Predict & Generate Texture (The "2D Texturing Method")
         with torch.no_grad():
-            logger.info("Generating textures from MLP across all time steps...")
+            logger.info("Generating textures from MLP across all 30 time steps...")
             
-            # Loop through all 30 frames to handle the temporal flow
-            f=1
-            # t_val = (f - 1) / 29.0
-            t_val = 0.0
-            
-            # Use the specific time t to get the moving texture
-            baked_texture = mesh_model.get_baked_texture(t=t_val)
-            
-            # Update the model's internal buffer for export/rendering
-            mesh_model.texture_img.copy_(baked_texture)
+            base_path = Path(cfg.texture.texture_map)
 
-            # 4. Generate Renders
-            # Load the specific GT frame image for comparison at this time t
-            gt_tex = None
-            # Construct path to specific frame (e.g., frame_0001.png)
-            # frame_path = Path(cfg.mesh.path).parent / "targets" / f"frame_{f:04d}.png"
-            # This looks exactly where your 'ls' command showed the files are
-            frame_path = Path(cfg.texture.texture_map) / f"frame_{f:04d}.png"
+            for f in range(1, 31):
+                t_val = (f - 1) / 29.0
+                
+                # Use the specific time t to get the moving texture from MLP
+                baked_texture = mesh_model.get_baked_texture(t=t_val)
+                
+                # Update the model's internal buffer for export/rendering
+                mesh_model.texture_img.copy_(baked_texture)
+
+                # 4. Generate Renders & Match GT Path
+                gt_tex = None
+                frame_dir = f"frame_{f:04d}"
+                tex_name = f"mvadapter_material_frame_{f:04d}_textured.png"
+                frame_path = base_path / frame_dir / "obj_information" / tex_name
+                
+                if frame_path.exists():
+                    gt_tex = torchvision.io.read_image(str(frame_path)).to(device).float() / 255.0
+                    if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
+                    gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
+                                            size=(cfg.render.render_size, cfg.render.render_size)).squeeze(0)
+                else:
+                    logger.warning(f"GT Frame not found for visualization: {frame_path}")
+
+                # Create the target_frame dictionary for visualize_mesh
+                target_frame = {
+                    "img": gt_tex.cpu() if gt_tex is not None else None,
+                    "t": t_val
+                }
+
+                # Save side-by-side comparison
+                Trainer.visualize_mesh(
+                    cfg, 
+                    mesh_model, 
+                    output_path, 
+                    name=f"inference_frame_{f:04d}",
+                    target_frame=target_frame
+                )
+                
+
+        
+            # logger.info("Generating textures from MLP across all time steps...")
             
-            if frame_path.exists():
-                gt_tex = torchvision.io.read_image(str(frame_path)).to(device).float() / 255.0
-                if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
-                gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
-                                        size=(cfg.render.render_size, cfg.render.render_size)).squeeze(0)
+            # # Loop through all 30 frames to handle the temporal flow
+            # f=1
+            # # t_val = (f - 1) / 29.0
+            # t_val = 0.0
+            
+            # # Use the specific time t to get the moving texture
+            # baked_texture = mesh_model.get_baked_texture(t=t_val)
+            
+            # # Update the model's internal buffer for export/rendering
+            # mesh_model.texture_img.copy_(baked_texture)
 
-            # Create the target_frame dictionary so visualize_mesh knows the image and the time
-            target_frame = {
-                "img": gt_tex.cpu() if gt_tex is not None else None,
-                "t": t_val
-            }
+            # # 4. Generate Renders
+            # # Load the specific GT frame image for comparison at this time t
+            # gt_tex = None
+            # # Construct path to specific frame (e.g., frame_0001.png)
+            # # frame_path = Path(cfg.mesh.path).parent / "targets" / f"frame_{f:04d}.png"
+            # # This looks exactly where your 'ls' command showed the files are
+            # frame_path = Path(cfg.texture.texture_map) / f"frame_{f:04d}.png"
+            
+            # if frame_path.exists():
+            #     gt_tex = torchvision.io.read_image(str(frame_path)).to(device).float() / 255.0
+            #     if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
+            #     gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
+            #                             size=(cfg.render.render_size, cfg.render.render_size)).squeeze(0)
 
-            # Pass the bundled dictionary to visualize_mesh
-            Trainer.visualize_mesh(
-                cfg, 
-                mesh_model, 
-                output_path, 
-                name=f"inference_frame_{f:04d}",
-                target_frame=target_frame
-            )
+            # # Create the target_frame dictionary so visualize_mesh knows the image and the time
+            # target_frame = {
+            #     "img": gt_tex.cpu() if gt_tex is not None else None,
+            #     "t": t_val
+            # }
+
+            # # Pass the bundled dictionary to visualize_mesh
+            # Trainer.visualize_mesh(
+            #     cfg, 
+            #     mesh_model, 
+            #     output_path, 
+            #     name=f"inference_frame_{f:04d}",
+            #     target_frame=target_frame
+            # )
                 
                 
             first_tex = mesh_model.get_baked_texture(t=0.0)
