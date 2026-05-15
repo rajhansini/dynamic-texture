@@ -58,7 +58,7 @@ class RenderConfig:
     azim_range: Tuple[int] = (0, 360)
     init_elev: int = 0
     init_azim: int = 0
-    white_background: bool = True
+    white_background: bool = False
     background_aug: bool = True
     lighting: bool = True
     viz_elev: Tuple[int] = (30, 30, 30, 30, 30, 30, 90, -90)
@@ -93,7 +93,7 @@ class RenderConfig:
 
 @dataclass
 class OptimizationConfig:
-    lr: float = 1.e-4
+    lr: float = 1.e-3
     epochs: int = 5000
     optimizer: str = "adam"
     batch_size: int = 4
@@ -102,11 +102,11 @@ class OptimizationConfig:
 @dataclass
 class NetworkConfig:
     localization_depth: int = 4
-    texture_depth: int = 4
+    texture_depth: int = 6
     width: int = 256
     positional_encoding: bool = True
     localization_sigma: float = 12.0
-    texture_sigma: float = 24.0
+    texture_sigma: float = 64.0
     clamp: str = "sigmoid"
     background_mlp: bool = True
 

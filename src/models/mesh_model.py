@@ -71,7 +71,8 @@ class MeshModel(nn.Module):
         if self.cfg.network.background_mlp:
             self.bg_nsf = self.init_neural_style_field()
         self.neural_highlighter = self.init_neural_highlighter()
-        self.backgrounds = torch.FloatTensor([[1, 1, 1]]).to(self.device)
+        # this is for pure black background.
+        # self.backgrounds = torch.FloatTensor([[1, 1, 1]]).to(self.device)
         res = self.texture_resolution
         
         texture_path = str(self.cfg.texture.texture_map)
@@ -80,16 +81,36 @@ class MeshModel(nn.Module):
             logger.warning(f"Texture path is INVALID or NOT FOUND: {texture_path}! Using white bullshit.")
             self.texture_img = torch.ones(1, 3, res, res).to(self.device)
         else:
-            logger.info(f"Loading REAL texture: {texture_path}")
-            pil_img = Image.open(texture_path).convert('RGB')
+            # logger.info(f"Loading REAL texture: {texture_path}")
+            # pil_img = Image.open(texture_path).convert('RGB')
             
-            # Resize to the 2048 you specified in the command line
-            transform = transforms.Compose([
-                transforms.Resize((res, res)),
-                transforms.ToTensor()
-            ])
-            # This results in [1, 3, 2048, 2048]
-            self.texture_img = transform(pil_img).unsqueeze(0).to(self.device)
+            # # Resize to the 2048 you specified in the command line
+            # transform = transforms.Compose([
+            #     transforms.Resize((res, res)),
+            #     transforms.ToTensor()
+            # ])
+            # # This results in [1, 3, 2048, 2048]
+            # self.texture_img = transform(pil_img).unsqueeze(0).to(self.device)
+            t_path = Path(texture_path)
+            if t_path.is_dir():
+                actual_image_path = t_path / "frame_0001.png"
+            else:
+                actual_image_path = t_path
+
+            if not actual_image_path.exists():
+                logger.warning(f"File {actual_image_path} not found! Using white bullshit.")
+                self.texture_img = torch.ones(1, 3, res, res).to(self.device)
+            else:
+                logger.info(f"Loading REAL texture: {actual_image_path}")
+                pil_img = Image.open(str(actual_image_path)).convert('RGB')
+                
+                # Resize to the 2048 you specified in the command line
+                transform = transforms.Compose([
+                    transforms.Resize((res, res)),
+                    transforms.ToTensor()
+                ])
+                # This results in [1, 3, 2048, 2048]
+                self.texture_img = transform(pil_img).unsqueeze(0).to(self.device)
         # 2. Update all the secondary "shit" buffers to match the real image
         self.masked_texture_img = self.texture_img
         self.binary_texture_img = self.texture_img
@@ -329,11 +350,33 @@ class MeshModel(nn.Module):
 
     def render(self, elev, azim, radius, lights=None, texture=None, **kwargs):
         rtn = []
+        
         # Now it can take the "live" baked texture from the Trainer
+        # change for 2d image distillation below
+
+        # If texture is explicitly None, we want the raw 3D coordinates (XYZ Map)
+        if texture is None:
+            verts = self.mesh.vertices
+            if verts.ndim == 2:
+                verts = verts.unsqueeze(0)
+            elif verts.ndim == 4: # Handle case where it might be double-squeezed
+                verts = verts.squeeze(0)
+
+            faces = self.mesh.faces.long()
+            if faces.ndim == 3:
+                faces = faces.squeeze(0)
+            xyz_face_attr = kal.ops.mesh.index_vertices_by_faces(verts, faces)
+            
+            # Unified call: Pass XYZ attributes, no texture, no lighting
+            res = self.render_texture(elev, azim, radius, 
+                texture=None, face_attr=xyz_face_attr, lighting=False)
+            return [res]
+
         tex = texture if texture is not None else self.texture_img
         
         rtn.append(self.render_texture(
-            elev, azim, radius, tex, 
+            elev, azim, radius, tex,
+            face_attr=self.face_attributes, # Explicitly pass the UVs for normal rendering 
             lighting=self.cfg.render.lighting, 
             lights=lights
         ))
@@ -348,11 +391,24 @@ class MeshModel(nn.Module):
         return rtn
 
 
-    def render_texture(self, elev, azim, radius, texture, background_aug=False, lighting=False, lights=None):
+    def render_texture(self, elev, azim, radius, texture, face_attr=None, background_aug=False, lighting=False, lights=None):
+        # chnages for 2d image distillation 
+        target_attr = face_attr if face_attr is not None else self.face_attributes
+
+        verts = self.mesh.vertices
+        if verts.ndim == 2:
+            verts = verts.unsqueeze(0) # Becomes [1, 2930, 3]
+        # --- ADD THESE LOGS HERE ---
+        # print(f"\n[SHAPE CHECK] texture is None: {texture is None}")
+        # print(f"[SHAPE CHECK] vertices shape: {self.mesh.vertices.shape}")
+        # print(f"[SHAPE CHECK] faces shape: {self.mesh.faces.shape}")
+        # print(f"[SHAPE CHECK] target_attr shape: {target_attr.shape}")
+
+        # ---------------------------
         pred_features, mask = self.renderer.render_texture(
-                                        self.mesh.vertices,
-                                        self.mesh.faces,
-                                        self.face_attributes,
+                                        verts,
+                                        self.mesh.faces.long(),
+                                        target_attr,
                                         texture,
                                         elev=elev,
                                         azim=azim,
@@ -362,17 +418,48 @@ class MeshModel(nn.Module):
                                         lights=lights,
                                     )
         mask = mask.detach()
+        # print(f"\n>>> DEBUG: Render Texture Called")
+        print(f">>> cfg.render.white_background is: {self.cfg.render.white_background}")
         # Get actual height and width from the rendered features
         h, w = pred_features.shape[2], pred_features.shape[3]
 
-        if self.cfg.render.white_background:
-            pred_map = (pred_features * mask) + (1 * (1 - mask))
+        
+        # --- FIX: Only apply background colors if we have a real texture ---
+        if texture is not None:
+            pred_map = pred_features * mask
+            # print(f"[BRANCH CHECK] -> Taking COLOR Branch. White BG enabled? {self.cfg.render.white_background}")
+            # if self.cfg.render.white_background:
+            #     print("[BRANCH CHECK] !! APPLYING WHITE BACKGROUND !!")
+            #     pred_map = (pred_features * mask) + (1 * (1 - mask))
+            # else:
+            #     print("[BRANCH CHECK] Applying Random/List Background")
+            #     bg_color = self.backgrounds[torch.randint(len(self.backgrounds), (1,))]
+            #     bg_img = bg_color.view(1, 3, 1, 1).expand(-1, -1, h, w)
+            #     pred_map = (pred_features * mask) + (bg_img * (1 - mask))
         else:
-            # Pick a random background color from your list
-            bg_color = self.backgrounds[torch.randint(len(self.backgrounds), (1,))]
-            # Reshape bg_color to [1, 3, 1, 1] then expand to match image size
-            bg_img = bg_color.view(1, 3, 1, 1).expand(-1, -1, h, w)
-            pred_map = (pred_features * mask) + (bg_img * (1 - mask))
+            # For XYZ coordinates, keep the background PURE ZERO (0, 0, 0)
+            print("[BRANCH CHECK] -> Taking XYZ Branch (Should be Black Background)")
+            
+            pred_map = pred_features * mask
+
+            print(f"[BRANCH CHECK] pred_map Max: {pred_map.max().item():.3f} | Min: {pred_map.min().item():.3f}")
 
         rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
         return rtn
+
+        # if self.cfg.render.white_background:
+        #     # print(">>> EXECUTING WHITE BACKGROUND BRANCH (THIS IS WHY IT'S WHITE!)")
+        #     pred_map = (pred_features * mask) + (1 * (1 - mask))
+        # else:
+        #     # print(">>> EXECUTING BLACK BACKGROUND BRANCH")
+        #     # # Pick a random background color from your list
+        #     bg_color = self.backgrounds[torch.randint(len(self.backgrounds), (1,))]
+        #     # # Reshape bg_color to [1, 3, 1, 1] then expand to match image size
+        #     bg_img = bg_color.view(1, 3, 1, 1).expand(-1, -1, h, w)
+        #     # # bg_img = torch.zeros((1, 3, h, w), device=self.device)
+        #     pred_map = (pred_features * mask) + (bg_img * (1 - mask))
+        #     # pred_map = pred_features * mask
+        #     # print(f">>> Pixel [0,0,0] value: {pred_map[0, 0, 0, 0].item():.2f} (0.0=Black, 1.0=White)")
+
+        # rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
+        # return rtn

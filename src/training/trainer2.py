@@ -20,6 +20,7 @@ class Trainer:
     def __init__(self, cfg: TrainConfig):
         seed_everything(cfg.optim.seed)
         self.cfg = cfg
+        print(f"\n[CONFIRMATION] MLP Rendering Resolution is: {self.cfg.render.render_size}\n")
         self.exp_path = Path(self.cfg.log.exp_dir)
         self.exp_path.mkdir(parents=True, exist_ok=True)
 
@@ -33,19 +34,33 @@ class Trainer:
         
         # 2. Model & GT Texture Initialization
         self.mesh_model = self.init_mesh()
+        # self.mesh_model.cfg.render.white_background = False
+        # self.mesh_model.backgrounds = torch.zeros((1, 3), device=self.device)
 
-        if hasattr(self.cfg.texture, 'texture_map') and self.cfg.texture.texture_map:
-            gt_tex = torchvision.io.read_image(self.cfg.texture.texture_map).to(self.device).float() / 255.0
+        # if hasattr(self.cfg.texture, 'texture_map') and self.cfg.texture.texture_map:
+        #     gt_tex = torchvision.io.read_image(self.cfg.texture.texture_map).to(self.device).float() / 255.0
+        #     if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
+        #     self.gt_texture_map = F.interpolate(gt_tex.unsqueeze(0), 
+        #                                     size=(self.cfg.texture.texture_resolution, self.cfg.texture.texture_resolution))
+        # else:
+
+        #     raise ValueError("Mofo, you need to provide a texture.texture_map in the command line!")
+        # Define path to the specific frame
+        base_path = Path(self.cfg.texture.texture_map)
+        gt_frame_path = base_path / "frame_0030.png"
+
+        if gt_frame_path.exists():
+            # FIX: Load the specific file, not the config directory string
+            gt_tex = torchvision.io.read_image(str(gt_frame_path)).to(self.device).float() / 255.0
             if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
             self.gt_texture_map = F.interpolate(gt_tex.unsqueeze(0), 
                                             size=(self.cfg.texture.texture_resolution, self.cfg.texture.texture_resolution))
         else:
-
-            raise ValueError("Mofo, you need to provide a texture.texture_map in the command line!")
+            raise FileNotFoundError(f"Mofo, missing ground truth frame at: {gt_frame_path}")
 
         self.target_data = []
-        train_elevs = torch.tensor([0.0, 0.0, 0.0, 0.0, 89.9, -89.9], device=self.device)
-        train_azims = torch.tensor([0.0, 90.0, 180.0, 270.0, 0.0, 0.0], device=self.device)
+        train_elevs = torch.tensor([0.0], device=self.device)
+        train_azims = torch.tensor([0.0], device=self.device) # Your current "front"
         
         # Use radius from config
         rad_val = self.cfg.render.viz_radius[0] if isinstance(self.cfg.render.viz_radius, list) else self.cfg.render.viz_radius
@@ -55,35 +70,53 @@ class Trainer:
         all_lights = torch.Tensor(self.cfg.render.viz_lights).to(self.device)
         self.cfg.render.viz_lights = all_lights[0:1] # This forces the shape to [1, 9]
         lights_tensor = torch.Tensor(self.cfg.render.viz_lights).to(self.device)
+        # Load exactly frame_0001.png as the target
+        # base_path = Path(self.cfg.texture.texture_map)
+        # gt_frame_path = base_path / "frame_0030.png"
+        
+        if not gt_frame_path.exists():
+            raise FileNotFoundError(f"Mofo, missing: {gt_frame_path}")
+
+        # Load and resize the image to match render size
+        img = torchvision.io.read_image(str(gt_frame_path)).to(self.device).float() / 255.0
+        if img.shape[0] == 4: img = img[:3]
+        img = F.interpolate(img.unsqueeze(0), size=(self.cfg.render.render_size, self.cfg.render.render_size)).squeeze(0)
+
+        self.target_data = []
+        # Store as the only target for the front view
+        self.target_data.append({
+            "img": img.detach().cpu(),
+            "elev": train_elevs[0].detach().cpu(),
+            "azim": train_azims[0].detach().cpu()
+        })
+
+        # --- DEBUG STEP: SAVE GT IMMEDIATELY ---
+        from torchvision.utils import save_image
+        logger.info("STOP! Checking if Ground Truth frame loaded correctly...")
+        
+        debug_file = self.exp_path / "renders" / "debug_ground_truth_views.png"
+        save_image(self.target_data[0]["img"], debug_file)
+        logger.info(f"Check this file: {debug_file}")
+
+        # --- NEW: SAVE INITIAL GREY RENDER ---
+        logger.info("Saving initial grey render (before MLP training)...")
         with torch.no_grad():
-            # Render our Ground Truth comparison images
-            gt_renders = self.mesh_model.render_texture(
-                elev=train_elevs,
-                azim=train_azims,
-                radius=torch.ones_like(train_azims) * self.fixed_radius,
-                texture=self.gt_texture_map,
-                lighting=self.cfg.render.lighting,
-                lights=lights_tensor
+            self.mesh_model.eval()
+            # Create a dummy grey texture exactly like your debug script
+            initial_grey_tex = torch.full((1, 3, 1024, 1024), 0.5, device=self.device)
+            
+            initial_out = self.mesh_model.render(
+                elev=self.target_data[0]["elev"].to(self.device).unsqueeze(0), 
+                azim=self.target_data[0]["azim"].to(self.device).unsqueeze(0), 
+                radius=self.fixed_radius.to(self.device),
+                lights=self.cfg.render.viz_lights,
+                texture=initial_grey_tex
             )
             
-            for i in range(len(train_elevs)):
-                self.target_data.append({
-                    "img": gt_renders['image'][i].detach().cpu(),
-                    "elev": train_elevs[i].detach().cpu(),
-                    "azim": train_azims[i].detach().cpu()
-                })
-
-
-            # --- DEBUG STEP: SAVE GT IMMEDIATELY ---
-        # --- DEBUG SNIPPET ---
-        from torchvision.utils import make_grid, save_image
-
-        logger.info("STOP! Checking if Ground Truth is broken...")
-        # Creates a grid of the 6 views: [Front, Right, Back, Left, Top, Bottom]
-        gt_grid = make_grid(gt_renders['image'], nrow=3, padding=2)
-        debug_file = self.exp_path / "renders" / "debug_ground_truth_views.png"
-        save_image(gt_grid, debug_file)
-        logger.info(f"Check this file: {debug_file}")
+            grey_path = self.exp_path / "renders" / "initial_grey_cow.png"
+            torchvision.utils.save_image(initial_out[0]['image'], grey_path)
+            logger.info(f"Grey cow saved to: {grey_path}")
+            self.mesh_model.train()
         # ---------------------
         # ---------------------------------------
         # 4. Adopted: Optimizer and Loss Tracking
@@ -126,40 +159,161 @@ class Trainer:
         
         self.mesh_model.train()
         pbar = tqdm(total=self.cfg.optim.epochs, initial=self.epoch)
-        
+
         while self.epoch < self.cfg.optim.epochs:
             pbar.update(1)
             self.optim.zero_grad()
-            baked_tex = self.mesh_model.get_baked_texture()
-            self.mesh_model.texture_img = baked_tex.detach().clone()
+
+
+            target = self.target_data[0]
+            target_elev = target["elev"].to(self.device).unsqueeze(0)
+            target_azim = target["azim"].to(self.device).unsqueeze(0)
+
+            # 1. Get the XYZ Coordinate Map (Training Mode)
+            # By passing texture=None, we trigger the optimized XYZ path
+            xyz_out = self.mesh_model.render(
+                elev=target_elev, 
+                azim=target_azim, 
+                radius=self.fixed_radius.to(self.device),
+                texture=None # Trigger XYZ Mode
+            )
+            xyz_map = xyz_out[0]['image'] # [1, 3, H, W]
+            mask = xyz_out[0]['mask']     # [1, 1, H, W]
+            if self.epoch == 0:
+                with torch.no_grad():
+                    # Check if map is empty
+                    if xyz_map.max() == 0 and xyz_map.min() == 0:
+                        logger.error("FATAL: XYZ Map is completely black! The renderer isn't outputting coordinates.")
+                    
+                    # Distinguish between UVs (0 to 1) and XYZ (can be anything)
+                    # Most meshes are centered, so XYZ should have negative values. UVs never do.
+                    logger.info(f"DIAGNOSTIC: XYZ Map Stats -> Min: {xyz_map.min().item():.3f}, Max: {xyz_map.max().item():.3f}")
+                    
+                    if xyz_map.min() >= 0.0 and xyz_map.max() <= 1.0:
+                        logger.warning("WARNING: Map looks like UVs (0.0 to 1.0). Verify render_texture logic!")
+                    else:
+                        logger.success("SUCCESS: XYZ Map contains world-space coordinates (Out of 0-1 range).")
+            # --- DEBUG LOGS END ---
+
+            # 2. Query the MLP using the coordinates from the pixels
+            # Reshape xyz_map to [N, 3] for the MLP
+            flat_xyz = xyz_map.permute(0, 2, 3, 1).reshape(-1, 3)
+            # normalization 
+            flat_xyz = 2.0 * (flat_xyz - (-0.5)) / (0.75 - (-0.5)) - 1.0
+            mlp_out = self.mesh_model.forward(flat_xyz)
             
-            total_loss = 0
-            for target in self.target_data:
-                outputs = self.mesh_model.render(
-                    elev=target["elev"].to(self.device).unsqueeze(0), 
-                    azim=target["azim"].to(self.device).unsqueeze(0), 
-                    radius=self.fixed_radius,
-                    lights=self.cfg.render.viz_lights,
-                    texture=baked_tex
-                )
-                if not outputs or 'image' not in outputs[0]:
-                    raise RuntimeError("Renderer failed: output is empty or missing 'image' key.")
-                pred_img = outputs[0]['image'].squeeze(0)
-                gt_img = target["img"].to(self.device)
-                mask = (gt_img < 0.95).any(dim=0, keepdim=True)
-                total_loss += F.mse_loss(pred_img * mask, gt_img * mask)
+            # 3. Reconstruct the predicted image from MLP outputs
+            pred_img = mlp_out["pred_rgb"].view(1, self.cfg.render.render_size, self.cfg.render.render_size, 3)
+            pred_img = pred_img.permute(0, 3, 1, 2) # [1, 3, H, W]
             
-            avg_loss = (total_loss / len(self.target_data))
-            avg_loss.backward()  
+            # 4. Loss calculation against the GT frame
+            gt_img = target["img"].to(self.device).unsqueeze(0)
+            avg_loss = F.mse_loss(pred_img * mask, gt_img * mask)
+            
+            avg_loss.backward()
             self.optim.step()
 
+
             self.loss_history.append(avg_loss.item())
-            
+
             # Intermediate Visualization
             if self.epoch % self.cfg.log.log_interval_viz == 0:
-                self.visualize_mesh(self.cfg, self.mesh_model, self.exp_path, f"iter_{self.epoch}", self.gt_texture_map)
+                self.visualize_mesh(self.cfg, self.mesh_model, self.exp_path, f"iter_{self.epoch}", gt_texture_map=target["img"])
+
             
             self.epoch += 1
+
+
+        # baked_tex = self.mesh_model.get_baked_texture()
+            # self.mesh_model.texture_img = baked_tex.detach().clone()
+            
+            # target = self.target_data[0]
+
+            # # 3. Render only the angle matching the target
+            # outputs = self.mesh_model.render(
+            #     elev=target["elev"].to(self.device).unsqueeze(0), 
+            #     azim=target["azim"].to(self.device).unsqueeze(0), 
+            #     radius=self.fixed_radius.to(self.device),
+            #     lights=self.cfg.render.viz_lights,
+            #     texture=baked_tex
+            # )
+
+
+            # if not outputs or 'image' not in outputs[0]:
+            #     raise RuntimeError("Renderer failed.")
+                
+            # pred_img = outputs[0]['image'].squeeze(0)
+            # gt_img = target["img"].to(self.device)
+            
+            # # 4. Loss calculation
+            # # mask = (gt_img < 0.95).any(dim=0, keepdim=True)
+            # # mask = (gt_img > 0.01).any(dim=0, keepdim=True)
+            # # avg_loss = F.mse_loss(pred_img * mask, gt_img * mask)
+            # avg_loss = F.mse_loss(pred_img, gt_img)
+            
+            # avg_loss.backward()
+            # # --- CRITICAL DEBUG LOGS ---
+            # # --- ENHANCED MLP DIAGNOSTICS ---
+            # if self.epoch % 100 == 0:
+            #     with torch.no_grad():
+            #         # 1. Pixel Distribution
+            #         # Use a threshold (0.05) to define "Dead" vs "Active"
+            #         active_mask = pred_img > 0.05
+            #         dead_mask = pred_img <= 0.05
+                    
+            #         num_active = active_mask.sum().item()
+            #         num_dead = dead_mask.sum().item()
+            #         total = num_active + num_dead
+                    
+            #         active_pct = (num_active / total) * 100
+            #         dead_pct = (num_dead / total) * 100
+
+            #         # 2. Gradient Health
+            #         grad_norms = [p.grad.norm().item() for p in self.mesh_model.get_params() if p.grad is not None]
+            #         avg_grad = sum(grad_norms) / len(grad_norms) if grad_norms else 0
+
+            #         logger.info(f"Iter {self.epoch} Diagnostics:")
+            #         logger.info(f"  > MLP Output: {active_pct:.1f}% Color | {dead_pct:.1f}% Dead Black")
+            #         logger.info(f"  > Grad Strength: {avg_grad:.8f}")
+            #         logger.info(f"  > Range: [{pred_img.min():.4f}, {pred_img.max():.4f}]")
+
+            #     if dead_pct > 98 and avg_grad < 1e-6:
+            #         logger.error("SYSTEM CRITICAL: MLP is 98% dead and gradients have vanished. Stop training.")
+            # # ---------------------------
+            # self.optim.step()
+
+
+
+            # # --- UV TEST START ---
+        # # Create a pure orange texture tensor [1, 3, 1024, 1024]
+        # test_orange = torch.tensor([1.0, 0.5, 0.0], device=self.device).view(1, 3, 1, 1).expand(-1, -1, 1024, 1024)
+        
+        # print("\n>>> STARTING UV OVERFIT TEST...")
+        # while self.epoch < 10: # Just need a few frames
+        #     self.optim.zero_grad()
+        #     target = self.target_data[0]
+
+        #     # We pass test_orange INSTEAD of baked_tex
+        #     outputs = self.mesh_model.render(
+        #         elev=target["elev"].to(self.device).unsqueeze(0), 
+        #         azim=target["azim"].to(self.device).unsqueeze(0), 
+        #         radius=self.fixed_radius.to(self.device),
+        #         lights=self.cfg.render.viz_lights,
+        #         texture=test_orange 
+        #     )
+
+        #     pred_img = outputs[0]['image'].squeeze(0)
+            
+        #     # SAVE IMMEDIATELY TO CHECK
+        #     test_path = self.exp_path / "renders" / "uv_test_result.png"
+        #     torchvision.utils.save_image(pred_img, test_path)
+        #     print(f">>> TEST IMAGE SAVED TO: {test_path}")
+            
+        #     self.epoch += 1
+        
+        # print(">>> TEST FINISHED. Check the image. If it's not a solid orange cow, your UVs are dead.")
+        # import sys; sys.exit() # Kill the script so you don't waste time training
+        # # --- UV TEST END ---
 
         # --- FINAL PLOT LOGIC (Matches your screenshot) ---
         try:
@@ -184,33 +338,34 @@ class Trainer:
             logger.error(f"Could not generate final plot: {e}")
 
 
-        # --- FINAL DIFFERENCE MAPS ---
-        logger.info("Generating final difference maps for 12 views...")
+        # --- FINAL DIFFERENCE MAP (Single View) ---
+        logger.info("Generating final difference map for the target view...")
         final_diff_dir = self.exp_path / "final_diff_maps"
         final_diff_dir.mkdir(exist_ok=True)
         
-        # 1. Define View Setup
-        can_elev = torch.tensor([0.0, 0.0, 0.0, 0.0, 89.9, -89.9], device=self.device)
-        can_azim = torch.tensor([0.0, 90.0, 180.0, 270.0, 0.0, 0.0], device=self.device)
-        int_elev = torch.zeros(6, device=self.device)
-        int_azim = torch.tensor([45.0, 135.0, 225.0, 315.0, 60.0, 300.0], device=self.device)
-        all_elev = torch.cat([can_elev, int_elev])
-        all_azim = torch.cat([can_azim, int_azim])
-        all_rad = torch.ones_like(all_azim) * self.fixed_radius
-
-        # 2. Compute Maps
+        target = self.target_data[0]
+        
         with torch.no_grad():
-            self.mesh_model.eval() # Freeze state for inference
-            pred_out = self.mesh_model.render(elev=all_elev, azim=all_azim, radius=all_rad, lights=self.cfg.render.viz_lights)
-            gt_out = self.mesh_model.render_texture(elev=all_elev, azim=all_azim, radius=all_rad, lights=self.cfg.render.viz_lights, texture=self.gt_texture_map)
+            self.mesh_model.eval()
+            # 1. Render the MLP's final result for the target angle
+            pred_out = self.mesh_model.render(
+                elev=target["elev"].to(self.device).unsqueeze(0), 
+                azim=target["azim"].to(self.device).unsqueeze(0), 
+                radius=self.fixed_radius.to(self.device),
+                lights=self.cfg.render.viz_lights,
+                texture=self.mesh_model.get_baked_texture()
+            )
+            pred_img = pred_out[0]['image'].squeeze(0)
+            gt_img = target["img"].to(self.device)
             
-            diff_maps = torch.abs(gt_out['image'] - pred_out[0]['image']).mean(dim=1, keepdim=True)
-            for i in range(diff_maps.shape[0]):
-                torchvision.utils.save_image(diff_maps[i], final_diff_dir / f"final_diff_view_{i}.png")
+            # 2. Calculate absolute difference
+            diff_map = torch.abs(gt_img - pred_img).mean(dim=0, keepdim=True)
             
-            self.mesh_model.train() # Reset to training state
+            # 3. Save the error heat-map
+            torchvision.utils.save_image(diff_map, final_diff_dir / "final_diff_target_view.png")
+            self.mesh_model.train()
             
-        logger.info(f"Final difference maps saved to {final_diff_dir}")
+        logger.info(f"Final difference map saved to {final_diff_dir / 'final_diff_target_view.png'}")
 
 
         # Final Export
@@ -228,71 +383,95 @@ class Trainer:
     def visualize_mesh(cfg, mesh_model, output_path, name, gt_texture_map=None):
         """
         Renders a side-by-side comparison of GT Texture vs MLP Prediction.
-        Uses 12 views: 6 Canonical (Training) + 6 Intermediate (Generalization Test).
+        Uses 1 view
         """
         mesh_model.eval() 
         device = mesh_model.device
+        res = cfg.render.render_size # Ensure this matches training resolution
         
         with torch.no_grad():
-            # 1. SETUP IDENTICAL CAMERA ANGLES
-            # Canonical Views (0, 90, 180, 270, Top, Bottom)
-            can_elev = torch.tensor([0.0, 0.0, 0.0, 0.0, 89.9, -89.9], device=device)
-            can_azim = torch.tensor([0.0, 90.0, 180.0, 270.0, 0.0, 0.0], device=device)
-            
-            # Intermediate Views (to check if MLP filled in the gaps smoothly)
-            int_elev = torch.zeros(6, device=device)
-            int_azim = torch.tensor([45.0, 135.0, 225.0, 315.0, 60.0, 300.0], device=device)
-
-            all_elev = torch.cat([can_elev, int_elev])
-            all_azim = torch.cat([can_azim, int_azim])
-            
-            # Handle radius (support both list/tensor or float from config)
+            elev = torch.tensor([0.0], device=device)
+            azim = torch.tensor([0.0], device=device)
             rad_val = cfg.render.viz_radius[0] if isinstance(cfg.render.viz_radius, (list, torch.Tensor)) else cfg.render.viz_radius
-            all_rad = torch.ones_like(all_azim) * float(rad_val)
+            radius = torch.tensor([float(rad_val)], device=device)
 
-            # 2. DEFINE IDENTICAL RENDERING PARAMS
-            render_kwargs = {
-                'elev': all_elev,
-                'azim': all_azim,
-                'radius': all_rad,
-                'lighting': cfg.render.lighting,
-                'lights': cfg.render.viz_lights
-            }
 
-            # 3. RENDER MLP PREDICTION (Row 2)
-            # Uses the 'texture_img' predicted by the MLP in bake_texture()
-            pred_out = mesh_model.render(**render_kwargs)
-            pred_images = pred_out[0]['image'] # [12, 3, H, W]
-            pred_grid = torchvision.utils.make_grid(pred_images, nrow=6, padding=2)
+            xyz_out = mesh_model.render(elev=elev, azim=azim, radius=radius, texture=None)
+            xyz_map = xyz_out[0]['image'] # [1, 3, H, W]
+            mask = xyz_out[0]['mask']     # [1, 1, H, W]
 
-            if gt_texture_map is not None:
-                # 4. RENDER GROUND TRUTH (Row 1)
-                # Uses the exact same cameras/lights but your original PNG
-                gt_out = mesh_model.render_texture(
-                    **render_kwargs,
-                    texture=gt_texture_map
-                )
-                gt_images = gt_out['image'] # [12, 3, H, W]
-                gt_grid = torchvision.utils.make_grid(gt_images, nrow=6, padding=2)
+            # 2. Query MLP directly (MUST use the same normalization as train)
+            flat_xyz = xyz_map.permute(0, 2, 3, 1).reshape(-1, 3)
+            
+            # Use the EXACT same normalization constants as your training loop
+            flat_xyz = 2.0 * (flat_xyz - (-0.5)) / (0.75 - (-0.5)) - 1.0
+            
+            mlp_out = mesh_model.neural_style_field(flat_xyz)
 
-                # 5. VERTICAL STACK FOR COMPARISON
-                # Top half = Original GT | Bottom half = MLP Prediction
-                interleaved = torch.stack([gt_images, pred_images], dim=1).view(-1, 3, gt_images.shape[2], gt_images.shape[3])
-                # Create a grid where each row is GT, Pred, GT, Pred...
-                # 12 pairs = 24 images total. We set nrow=4 (or 6 pairs per row)
-                final_output = torchvision.utils.make_grid(interleaved, nrow=4, padding=2)
+            
+            # 3. Reconstruct image [1, 3, H, W]
+            rgb_output = mlp_out["pred_rgb"] if isinstance(mlp_out, dict) else mlp_out
+            
+            # 3. Reconstruct
+            pred_front = rgb_output.view(1, res, res, 3).permute(0, 3, 1, 2)
+            pred_front = pred_front * mask
+            
 
-                file_name = f"renders/{name}_side_by_side.png"
-            else:
-                final_output = pred_grid
-                file_name = f"renders/{name}.png"
-
-            # Save result
             os.makedirs(os.path.join(output_path, "renders"), exist_ok=True)
-            torchvision.utils.save_image(final_output, os.path.join(output_path, file_name))
+            # 3. Get the Target Image and Stack: GT on Left, MLP on Right
+            if gt_texture_map is not None:
+                # In this context, gt_texture_map is actually our target image tensor [3, H, W]
+                gt_img = gt_texture_map.to(device)
+                if gt_img.dim() == 3: gt_img = gt_img.unsqueeze(0)
+                
+                # Combine width-wise
+                comparison = torch.cat([gt_img, pred_front], dim=3) 
+                torchvision.utils.save_image(comparison, os.path.join(output_path, f"renders/{name}_front_comparison.png"))
+            
+            # # Keep the 12-view grid so you can see the whole model
+            # final_output = pred_grid 
+            # file_name = f"renders/{name}_full_model.png"
+            torchvision.utils.save_image(pred_front, os.path.join(output_path, f"renders/{name}_full_model.png"))
+
+            # # Save result
+            # os.makedirs(os.path.join(output_path, "renders"), exist_ok=True)
+            # torchvision.utils.save_image(final_output, os.path.join(output_path, file_name))
         
         mesh_model.train()
-        
+
+
+# baked_tex = mesh_model.get_baked_texture()
+            # # 2. DEFINE IDENTICAL RENDERING PARAMS
+            # render_kwargs = {
+            #     'elev': elev,
+            #     'azim': azim,
+            #     'radius': radius,
+            #     'lighting': cfg.render.lighting,
+            #     'lights': cfg.render.viz_lights,
+            #     'texture': baked_tex # FIX: Pass the texture here
+            # }
+
+            # # # 3. RENDER MLP PREDICTION (Row 2)
+            # # # Uses the 'texture_img' predicted by the MLP in bake_texture()
+            # pred_out = mesh_model.render(**render_kwargs)
+            # pred_images = pred_out[0]['image'] # [12, 3, H, W]
+            # pred_grid = torchvision.utils.make_grid(pred_images, nrow=1, padding=2)
+
+            # # 1. Get the GT image we loaded in __init__ (The front view)
+            # # 2. Render only the front view for a clear 1-to-1 comparison
+            # front_elev = torch.tensor([0.0], device=device)
+            # front_azim = torch.tensor([0.0], device=device)
+            # front_rad = radius
+
+            # pred_front = mesh_model.render(
+            #     elev=front_elev, 
+            #     azim=front_azim, 
+            #     radius=front_rad,
+            #     lights=cfg.render.viz_lights,
+            #     texture=mesh_model.get_baked_texture()
+            # )[0]['image'] # [1, 3, H, W]
+            # pred_front = pred_images
+
     def load_model(self, model_path, strict=True):
         logger.info(f"Loading model from {model_path}")
         self.mesh_model = load_model(self.mesh_model, model_path, strict=strict)
@@ -349,29 +528,31 @@ class Trainer:
             mesh_model.texture_img.copy_(baked_texture)
 
 
-            # 4. Generate Renders
-            # Load the GT texture from the config path for comparison
+                # 4. Generate Renders
+            # Load the GT image (frame_0001.png) for comparison
             gt_tex = None
             if hasattr(cfg.texture, 'texture_map') and cfg.texture.texture_map:
-                gt_tex = torchvision.io.read_image(cfg.texture.texture_map).to(device).float() / 255.0
-                if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3] # Ensure RGB
-                # Interpolate to match render resolution
-                gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
-                                       size=(cfg.texture.texture_resolution, cfg.texture.texture_resolution))
+                # FIX: Point exactly to frame_0001.png in the directory
+                base_path = Path(cfg.texture.texture_map)
+                gt_frame_path = base_path / "frame_0030.png"
+                
+                if gt_frame_path.exists():
+                    gt_tex = torchvision.io.read_image(str(gt_frame_path)).to(device).float() / 255.0
+                    if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3] 
+                    
+                    # Resize to match render resolution for the side-by-side
+                    gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
+                                        size=(cfg.render.render_size, cfg.render.render_size)).squeeze(0)
+                else:
+                    logger.warning(f"Ground truth frame not found at {gt_frame_path}")
 
-            # Pass the loaded gt_tex to visualize_mesh
+            # Pass the single frame to visualize_mesh
             Trainer.visualize_mesh(
                 cfg, 
                 mesh_model, 
                 output_path, 
                 name="inference_result",
-                gt_texture_map=gt_tex # <--- Now passing the actual GT
-            )
-            # 5. Export Assets
-            mesh_model.export_mesh(
-                output_path, 
-                texture=mesh_model.texture_img, 
-                file_name=f"meshes/{Path(cfg.mesh.path).stem}_inference"
+                gt_texture_map=gt_tex 
             )
             
         logger.info(f"Inference complete! Assets saved to {output_path}")

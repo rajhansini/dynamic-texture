@@ -66,6 +66,21 @@ class Renderer:
         face_vertices_camera, face_vertices_image, face_normals = kal.render.mesh.prepare_vertices(
             verts.to(self.device), faces.to(self.device), self.camera_projection, camera_transform=camera_transform)
 
+        # changes made for no texture to get rid of uv map, and just map the 3d coordinate to the x,y,z man.
+        if texture_map is None:
+            # We use the raw vertex positions as the attributes to interpolate
+            xyz_face_attr = kal.ops.mesh.index_vertices_by_faces(verts, faces)
+            
+            # Rasterize vertex positions directly (Barycentric Interpolation of XYZ)
+            xyz_features, face_idx = kal.render.mesh.rasterize(
+                dims[1], dims[0], face_vertices_camera[:, :, :, -1],
+                face_vertices_image, xyz_face_attr.repeat(B, 1, 1, 1))
+            
+            mask = (face_idx > -1).float()[..., None]
+            # Return the 3D coordinate map [B, 3, H, W] and mask [B, 1, H, W]
+            return xyz_features.permute(0, 3, 1, 2), mask.permute(0, 3, 1, 2)
+        # ---------------------------------------------------------
+
         uv_features, face_idx = kal.render.mesh.rasterize(dims[1], dims[0], face_vertices_camera[:, :, :, -1],
             face_vertices_image, uv_face_attr.repeat(B, 1, 1, 1))
         uv_features = uv_features.detach()
