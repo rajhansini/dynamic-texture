@@ -155,9 +155,9 @@ class MeshModel(nn.Module):
 
         # # self.backgrounds = torch.FloatTensor([[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [1, 1, 1]]).to(self.device)
 
-    def bake_texture(self):
+    def bake_texture(self, t_val=0.0):
     # No @torch.no_grad() here!
-        preds = self.forward(self.surface_points)
+        preds = self.forward(self.surface_points, t=t_val)
         rgb = preds["pred_rgb"]
 
         # Create a fresh canvas that is part of the current graph
@@ -194,16 +194,16 @@ class MeshModel(nn.Module):
                 self.cfg.network.texture_depth,
                 self.cfg.network.width,
                 3, # output dim
-                input_dim=3,
+                input_dim=4,
                 positional_encoding=self.cfg.network.positional_encoding,
                 sigma=self.cfg.network.texture_sigma,
                 clamp=self.cfg.network.clamp,
         )
         return nsf
 
-    def get_baked_texture(self):
+    def get_baked_texture(self, t_val=0.0):
         # 1. Query the MLP
-        preds = self.forward(self.surface_points)
+        preds = self.forward(self.surface_points, t=t_val)
         pred_rgbs = preds['pred_rgb']
         
         # 2. Extract the template canvas [H, W, 3] from our new high-res buffer
@@ -291,10 +291,20 @@ class MeshModel(nn.Module):
             torch.save(ft.cpu(), ft_cache)
         return vt, ft
 
-    def forward(self, x):
+    def forward(self, x, t=0.0):
+        """
+        x: Spatial points [N, 3]
+        t: Scalar time value [0, 1]
+        """
+        # 1. Create a time column of the same length as our points
+        t_tensor = torch.full((x.shape[0], 1), t, device=self.device)
+        
+        # 2. Concatenate to create [N, 4] vector (Early Fusion)
+        x_temporal = torch.cat([x, t_tensor], dim=-1)
+        
         return_dict = {
-        "pred_rgb": self.neural_style_field(x),
-        "pred_prob": torch.ones(x.shape[0]).to(self.device) 
+            "pred_rgb": self.neural_style_field(x_temporal),
+            "pred_prob": torch.ones(x.shape[0]).to(self.device) 
         }
         return return_dict
 

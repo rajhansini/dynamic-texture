@@ -47,16 +47,14 @@ class Trainer:
         #     raise ValueError("Mofo, you need to provide a texture.texture_map in the command line!")
         # Define path to the specific frame
         base_path = Path(self.cfg.texture.texture_map)
-        gt_frame_path = base_path / "frame_0030.png"
+        frame_files = sorted(list(base_path.glob("frame_*.png")))
+        self.total_frames = len(frame_files)
+        
 
-        if gt_frame_path.exists():
-            # FIX: Load the specific file, not the config directory string
-            gt_tex = torchvision.io.read_image(str(gt_frame_path)).to(self.device).float() / 255.0
-            if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
-            self.gt_texture_map = F.interpolate(gt_tex.unsqueeze(0), 
-                                            size=(self.cfg.texture.texture_resolution, self.cfg.texture.texture_resolution))
-        else:
-            raise FileNotFoundError(f"Mofo, missing ground truth frame at: {gt_frame_path}")
+        if self.total_frames == 0:
+            raise FileNotFoundError(f"Mofo, no sequential frames found at: {base_path}")
+            
+        logger.info(f"SUCCESS: Found {self.total_frames} temporal frames for 4D distillation.")
 
         self.target_data = []
         train_elevs = torch.tensor([0.0], device=self.device)
@@ -74,29 +72,37 @@ class Trainer:
         # base_path = Path(self.cfg.texture.texture_map)
         # gt_frame_path = base_path / "frame_0030.png"
         
-        if not gt_frame_path.exists():
-            raise FileNotFoundError(f"Mofo, missing: {gt_frame_path}")
+        # if not gt_frame_path.exists():
+        #     raise FileNotFoundError(f"Mofo, missing: {gt_frame_path}")
 
-        # Load and resize the image to match render size
-        img = torchvision.io.read_image(str(gt_frame_path)).to(self.device).float() / 255.0
-        if img.shape[0] == 4: img = img[:3]
-        img = F.interpolate(img.unsqueeze(0), size=(self.cfg.render.render_size, self.cfg.render.render_size)).squeeze(0)
+        for i, f_path in enumerate(frame_files):
+            # Load and scale image to render size
+            img = torchvision.io.read_image(str(f_path)).to(self.device).float() / 255.0
+            if img.shape[0] == 4: img = img[:3]
+            img = F.interpolate(img.unsqueeze(0), size=(self.cfg.render.render_size, self.cfg.render.render_size)).squeeze(0)
+            
+            # Normalize time evenly between 0.0 (First frame) and 1.0 (Last frame)
+            # This directly aligns with your NeuralStyleField scale requirements
+            t_val = float(i) / max(1, self.total_frames - 1)
+            
+            # Store complete target mapping with its respective timestamp
+            self.target_data.append({
+                "img": img.detach().cpu(),
+                "elev": train_elevs[0].detach().cpu(),
+                "azim": train_azims[0].detach().cpu(),
+                "time": t_val # Added timestamp key
+            })
 
-        self.target_data = []
-        # Store as the only target for the front view
-        self.target_data.append({
-            "img": img.detach().cpu(),
-            "elev": train_elevs[0].detach().cpu(),
-            "azim": train_azims[0].detach().cpu()
-        })
-
-        # --- DEBUG STEP: SAVE GT IMMEDIATELY ---
+        # --- UPDATE DEBUG STEP FOR TEMPORAL ---
         from torchvision.utils import save_image
-        logger.info("STOP! Checking if Ground Truth frame loaded correctly...")
-        
-        debug_file = self.exp_path / "renders" / "debug_ground_truth_views.png"
-        save_image(self.target_data[0]["img"], debug_file)
-        logger.info(f"Check this file: {debug_file}")
+        logger.info("STOP! Checking if First and Last temporal frames loaded correctly...")
+        debug_file_first = self.exp_path / "renders" / "debug_gt_first.png"
+        debug_file_last = self.exp_path / "renders" / "debug_gt_last.png"
+        save_image(self.target_data[0]["img"], debug_file_first)
+        save_image(self.target_data[-1]["img"], debug_file_last)
+        logger.info(f"Check debug files: {debug_file_first} and {debug_file_last}")
+
+
 
         # --- NEW: SAVE INITIAL GREY RENDER ---
         logger.info("Saving initial grey render (before MLP training)...")
@@ -165,9 +171,12 @@ class Trainer:
             self.optim.zero_grad()
 
 
-            target = self.target_data[0]
+            frame_idx = self.epoch % self.total_frames
+            target = self.target_data[frame_idx]
+            
             target_elev = target["elev"].to(self.device).unsqueeze(0)
             target_azim = target["azim"].to(self.device).unsqueeze(0)
+            t_val = target["time"] # Pull the pre-normalized timestamp float [0.0 - 1.0]
 
             # 1. Get the XYZ Coordinate Map (Training Mode)
             # By passing texture=None, we trigger the optimized XYZ path
@@ -200,7 +209,7 @@ class Trainer:
             flat_xyz = xyz_map.permute(0, 2, 3, 1).reshape(-1, 3)
             # normalization 
             flat_xyz = 2.0 * (flat_xyz - (-0.5)) / (0.75 - (-0.5)) - 1.0
-            mlp_out = self.mesh_model.forward(flat_xyz)
+            mlp_out = self.mesh_model.forward(flat_xyz, t=t_val)
             
             # 3. Reconstruct the predicted image from MLP outputs
             pred_img = mlp_out["pred_rgb"].view(1, self.cfg.render.render_size, self.cfg.render.render_size, 3)
@@ -218,8 +227,14 @@ class Trainer:
 
             # Intermediate Visualization
             if self.epoch % self.cfg.log.log_interval_viz == 0:
-                self.visualize_mesh(self.cfg, self.mesh_model, self.exp_path, f"iter_{self.epoch}", gt_texture_map=target["img"])
-
+                self.visualize_mesh(
+                    self.cfg, 
+                    self.mesh_model, 
+                    self.exp_path, 
+                    f"iter_{self.epoch}", 
+                    gt_texture_map=target["img"],
+                    t_val=target["time"] # Keep visualization context perfectly synchronized
+                )
             
             self.epoch += 1
 
@@ -348,25 +363,34 @@ class Trainer:
         with torch.no_grad():
             self.mesh_model.eval()
             # 1. Render the MLP's final result for the target angle
-            pred_out = self.mesh_model.render(
-                elev=target["elev"].to(self.device).unsqueeze(0), 
-                azim=target["azim"].to(self.device).unsqueeze(0), 
-                radius=self.fixed_radius.to(self.device),
-                lights=self.cfg.render.viz_lights,
-                texture=self.mesh_model.get_baked_texture()
-            )
-            pred_img = pred_out[0]['image'].squeeze(0)
-            gt_img = target["img"].to(self.device)
-            
-            # 2. Calculate absolute difference
-            diff_map = torch.abs(gt_img - pred_img).mean(dim=0, keepdim=True)
-            
-            # 3. Save the error heat-map
-            torchvision.utils.save_image(diff_map, final_diff_dir / "final_diff_target_view.png")
+            for idx in range(self.total_frames):
+                target = self.target_data[idx]
+                t_val = target["time"]
+                
+                # 1. Grab the texture specifically baked for this unique timestamp
+                current_baked_texture = self.mesh_model.get_baked_texture(t_val=t_val)
+                
+                # 2. Render out the frame matching the timeline state
+                pred_out = self.mesh_model.render(
+                    elev=target["elev"].to(self.device).unsqueeze(0), 
+                    azim=target["azim"].to(self.device).unsqueeze(0), 
+                    radius=self.fixed_radius.to(self.device),
+                    lights=self.cfg.render.viz_lights,
+                    texture=current_baked_texture
+                )
+                pred_img = pred_out[0]['image'].squeeze(0)
+                gt_img = target["img"].to(self.device)
+                
+                # 3. Calculate absolute error map per pixel
+                diff_map = torch.abs(gt_img - pred_img).mean(dim=0, keepdim=True)
+                
+                # 4. Save corresponding output sequences labeled cleanly
+                torchvision.utils.save_image(pred_img, final_diff_dir / f"pred_frame_{idx:04d}.png")
+                torchvision.utils.save_image(diff_map, final_diff_dir / f"diff_frame_{idx:04d}.png")
+                
             self.mesh_model.train()
             
-        logger.info(f"Final difference map saved to {final_diff_dir / 'final_diff_target_view.png'}")
-
+        logger.info(f"Temporal evaluation complete. Frames saved to {final_diff_dir}")
 
         # Final Export
         self.mesh_model.export_mesh(self.exp_path, self.mesh_model.texture_img, f"{mesh_name}_final")
@@ -380,7 +404,7 @@ class Trainer:
         torchvision.utils.save_image(rendered_images, os.path.join(dir, name))
 
     @staticmethod
-    def visualize_mesh(cfg, mesh_model, output_path, name, gt_texture_map=None):
+    def visualize_mesh(cfg, mesh_model, output_path, name, gt_texture_map=None, t_val=0.0):
         """
         Renders a side-by-side comparison of GT Texture vs MLP Prediction.
         Uses 1 view
@@ -406,7 +430,7 @@ class Trainer:
             # Use the EXACT same normalization constants as your training loop
             flat_xyz = 2.0 * (flat_xyz - (-0.5)) / (0.75 - (-0.5)) - 1.0
             
-            mlp_out = mesh_model.neural_style_field(flat_xyz)
+            mlp_out = mesh_model.forward(flat_xyz, t=t_val)
 
             
             # 3. Reconstruct image [1, 3, H, W]
@@ -519,40 +543,39 @@ class Trainer:
 
         # 3. Predict & Generate Texture (The "2D Texturing Method")
         with torch.no_grad():
-            logger.info("Generating texture from MLP using get_baked_texture...")
-            
-            # This calls the specific function you identified to get the [1, 3, H, W] map
-            baked_texture = mesh_model.get_baked_texture()
-            
-            # Update the model's internal buffer for export/rendering
-            mesh_model.texture_img.copy_(baked_texture)
-
+            base_path = Path(cfg.texture.texture_map)
+            frame_files = sorted(list(base_path.glob("frame_*.png")))
+            total_frames = len(frame_files)
 
                 # 4. Generate Renders
-            # Load the GT image (frame_0001.png) for comparison
-            gt_tex = None
-            if hasattr(cfg.texture, 'texture_map') and cfg.texture.texture_map:
-                # FIX: Point exactly to frame_0001.png in the directory
-                base_path = Path(cfg.texture.texture_map)
-                gt_frame_path = base_path / "frame_0030.png"
+            if total_frames == 0:
+                raise FileNotFoundError(f"Mofo, no sequence frames found at: {base_path}")
                 
-                if gt_frame_path.exists():
-                    gt_tex = torchvision.io.read_image(str(gt_frame_path)).to(device).float() / 255.0
-                    if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3] 
-                    
-                    # Resize to match render resolution for the side-by-side
-                    gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
-                                        size=(cfg.render.render_size, cfg.render.render_size)).squeeze(0)
-                else:
-                    logger.warning(f"Ground truth frame not found at {gt_frame_path}")
+            logger.info(f"Generating full 4D temporal inference for {total_frames} video frames...")
 
-            # Pass the single frame to visualize_mesh
-            Trainer.visualize_mesh(
-                cfg, 
-                mesh_model, 
-                output_path, 
-                name="inference_result",
-                gt_texture_map=gt_tex 
-            )
+            # Iterate over every timestamp milestone sequentially 
+            for idx, f_path in enumerate(frame_files):
+                # Calculate normalized timestamp token exactly like training loop scale mapping
+                t_val = float(idx) / max(1, total_frames - 1)
+                
+                # 1. Load the corresponding frame ground truth target image
+                gt_tex = torchvision.io.read_image(str(f_path)).to(device).float() / 255.0
+                if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
+                gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
+                                        size=(cfg.render.render_size, cfg.render.render_size)).squeeze(0)
+
+                # 2. Bake texture explicitly mapping to this specific timestamp slice
+                baked_texture = mesh_model.get_baked_texture(t_val=t_val)
+                mesh_model.texture_img.copy_(baked_texture)
+
+                # 3. Execute temporal visualizer to save out step comparisons frame by frame
+                Trainer.visualize_mesh(
+                    cfg, 
+                    mesh_model, 
+                    output_path, 
+                    name=f"inference_frame_{idx:04d}",
+                    gt_texture_map=gt_tex,
+                    t_val=t_val # Passes the current temporal condition slider location
+                )
             
         logger.info(f"Inference complete! Assets saved to {output_path}")
