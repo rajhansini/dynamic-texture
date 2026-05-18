@@ -429,7 +429,7 @@ class MeshModel(nn.Module):
                                     )
         mask = mask.detach()
         # print(f"\n>>> DEBUG: Render Texture Called")
-        print(f">>> cfg.render.white_background is: {self.cfg.render.white_background}")
+        # print(f">>> cfg.render.white_background is: {self.cfg.render.white_background}")
         # Get actual height and width from the rendered features
         h, w = pred_features.shape[2], pred_features.shape[3]
 
@@ -448,11 +448,11 @@ class MeshModel(nn.Module):
             #     pred_map = (pred_features * mask) + (bg_img * (1 - mask))
         else:
             # For XYZ coordinates, keep the background PURE ZERO (0, 0, 0)
-            print("[BRANCH CHECK] -> Taking XYZ Branch (Should be Black Background)")
+            # print("[BRANCH CHECK] -> Taking XYZ Branch (Should be Black Background)")
             
             pred_map = pred_features * mask
 
-            print(f"[BRANCH CHECK] pred_map Max: {pred_map.max().item():.3f} | Min: {pred_map.min().item():.3f}")
+            # print(f"[BRANCH CHECK] pred_map Max: {pred_map.max().item():.3f} | Min: {pred_map.min().item():.3f}")
 
         rtn = {'image': pred_map, 'mask': mask, 'foreground': pred_features}
         return rtn
