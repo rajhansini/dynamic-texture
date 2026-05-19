@@ -172,8 +172,8 @@ class Trainer:
             pbar.update(1)
             self.optim.zero_grad()
 
-
-            frame_idx = self.epoch % self.total_frames
+            # frame_idx = self.epoch % self.total_frames
+            frame_idx = (self.epoch + (self.epoch // self.cfg.log.log_interval_viz)) % self.total_frames
             target = self.target_data[frame_idx]
             
             target_elev = target["elev"].to(self.device).unsqueeze(0)
@@ -190,6 +190,33 @@ class Trainer:
             )
             xyz_map = xyz_out[0]['image'] # [1, 3, H, W]
             mask = xyz_out[0]['mask']     # [1, 1, H, W]
+
+
+            if self.epoch % self.cfg.log.log_interval_viz == 0:
+                with torch.no_grad():
+                    # A. Load the exact ground truth frame used for this specific epoch step
+                    gt_img = target["img"].to(self.device).unsqueeze(0) # [1, 3, H, W]
+                    if gt_img.shape[2:] != xyz_map.shape[2:]:
+                        gt_img = F.interpolate(gt_img, size=xyz_map.shape[2:])
+
+                    # B. Normalize spatial XYZ coordinates to viewable 0.0 - 1.0 RGB values
+                    xyz_visual = (xyz_map - (-0.5)) / (0.75 - (-0.5))
+                    xyz_visual = torch.clamp(xyz_visual, 0.0, 1.0)
+                    
+                    # C. Apply white background behind the XYZ cow silhouette
+                    xyz_visual_wb = (xyz_visual * mask) + (1.0 * (1.0 - mask))
+
+                    # D. Stack horizontally: Left side is GT Frame, Right side is XYZ Render
+                    side_by_side = torch.cat([gt_img, xyz_visual_wb], dim=3)
+                    
+                    # E. Save to renders directory labeled by the current epoch iteration
+                    comparison_path = self.exp_path / "renders" / f"alignment_check_iter_{self.epoch}.png"
+                    torchvision.utils.save_image(side_by_side, comparison_path)
+                    
+                    logger.info(f"[DIAGNOSTIC] Saved layout alignment verification to: {comparison_path.name}")
+            # --- END DYNAMIC VISUAL INTERVAL CHECK ---
+
+
             if self.epoch == 0:
                 with torch.no_grad():
                     # Check if map is empty
@@ -220,15 +247,15 @@ class Trainer:
             
             # 4. Loss calculation against the GT frame
             gt_img = target["img"].to(self.device).unsqueeze(0)
-            raw_squared_error = (pred_img - gt_img) ** 2
-            masked_squared_error = raw_squared_error * mask
-            total_active_elements = torch.clamp(mask.sum(), min=1.0) * pred_img.shape[1]
-            avg_loss = masked_squared_error.sum() / total_active_elements
+            # raw_squared_error = (pred_img - gt_img) ** 2
+            # masked_squared_error = raw_squared_error * mask
+            # total_active_elements = torch.clamp(mask.sum(), min=1.0) * pred_img.shape[1]
+            # avg_loss = masked_squared_error.sum() / total_active_elements
             # avg_loss = F.mse_loss(pred_img * mask, gt_img * mask)
-            # pred_img_wb = (pred_img * mask) + (1.0 * (1.0 - mask))
-            # gt_img_wb = (gt_img * mask) + (1.0 * (1.0 - mask))
+            pred_img_wb = (pred_img * mask) + (1.0 * (1.0 - mask))
+            gt_img_wb = (gt_img * mask) + (1.0 * (1.0 - mask))
             # avg_loss = F.mse_loss(pred_img * mask, gt_img * mask)
-            # avg_loss = F.mse_loss(pred_img_wb, gt_img)
+            avg_loss = F.mse_loss(pred_img_wb, gt_img_wb)
             
             avg_loss.backward()
 
@@ -263,7 +290,7 @@ class Trainer:
                     self.mesh_model, 
                     self.exp_path, 
                     f"iter_{self.epoch}", 
-                    gt_texture_map=target["img"],
+                    gt_texture_map=gt_img_wb.squeeze(0),
                     t_val=target["time"] # Keep visualization context perfectly synchronized
                 )
             
@@ -372,10 +399,10 @@ class Trainer:
             # Use the EXACT same normalization constants as your training loop
             flat_xyz = 2.0 * (flat_xyz - (-0.5)) / (0.75 - (-0.5)) - 1.0
             # --- DROP THE DIAGNOSTIC LOGS RIGHT HERE ---
-            logger.info(f"--- [DIAGNOSTIC FOR FRAME: {name}] ---")
-            logger.info(f"Target View Alpha Mask active pixels: {mask.sum().item()} / {mask.numel()}")
-            logger.info(f"Normalized XYZ range going into forward -> Min: {flat_xyz.min().item():.4f} | Max: {flat_xyz.max().item():.4f}")
-            logger.info(f"Time condition 't' value sent to forward: {t_val}")
+            # logger.info(f"--- [DIAGNOSTIC FOR FRAME: {name}] ---")
+            # logger.info(f"Target View Alpha Mask active pixels: {mask.sum().item()} / {mask.numel()}")
+            # logger.info(f"Normalized XYZ range going into forward -> Min: {flat_xyz.min().item():.4f} | Max: {flat_xyz.max().item():.4f}")
+            # logger.info(f"Time condition 't' value sent to forward: {t_val}")
             
             for p_name, param in list(mesh_model.neural_style_field.named_parameters())[:1]:
                 logger.info(f"Model weight layer [{p_name}] status -> Mean: {param.mean().item():.4f} | Std: {param.std().item():.4f}")
@@ -540,7 +567,7 @@ class Trainer:
                 raise FileNotFoundError(f"Mofo, no sequence frames found at: {base_path}")
                 
             logger.info(f"Generating full 4D temporal inference for {total_frames} video frames...")
-
+            res = cfg.texture.texture_resolution
             # Iterate over every timestamp milestone sequentially 
             for idx, f_path in enumerate(frame_files):
                 # Calculate normalized timestamp token exactly like training loop scale mapping
@@ -552,9 +579,13 @@ class Trainer:
                 gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
                                         size=(cfg.render.render_size, cfg.render.render_size)).squeeze(0)
 
+                # 2. FIX: Reset internal canvas state to solid white before baking
+                clean_canvas = torch.ones(1, 3, res, res, device=device)
+                mesh_model.texture_img.copy_(clean_canvas)
+
                 # # # 2. Bake texture explicitly mapping to this specific timestamp slice
-                # baked_texture = mesh_model.get_baked_texture(t_val=t_val)
-                # mesh_model.texture_img.copy_(baked_texture)
+                baked_texture = mesh_model.get_baked_texture(t_val=t_val)
+                mesh_model.texture_img.copy_(baked_texture)
 
                 # 3. Execute temporal visualizer to save out step comparisons frame by frame
                 Trainer.visualize_mesh(
