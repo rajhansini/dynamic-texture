@@ -568,6 +568,14 @@ class Trainer:
                 
             logger.info(f"Generating full 4D temporal inference for {total_frames} video frames...")
             res = cfg.texture.texture_resolution
+            # angles_to_render = {
+            #     "front": 270.0,
+            #     "left_60": 270.0 - 60.0,   # 210.0 degrees
+            #     "right_60": 270.0 + 60.0,  # 330.0 degrees
+            # }
+            # for view_key in angles_to_render.keys():
+            #     (output_path / f"renders_{view_key}").mkdir(parents=True, exist_ok=True)
+
             # Iterate over every timestamp milestone sequentially 
             for idx, f_path in enumerate(frame_files):
                 # Calculate normalized timestamp token exactly like training loop scale mapping
@@ -587,7 +595,7 @@ class Trainer:
                 baked_texture = mesh_model.get_baked_texture(t_val=t_val)
                 mesh_model.texture_img.copy_(baked_texture)
 
-                # 3. Execute temporal visualizer to save out step comparisons frame by frame
+                3. Execute temporal visualizer to save out step comparisons frame by frame
                 Trainer.visualize_mesh(
                     cfg, 
                     mesh_model, 
@@ -596,6 +604,19 @@ class Trainer:
                     gt_texture_map=gt_tex,
                     t_val=t_val # Passes the current temporal condition slider location
                 )
+                # for view_name, azim_deg in angles_to_render.items():
+                #     # Temporarily update the configuration angle for the visualizer call
+                #     cfg.render.viz_azim = [azim_deg] if isinstance(cfg.render.viz_azim, list) else azim_deg
+                    
+                #     # Execute your original visualizer function directly
+                #     Trainer.visualize_mesh(
+                #         cfg, 
+                #         mesh_model, 
+                #         output_path, 
+                #         name=f"inference_frame_{idx:04d}_{view_name}",
+                #         gt_texture_map=gt_tex if view_name == "front" else None, # Only compare GT on the front view
+                #         t_val=t_val
+                #     )
             
         logger.info(f"Inference complete! Assets saved to {output_path}")
 
