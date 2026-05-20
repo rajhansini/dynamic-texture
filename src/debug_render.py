@@ -16,7 +16,7 @@ def debug_render():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
     # --- PATHS (Change these if needed) ---
-    obj_path = "/net/projects/ranalab/rajhansini/multi_iSeg/meshes/meshestotrain/spot.obj"
+    obj_path = "/net/projects/ranalab/rajhansini/multi_iSeg/meshes/meshestotrain/teapot_homogenized.obj"
     # texture_path = "/net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_distillation_from_video_model/monster_lava_luma_ray_3.14/frame_0013/obj_information/mvadapter_material_frame_0013_textured.png"
     texture_path = "none"
     log_dir = "./debug_output"
@@ -73,14 +73,14 @@ def debug_render():
                 model.vt.unsqueeze(0),
                 model.ft.long()).detach()
 
-            for ang in [0, 45, 90, 180]:
+            for ang in [90]:
                 out = model.render(
                     elev=torch.tensor([0.0]).to(device),
                     azim=torch.tensor([float(ang)]).to(device),
                     radius=torch.tensor([2.5]).to(device),
                     texture=atlas_img # Passes the grey tensor
                 )
-                save_path = f"{log_dir}/spot_grey_azim_{ang}.png"
+                save_path = f"{log_dir}/teapot_lava_azim_{ang}.png"
                 torchvision.utils.save_image(out[0]['image'], save_path)
                 print(f"Saved: {save_path}")
 

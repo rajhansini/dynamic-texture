@@ -42,7 +42,7 @@ class Trainer:
 
         self.target_data = []
         train_elevs = torch.tensor([0.0], device=self.device)
-        train_azims = torch.tensor([270.0], device=self.device) # Your current "front"
+        train_azims = torch.tensor([90.0], device=self.device) # Your current "front"
         
         # Use radius from config
         rad_val = self.cfg.render.viz_radius[0] if isinstance(self.cfg.render.viz_radius, list) else self.cfg.render.viz_radius
@@ -373,7 +373,7 @@ class Trainer:
         torchvision.utils.save_image(rendered_images, os.path.join(dir, name))
 
     @staticmethod
-    def visualize_mesh(cfg, mesh_model, output_path, name, gt_texture_map=None, t_val=0.0):
+    def visualize_mesh(cfg, mesh_model, output_path, name, gt_texture_map=None, t_val=0.0, override_azim=None):
         """
         Renders a side-by-side comparison of GT Texture vs MLP Prediction.
         Uses 1 view
@@ -384,7 +384,10 @@ class Trainer:
         
         with torch.no_grad():
             elev = torch.tensor([0.0], device=device)
-            azim = torch.tensor([270.0], device=device)
+            # LINE CHECK: Dynamically select our target tracking angle
+            azim_val = override_azim if override_azim is not None else 90.0
+            azim = torch.tensor([azim_val], device=device)
+            # azim = torch.tensor([90.0], device=device)
             rad_val = cfg.render.viz_radius[0] if isinstance(cfg.render.viz_radius, (list, torch.Tensor)) else cfg.render.viz_radius
             radius = torch.tensor([float(rad_val)], device=device)
 
@@ -461,73 +464,7 @@ class Trainer:
         diff_map = torch.mean(diff, dim=0, keepdim=True)
         return diff_map
     
-    # @staticmethod
-    # def inference(cfg, output_path=None, model_path=None):
-    #     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-    #     # 1. Setup paths
-    #     if output_path is None:
-    #         output_path = Path(cfg.log.exp_dir)
-    #     else:
-    #         output_path = Path(output_path)
-            
-    #     (output_path / "renders").mkdir(parents=True, exist_ok=True)
-    #     (output_path / "meshes").mkdir(parents=True, exist_ok=True)
-
-    #     # 2. Load pre-trained model
-    #     mesh_model = MeshModel(
-    #         cfg,
-    #         render_grid_size=cfg.render.render_size,
-    #         texture_resolution=cfg.texture.texture_resolution,
-    #         device=device,
-    #     ).to(device)
-        
-    #     if model_path is None:
-    #         model_path = output_path / "model.pth"
-            
-    #     # Load the trained MLP weights
-    #     load_model(mesh_model, str(model_path), strict=False)
-    #     mesh_model.eval()
-
-    #     # 3. Predict & Generate Texture (The "2D Texturing Method")
-    #     with torch.no_grad():
-    #         base_path = Path(cfg.texture.texture_map)
-    #         frame_files = sorted(list(base_path.glob("frame_*.png")))
-    #         total_frames = len(frame_files)
-
-    #             # 4. Generate Renders
-    #         if total_frames == 0:
-    #             raise FileNotFoundError(f"Mofo, no sequence frames found at: {base_path}")
-                
-    #         logger.info(f"Generating full 4D temporal inference for {total_frames} video frames...")
-
-    #         # Iterate over every timestamp milestone sequentially 
-    #         for idx, f_path in enumerate(frame_files):
-    #             # Calculate normalized timestamp token exactly like training loop scale mapping
-    #             t_val = float(idx) / max(1, total_frames - 1)
-                
-    #             # 1. Load the corresponding frame ground truth target image
-    #             gt_tex = torchvision.io.read_image(str(f_path)).to(device).float() / 255.0
-    #             if gt_tex.shape[0] == 4: gt_tex = gt_tex[:3]
-    #             gt_tex = F.interpolate(gt_tex.unsqueeze(0), 
-    #                                     size=(cfg.render.render_size, cfg.render.render_size)).squeeze(0)
-
-    #             # 2. Bake texture explicitly mapping to this specific timestamp slice
-    #             baked_texture = mesh_model.get_baked_texture(t_val=t_val)
-    #             mesh_model.texture_img.copy_(baked_texture)
-
-    #             # 3. Execute temporal visualizer to save out step comparisons frame by frame
-    #             Trainer.visualize_mesh(
-    #                 cfg, 
-    #                 mesh_model, 
-    #                 output_path, 
-    #                 name=f"inference_frame_{idx:04d}",
-    #                 gt_texture_map=gt_tex,
-    #                 t_val=t_val # Passes the current temporal condition slider location
-    #             )
-            
-    #     logger.info(f"Inference complete! Assets saved to {output_path}")
-
+   
     @staticmethod
     def inference(cfg, output_path=None, model_path=None):
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -568,13 +505,13 @@ class Trainer:
                 
             logger.info(f"Generating full 4D temporal inference for {total_frames} video frames...")
             res = cfg.texture.texture_resolution
-            # angles_to_render = {
-            #     "front": 270.0,
-            #     "left_60": 270.0 - 60.0,   # 210.0 degrees
-            #     "right_60": 270.0 + 60.0,  # 330.0 degrees
-            # }
-            # for view_key in angles_to_render.keys():
-            #     (output_path / f"renders_{view_key}").mkdir(parents=True, exist_ok=True)
+            angles_to_render = {
+                "front": 90.0,
+                "left_60": 90.0 - 60.0,   # 210.0 degrees
+                "right_60": 90.0 + 60.0,  # 330.0 degrees
+            }
+            for view_folder in angles_to_render.keys():
+                (output_path / "renders" / view_folder).mkdir(parents=True, exist_ok=True)
 
             # Iterate over every timestamp milestone sequentially 
             for idx, f_path in enumerate(frame_files):
@@ -595,28 +532,16 @@ class Trainer:
                 baked_texture = mesh_model.get_baked_texture(t_val=t_val)
                 mesh_model.texture_img.copy_(baked_texture)
 
-                3. Execute temporal visualizer to save out step comparisons frame by frame
-                Trainer.visualize_mesh(
-                    cfg, 
-                    mesh_model, 
-                    output_path, 
-                    name=f"inference_frame_{idx:04d}",
-                    gt_texture_map=gt_tex,
-                    t_val=t_val # Passes the current temporal condition slider location
-                )
-                # for view_name, azim_deg in angles_to_render.items():
-                #     # Temporarily update the configuration angle for the visualizer call
-                #     cfg.render.viz_azim = [azim_deg] if isinstance(cfg.render.viz_azim, list) else azim_deg
-                    
-                #     # Execute your original visualizer function directly
-                #     Trainer.visualize_mesh(
-                #         cfg, 
-                #         mesh_model, 
-                #         output_path, 
-                #         name=f"inference_frame_{idx:04d}_{view_name}",
-                #         gt_texture_map=gt_tex if view_name == "front" else None, # Only compare GT on the front view
-                #         t_val=t_val
-                #     )
+                for view_name, azim_deg in angles_to_render.items():
+                    Trainer.visualize_mesh(
+                        cfg, 
+                        mesh_model, 
+                        output_path, 
+                        # name=f"../renders_{view_name}/inference_frame_{idx:04d}",
+                        name=f"{view_name}/frame_{idx:04d}",
+                        gt_texture_map=gt_tex if view_name == "front" else None, # Only display side-by-side comparison on front
+                        t_val=t_val,
+                        override_azim=azim_deg # Overrides the hardcoded 90.0 angle dynamically
+                    )
             
-        logger.info(f"Inference complete! Assets saved to {output_path}")
-
+        logger.info(f"Inference complete! Assets saved to partitioned multi-view paths under {output_path}")
