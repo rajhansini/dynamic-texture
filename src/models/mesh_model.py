@@ -93,7 +93,8 @@ class MeshModel(nn.Module):
             # self.texture_img = transform(pil_img).unsqueeze(0).to(self.device)
             t_path = Path(texture_path)
             if t_path.is_dir():
-                actual_image_path = t_path / "frame_0001.png"
+                # actual_image_path = t_path / "frame_01.png"
+                actual_image_path = t_path / f"{t_path.name}_front/frame_01.png"
             else:
                 actual_image_path = t_path
 

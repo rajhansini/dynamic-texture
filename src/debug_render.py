@@ -19,7 +19,8 @@ def debug_render():
     obj_path = "/net/projects/ranalab/rajhansini/multi_iSeg/meshes/meshestotrain/teapot_homogenized.obj"
     # texture_path = "/net/projects/ranalab/rajhansini/MV-Adapter-Fresh/outputs/monster_distillation_from_video_model/monster_lava_luma_ray_3.14/frame_0013/obj_information/mvadapter_material_frame_0013_textured.png"
     texture_path = "none"
-    log_dir = "./debug_output"
+    obj_name = Path(obj_path).stem
+    log_dir = "./renders_temporal_mlp"
     Path(log_dir).mkdir(exist_ok=True)
 
     # --- MATCHING YOUR EXACT CFG STRUCTURE ---
@@ -38,7 +39,7 @@ def debug_render():
     cfg.render = Map(
         render_size=512, 
         viz_lights=[[1,1,1, 0,0,0, 0,0,0]],
-        lighting=False,
+        lighting=True,
         white_background=True
     )
     cfg.network = Map(
@@ -73,16 +74,43 @@ def debug_render():
                 model.vt.unsqueeze(0),
                 model.ft.long()).detach()
 
-            for ang in [90]:
+            # Dictionary mapping descriptive view names to their specific azimuth degrees
+            canonical_views = {
+                "view_0_front": 90.0,
+                "view_1_front_right": 45.0,
+                "view_2_right": 0.0,
+                "view_3_back": -90.0,
+                "view_4_left": -180.0,
+                "view_5_front_left": -225.0
+            }
+
+            for view_name, ang in canonical_views.items():
                 out = model.render(
                     elev=torch.tensor([0.0]).to(device),
                     azim=torch.tensor([float(ang)]).to(device),
                     radius=torch.tensor([2.5]).to(device),
-                    texture=atlas_img # Passes the grey tensor
+                    texture=atlas_img, # Passes the grey tensor,
+                    lights=torch.tensor(cfg.render.viz_lights, device=device)
                 )
-                save_path = f"{log_dir}/teapot_lava_azim_{ang}.png"
-                torchvision.utils.save_image(out[0]['image'], save_path)
-                print(f"Saved: {save_path}")
+                # Extract image tensor (Expected shape: [Channels, Height, Width])
+                render_img = out[0]['image'] 
+                
+                # Check if Kaolin returned an alpha channel (4 channels: R, G, B, A)
+                if render_img.shape[0] == 4:
+                    rgb = render_img[:3, :, :]
+                    alpha = render_img[3:4, :, :]
+                    # Mathematically blend with white: background * (1 - alpha) + rgb * alpha
+                    final_img = (1.0 - alpha) + (rgb * alpha)
+                else:
+                    # If it's 3 channels, find where the pixels are completely empty (0.0) 
+                    # and replace those specific pixels with pure white (1.0)
+                    bg_mask = (render_img.sum(dim=0, keepdim=True) == 0.0)
+                    final_img = torch.where(bg_mask, torch.ones_like(render_img), render_img)
+
+                # save_path = f"{log_dir}/hammer_{view_name}.png"
+                save_path = f"{log_dir}/{obj_name}_{view_name}.png"
+                torchvision.utils.save_image(final_img, save_path)
+                print(f"Saved: {save_path} with solid white background (Azimuth: {ang}°)")
 
 if __name__ == "__main__":
     debug_render()

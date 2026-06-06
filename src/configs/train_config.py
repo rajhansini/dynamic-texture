@@ -58,7 +58,7 @@ class RenderConfig:
     azim_range: Tuple[int] = (0, 360)
     init_elev: int = 0
     init_azim: int = 0
-    white_background: bool = False
+    white_background: bool = True
     background_aug: bool = True
     lighting: bool = True
     viz_elev: Tuple[int] = (30, 30, 30, 30, 30, 30, 90, -90)
